@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dream Space Architects | Contemporary Architectural Practice</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="DSA_Logo2.png">
+
+  <!-- Google Fonts: Syne (Trending High-End Architectural Display Font) & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- =========================================================================
+       Floating Header with Clean Transparent Rectangle (Reference Style)
+       ========================================================================= -->
+  <header class="dsa-header-wrapper" role="banner">
+    <!-- Clean Transparent Rectangle Behind Logo and Hamburger -->
+    <div class="brand-pill-container">
+      <!-- Logo -> Redirects to Home -->
+      <a href="#home" id="dsaLogoLink" class="pill-logo-link" aria-label="Dream Space Architects Home" title="Dream Space Architects — Return to Home">
+        <img src="DSA_Logo2.png" alt="Dream Space Architects Logo" class="dsa-logo-img">
+      </a>
+
+      <!-- Subtle Divider -->
+      <span class="pill-divider" aria-hidden="true"></span>
+
+      <!-- Architectural Skyline Hamburger Menu Beside Logo (Opens Slide Menu) -->
+      <button id="pillHamburgerBtn" class="pill-hamburger-btn skyline-menu-trigger" aria-label="Open Navigation Menu" title="Open Menu">
+        <div class="skyline-icon" aria-hidden="true">
+          <span class="skyline-bar bar-1"></span>
+          <span class="skyline-bar bar-2"></span>
+          <span class="skyline-bar bar-3"></span>
+        </div>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       Slide-In Architectural Navigation Page (Zero Scroll Required - Fits 100vh)
+       ========================================================================= -->
+  <div id="slideOverlay" class="slide-menu-overlay" role="dialog" aria-modal="true" aria-label="Site Navigation">
+    <!-- Subtle Architectural Grid Background -->
+    <div class="overlay-bg-grid" aria-hidden="true"></div>
+
+    <!-- Overlay Header -->
+    <div class="overlay-header">
+      <div class="overlay-brand">
+        <a href="#home" class="overlay-logo-link" onclick="closeSlideMenu();">
+          <img src="DSA_Logo2.png" alt="DSA Logo" class="overlay-brand-logo">
+        </a>
+      </div>
+
+      <div class="overlay-controls">
+        <!-- Search Trigger Icon (Magnifying Glass) -->
+        <button id="overlaySearchBtn" class="overlay-search-btn" aria-label="Search Archives" title="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="16.5" y1="16.5" x2="22" y2="22"></line>
+          </svg>
+        </button>
+
+        <!-- Close 'X' Button -->
+        <button id="overlayCloseBtn" class="overlay-close-btn" aria-label="Close Navigation" title="Close Menu (Esc)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Overlay Main Body (Calibrated to fit 100vh with NO scrolling needed) -->
+    <div class="overlay-body">
+      <!-- Left Column: Architectural Sketch Display (Visible in both Light and Dark mode) -->
+      <div class="overlay-sketch-col">
+        <div class="sketch-frame">
+          <img id="sketch-about" class="sketch-image-layer active" src="assets/images/sketches/sketch-about.svg" alt="About Site Master Plan">
+          <img id="sketch-projects" class="sketch-image-layer" src="assets/images/sketches/sketch-projects.svg" alt="Projects Cantilever Structure">
+          <img id="sketch-events" class="sketch-image-layer" src="assets/images/sketches/sketch-events.svg" alt="DSA Diaries Pavilion Structure">
+          <img id="sketch-blogs" class="sketch-image-layer" src="assets/images/sketches/sketch-blogs.svg" alt="Design Journal and Form Studies">
+          <img id="sketch-career" class="sketch-image-layer" src="assets/images/sketches/sketch-career.svg" alt="Design Studio and Workshop">
+          <img id="sketch-contact" class="sketch-image-layer" src="assets/images/sketches/sketch-contact.svg" alt="DSA Studio Elevation">
+        </div>
+      </div>
+
+      <!-- Right Column: Pure Clean Architectural Menu Buttons (Only Requested 6 Buttons) -->
+      <nav class="overlay-nav-col">
+        <ul class="nav-links-list">
+          
+          <!-- 1. About Us -->
+          <li class="nav-item-row is-hovered" data-sketch="about">
+            <div class="nav-item-content">
+              <a href="about.html" class="nav-link-main">About Us</a>
+            </div>
+          </li>
+
+          <!-- Our Team -->
+          <li class="nav-item-row" data-sketch="about">
+            <div class="nav-item-content">
+              <a href="team.html" class="nav-link-main">Our Team</a>
+            </div>
+          </li>
+
+
+          <!-- 2. Projects -->
+          <li class="nav-item-row" data-sketch="projects">
+            <div class="nav-item-content">
+              <a href="projects.html" class="nav-link-main">Projects</a>
+            </div>
+          </li>
+
+          <!-- 3. Events -->
+          <li class="nav-item-row" data-sketch="events">
+            <div class="nav-item-content">
+              <a href="dsa-diaries.html" class="nav-link-main">DSA Diaries</a>
+            </div>
+          </li>
+
+          <!-- 4. Blogs -->
+          <li class="nav-item-row" data-sketch="blogs">
+            <div class="nav-item-content">
+              <a href="blogs.html" class="nav-link-main">Blogs</a>
+            </div>
+          </li>
+
+          <!-- 5. Career -->
+          <li class="nav-item-row" data-sketch="career">
+            <div class="nav-item-content">
+              <a href="careers.html" class="nav-link-main">Career</a>
+            </div>
+          </li>
+
+          <!-- 6. Contact us -->
+          <li class="nav-item-row" data-sketch="contact">
+            <div class="nav-item-content">
+              <a href="contact.html" class="nav-link-main">Contact us</a>
+            </div>
+          </li>
+
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Overlay Footer -->
+    <div class="overlay-footer">
+      <!-- Light / Dark Mode Switcher -->
+      <div class="theme-mode-box">
+        <span class="mode-label">MODE</span>
+        <div class="mode-toggle-group">
+          <button id="lightModeBtn" class="mode-btn active" type="button">Light</button>
+          <button id="darkModeBtn" class="mode-btn" type="button">Dark</button>
+        </div>
+      </div>
+
+      <!-- Footer Credits & Copyright Information -->
+      <div class="overlay-footer-credits">
+        <div class="footer-credit-line">
+          <span>&copy; 2026 Dream Space Architects. All Rights Reserved.</span>
+          <span class="credit-divider">|</span>
+          <span>Powered by Mahendra Thakur</span>
+        </div>
+        <div class="footer-brand-line">
+          <span>Brand Design &amp; Management by <a href="https://thedesignnarrative.in/" target="_blank" rel="noopener noreferrer" class="credit-link">The Design Narrative</a></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       Search Modal Dialog
+       ========================================================================= -->
+  <div id="searchModal" class="search-modal" role="dialog" aria-modal="true" aria-label="Search Dialog">
+    <div class="search-container">
+      <div class="search-input-wrap">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search projects, archives, studio..." autocomplete="off">
+        <button id="searchCloseBtn" class="search-close-x" aria-label="Close Search">&times;</button>
+      </div>
+      <div class="search-suggestions">
+        <span class="suggestion-header">Quick filters</span>
+        <div class="suggestion-pills">
+          <span class="sugg-pill">Projects</span>
+          <span class="sugg-pill">About Us</span>
+          <span class="sugg-pill">DSA Diaries</span>
+          <span class="sugg-pill">Career</span>
+          <span class="sugg-pill">Contact us</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       Hero Full-Bleed Video Banner Section (Home Page)
+       ========================================================================= -->
+  <main id="home">
+    <section class="hero-video-section">
+      <div class="video-container">
+        <video 
+          id="bannerVideo" 
+          class="banner-video" 
+          autoplay 
+          muted 
+          loop 
+          playsinline 
+          preload="auto"
+        >
+          <source src="assets/videos/banner.mp4" type="video/mp4">
+          <source src="gemini_generated_video_d3549791%20%28online-video-cutter.com%29.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <div class="video-overlay" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         Architectural Showcase Section (Foundation & Philosophy)
+         Smooth, immediate display with zero blank-frame lag
+         ========================================================================= -->
+    <section id="about" class="scroll-showcase-section" aria-label="Foundation and Philosophy">
+      <div class="scroll-showcase-track" id="showcaseTrack">
+        <div class="scroll-showcase-sticky">
+          <!-- Subtle Blueprint Coordinate Background -->
+          <div class="showcase-bg-grid" aria-hidden="true"></div>
+
+          <!-- Main Interactive Stage Container (Smooth pop-up in single double scroll) -->
+          <div class="showcase-stage phase-0" id="showcaseStage">
+            
+            <!-- The Image Frame (Left Column) -->
+            <div class="showcase-media-wrap" id="showcaseMediaWrap">
+              <div class="showcase-img-box">
+                <!-- Drafting Corner Markers -->
+                <span class="corner-marker corner-tl" aria-hidden="true"></span>
+                <span class="corner-marker corner-tr" aria-hidden="true"></span>
+                <span class="corner-marker corner-bl" aria-hidden="true"></span>
+                <span class="corner-marker corner-br" aria-hidden="true"></span>
+                
+                <img 
+                  src="Architect Drafting Detailed Blueprints (1).jpg" 
+                  alt="Architect Drafting Detailed Blueprints — Dream Space Architects" 
+                  class="showcase-img"
+                  loading="eager"
+                  decoding="async"
+                >
+                <div class="img-depth-overlay" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <!-- The Text Block (Right Column) -->
+            <div class="showcase-content-wrap" id="showcaseContentWrap">
+              <div class="quote-decorative-eyebrow">
+                <span class="eyebrow-line"></span>
+                <span class="eyebrow-text">FOUNDATION &amp; PHILOSOPHY</span>
+              </div>
+
+              <div class="quote-mark-icon" aria-hidden="true">“</div>
+              <p class="showcase-quote-text">
+                The foundation of all things is architecture, and this centre has enabled us to engage in a diverse range of design projects and problem-solving activities across Pune, India. We prioritise excellent creative output, sustainability, and people. Our project results reflect the strong working relationships we cultivate with clients, consultants, contractors, and local authorities.
+              </p>
+              
+              <div class="showcase-author-block">
+                <div class="author-line" aria-hidden="true"></div>
+                <div class="author-info">
+                  <span class="author-name"><span style="color: #ea580c; font-weight: 800; margin-right: 0.35rem;">—</span>Ar. Mahendra Thakur</span>
+                  <span class="author-role">Dream Space Architects</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         OUR PROCESS: From Vision to Reality (Interactive Architectural Evolution Stage)
+         Left: Title, Description & 4-Phase Milestones | Right: Large 11-Frame Visual Stage
+         ========================================================================= -->
+    <section class="process-section" id="process" aria-label="Our Process — From Vision to Reality">
+      <div class="process-scroll-track" id="processScrollTrack">
+        <div class="process-sticky-stage" id="processStickyStage">
+          
+          <div class="process-stage-inner process-stage-split">
+            
+            <!-- Left Column: Header, 4 Milestones, and Interactive Controls -->
+            <div class="process-left-col">
+              <div class="process-header-left">
+                <span class="process-eyebrow">OUR PROCESS</span>
+                <h2 class="process-main-title">
+                  From Vision<br>to Reality
+                </h2>
+                <p class="process-desc">
+                  A disciplined 4-phase methodology that takes raw ideas from concept to structural completion.
+                </p>
+              </div>
+
+              <!-- 4 Architectural Phase Milestone Buttons (Stacked Vertically) -->
+              <div class="process-milestones-stack" aria-label="Process Milestones">
+                <button type="button" class="milestone-pill is-active" data-phase="1" data-start-frame="1">
+                  <span class="milestone-num">01</span>
+                  <div class="milestone-text">
+                    <strong class="milestone-title">Understand</strong>
+                    <span class="milestone-sub">Concept Sketch</span>
+                  </div>
+                </button>
+
+                <button type="button" class="milestone-pill" data-phase="2" data-start-frame="4">
+                  <span class="milestone-num">02</span>
+                  <div class="milestone-text">
+                    <strong class="milestone-title">Concept &amp; Plan</strong>
+                    <span class="milestone-sub">CAD &amp; Elevations</span>
+                  </div>
+                </button>
+
+                <button type="button" class="milestone-pill" data-phase="3" data-start-frame="7">
+                  <span class="milestone-num">03</span>
+                  <div class="milestone-text">
+                    <strong class="milestone-title">Coordinate</strong>
+                    <span class="milestone-sub">3D Massing &amp; MEP</span>
+                  </div>
+                </button>
+
+                <button type="button" class="milestone-pill" data-phase="4" data-start-frame="10">
+                  <span class="milestone-num">04</span>
+                  <div class="milestone-text">
+                    <strong class="milestone-title">Execute</strong>
+                    <span class="milestone-sub">Landmark Reality</span>
+                  </div>
+                </button>
+              </div>
+
+              <!-- Sleek Interactive Controls & Scrubber -->
+              <div class="process-controls-panel">
+                <div class="process-ctrl-bar">
+                  <button type="button" class="stage-ctrl-btn stage-play-btn" id="btnPlaySequence" aria-label="Auto Play Construction Sequence" title="Auto Play / Pause">
+                    <svg class="play-icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                    <svg class="pause-icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                    <span class="btn-text">Play</span>
+                  </button>
+
+                  <div class="live-frame-indicator">
+                    <span class="live-dot" aria-hidden="true"></span>
+                    <span class="frame-counter-text">Stage <strong id="liveFrameNum">01</strong> of 13</span>
+                  </div>
+                </div>
+
+                <div class="scrubber-bar-container">
+                  <input 
+                    type="range" 
+                    min="1" 
+                    max="13" 
+                    value="1" 
+                    step="1" 
+                    id="processScrubberInput" 
+                    class="process-scrubber-slider" 
+                    aria-label="Architectural Progression Scrubber (Frames 1 to 13)"
+                  >
+                  <div class="scrubber-track-glow" id="scrubberFill"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Visual Stage with Increased Image Size Moved to Right -->
+            <div class="process-right-col">
+              <div class="process-canvas-wrapper" id="processCanvasWrapper">
+                <div class="canvas-aspect-box">
+                  <canvas id="processCanvas" width="1254" height="1254"></canvas>
+                  <div class="canvas-loading-spinner" id="canvasSpinner">
+                    <div class="spinner-ring"></div>
+                    <span>Loading Architectural Progression...</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         Subtle Orange Band Breaker (Reference Matching: Single Row with Dividers)
+         ========================================================================= -->
+    <section class="stats-breaker-band" id="legacy-stats" aria-label="Company Statistics">
+      <div class="stats-container">
+        <!-- 4 Single-Row Columns with Subtle Dividers as per Reference Image -->
+        <div class="stats-grid">
+          
+          <!-- Metric 1: 17+ -->
+          <div class="stat-col" data-target="17" data-suffix="+">
+            <div class="stat-num-box">
+              <span class="stat-number counter-val">0</span><span class="stat-plus">+</span>
+            </div>
+            <p class="stat-label">YEARS OF ARCHITECTURAL EXPERTISE</p>
+          </div>
+
+          <!-- Metric 2: 40+ -->
+          <div class="stat-col" data-target="40" data-suffix="+">
+            <div class="stat-num-box">
+              <span class="stat-number counter-val">0</span><span class="stat-plus">+</span>
+            </div>
+            <p class="stat-label">COMPLETED PROJECTS</p>
+          </div>
+
+          <!-- Metric 3: 10K+ -->
+          <div class="stat-col" data-target="10" data-suffix="K+">
+            <div class="stat-num-box">
+              <span class="stat-number counter-val">0</span><span class="stat-plus">K+</span>
+            </div>
+            <p class="stat-label">HAPPY CUSTOMERS</p>
+          </div>
+
+          <!-- Metric 4: 10+ -->
+          <div class="stat-col" data-target="10" data-suffix="+">
+            <div class="stat-num-box">
+              <span class="stat-number counter-val">0</span><span class="stat-plus">+</span>
+            </div>
+            <p class="stat-label">RUNNING PROJECTS</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         Architectural Disciplines & Services Section (Full Viewport Split Screen)
+         Left: Increased Full-Scale Curved Terraces Artwork (No empty space)
+         Right: Interactive Hover-Accordion Disciplines matching image length
+         ========================================================================= -->
+    <section id="services" class="disciplines-section">
+      <div class="disciplines-container">
+        
+        <!-- Left Side: Increased Full-Scale Architectural Visual -->
+        <div class="disciplines-visual-col">
+          <div class="disciplines-img-frame">
+            <img 
+              src="SACHIN KIRADAK_02_square.jpg" 
+              alt="Sachin Kiradak Residence with Orange Sun Artwork — Dream Space Architects" 
+              class="disciplines-art-img"
+              loading="lazy"
+            >
+          </div>
+        </div>
+
+        <!-- Right Side: Disciplines List with Hover-Reveal Text -->
+        <div class="disciplines-content-col">
+          <div class="disciplines-header">
+            <span class="disciplines-eyebrow">OUR CAPABILITIES</span>
+          </div>
+
+          <div class="disciplines-list" id="disciplinesList">
+            
+            <!-- Service 1: Architecture Designing (Active by default) -->
+            <article class="discipline-card is-active" data-index="0">
+              <div class="discipline-icon-box" aria-hidden="true">
+                <svg class="arch-svg-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor">
+                  <rect x="6" y="8" width="22" height="18" rx="2" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M11 14h12M11 19h7" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M22 40 L33 16 L44 40" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M26 31 h14" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="33" cy="16" r="3" fill="currentColor"/>
+                </svg>
+              </div>
+              <div class="discipline-details">
+                <h3 class="discipline-name">Architecture Designing</h3>
+                <div class="discipline-desc-wrapper">
+                  <p class="discipline-desc">
+                    Creating innovative architectural designs that blend creativity, functionality, and sustainability. We transform ideas into thoughtfully planned spaces, balancing aesthetics, comfort, and practicality while ensuring every project reflects unique requirements, modern design principles, and a vision built around people, purpose, and lasting value.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Service 2: Liaisoning -->
+            <article class="discipline-card" data-index="1">
+              <div class="discipline-icon-box" aria-hidden="true">
+                <svg class="arch-svg-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor">
+                  <path d="M10 6h20l10 10v24a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" stroke-width="2.2" stroke-linejoin="round"/>
+                  <path d="M30 6v10h10" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="23" cy="29" r="6" stroke-width="2.2"/>
+                  <path d="M20 29l2 2 4-4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="discipline-details">
+                <h3 class="discipline-name">Liaisoning</h3>
+                <div class="discipline-desc-wrapper">
+                  <p class="discipline-desc">
+                    We simplify complex approval processes through efficient coordination with government departments and regulatory authorities. From documentation to statutory permissions, our liaisoning services ensure smooth communication, timely clearances, and compliance, helping projects progress seamlessly while minimizing administrative challenges and unnecessary delays throughout every development stage.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Service 3: Project Management (PMC) -->
+            <article class="discipline-card" data-index="2">
+              <div class="discipline-icon-box" aria-hidden="true">
+                <svg class="arch-svg-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor">
+                  <rect x="8" y="10" width="22" height="30" rx="3" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M15 6h8a2 2 0 0 1 2 2v2H13V8a2 2 0 0 1 2-2z" stroke-width="2.2" fill="none"/>
+                  <path d="M14 18h10M14 24h6M14 30h8" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="35" cy="31" r="5.5" stroke-width="2.2"/>
+                  <path d="M35 22v3M35 37v3M26 31h3M41 31h3M29 25l2 2M39 35l2 2M29 37l2-2M39 27l2-2" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="discipline-details">
+                <h3 class="discipline-name">Project Management (PMC)</h3>
+                <div class="discipline-desc-wrapper">
+                  <p class="discipline-desc">
+                    We provide comprehensive project management services, overseeing every stage from planning to execution. Through effective coordination, quality monitoring, budget management, and timeline control, we ensure projects progress efficiently, maintain high standards, minimise risks, and achieve successful delivery while meeting client expectations and project objectives.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Service 4: Interior Designing -->
+            <article class="discipline-card" data-index="3">
+              <div class="discipline-icon-box" aria-hidden="true">
+                <svg class="arch-svg-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor">
+                  <path d="M12 28h24v8a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2v-8z" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M10 24c0-4.4 3.6-8 8-8h12c4.4 0 8 3.6 8 8v12H10V24z" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M7 26h5v10H7zM36 26h5v10h-5z" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M14 38v4M34 38v4" stroke-width="2.2" stroke-linecap="round"/>
+                  <rect x="18" y="5" width="12" height="7" rx="1.5" stroke-width="1.8"/>
+                  <path d="M21 9h6" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="discipline-details">
+                <h3 class="discipline-name">Interior Designing</h3>
+                <div class="discipline-desc-wrapper">
+                  <p class="discipline-desc">
+                    DSA is a versatile design firm known for its expertise in functional design. We collaborate with clients of all sizes, creating beautiful, practical spaces tailored to your style &amp; budget.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Service 5: Industrial Shades -->
+            <article class="discipline-card" data-index="4">
+              <div class="discipline-icon-box" aria-hidden="true">
+                <svg class="arch-svg-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor">
+                  <path d="M6 24 Q24 14 42 24" stroke-width="2.4" stroke-linecap="round"/>
+                  <path d="M8 28 Q24 18 40 28" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2 3"/>
+                  <path d="M10 26v16M24 19v23M38 26v16" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M6 42h8M20 42h8M34 42h8" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M24 6v4M12 9l3 3M36 9l-3 3" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="discipline-details">
+                <h3 class="discipline-name">Industrial Shades</h3>
+                <div class="discipline-desc-wrapper">
+                  <p class="discipline-desc">
+                    We design and deliver durable industrial shading solutions tailored to diverse operational requirements. Combining structural strength, functional design, and quality materials, our solutions provide effective coverage, enhance workspace usability, and create practical environments suited for industrial facilities, commercial spaces, and large-scale infrastructure developments.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         Our Latest Projects Section
+         Horizontal Scroll Track (Moves Left to Right on Scroll)
+         Cards Pop Out & Image Size Increases on Hover
+         ========================================================================= -->
+    <section id="projects" class="latest-projects-section" aria-label="Our Latest Projects">
+      <div class="projects-header-wrap">
+        <div class="projects-header-left">
+          <span class="projects-eyebrow">PORTFOLIO</span>
+          <h2 class="projects-headline">Our Latest Projects</h2>
+        </div>
+        <div class="projects-header-right-actions">
+          <div class="projects-carousel-nav" aria-label="Project Carousel Controls">
+            <button class="proj-nav-btn prev" id="projPrevBtn" aria-label="Previous Project Cards" title="View Previous Projects">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <button class="proj-nav-btn next" id="projNextBtn" aria-label="Next Project Cards" title="View Next Projects">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Horizontal Motion Track Viewport -->
+      <div class="projects-motion-viewport" id="projectsViewport">
+        <div class="projects-motion-track" id="projectsTrack">
+          
+          <!-- Card 1: RESIDENTIAL -->
+          <article class="project-card">
+            <div class="project-card-link">
+              <div class="project-img-box">
+                <img 
+                  src="assets/images/project-residential.jpg" 
+                  alt="Residential Architecture — Dream Space Architects" 
+                  class="project-card-img"
+                  loading="lazy"
+                >
+                <div class="project-card-gradient" aria-hidden="true"></div>
+                <div class="project-category-badge">RESIDENTIAL</div>
+                
+                <div class="project-info-overlay">
+                  <h3 class="project-title">Tanish Park &amp; Residences</h3>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: COMMERCIAL -->
+          <article class="project-card">
+            <div class="project-card-link">
+              <div class="project-img-box">
+                <img 
+                  src="assets/images/project-commercial.jpg" 
+                  alt="Commercial Architecture — Dream Space Architects" 
+                  class="project-card-img"
+                  loading="lazy"
+                >
+                <div class="project-card-gradient" aria-hidden="true"></div>
+                <div class="project-category-badge">COMMERCIAL</div>
+                
+                <div class="project-info-overlay">
+                  <h3 class="project-title">Corporate Towers &amp; Plazas</h3>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: BUNGALOW -->
+          <article class="project-card">
+            <div class="project-card-link">
+              <div class="project-img-box">
+                <img 
+                  src="assets/images/project-bungalow.jpg" 
+                  alt="Bungalows &amp; Luxury Villas — Dream Space Architects" 
+                  class="project-card-img"
+                  loading="lazy"
+                >
+                <div class="project-card-gradient" aria-hidden="true"></div>
+                <div class="project-category-badge">BUNGALOW</div>
+                
+                <div class="project-info-overlay">
+                  <h3 class="project-title">Cantilever Luxury Bungalows &amp; Villas</h3>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4: LANDSCAPE -->
+          <article class="project-card">
+            <div class="project-card-link">
+              <div class="project-img-box">
+                <img 
+                  src="assets/images/project-landscape.jpg" 
+                  alt="Landscape Architecture — Dream Space Architects" 
+                  class="project-card-img"
+                  loading="lazy"
+                >
+                <div class="project-card-gradient" aria-hidden="true"></div>
+                <div class="project-category-badge">LANDSCAPE</div>
+                
+                <div class="project-info-overlay">
+                  <h3 class="project-title">Eco-Promenades &amp; Courtyards</h3>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 5: INDUSTRIAL SHADES -->
+          <article class="project-card">
+            <div class="project-card-link">
+              <div class="project-img-box">
+                <img 
+                  src="Modern Industrial Warehouse Exterior.jpg" 
+                  alt="Industrial Shades &amp; Warehousing — Dream Space Architects" 
+                  class="project-card-img"
+                  loading="lazy"
+                >
+                <div class="project-card-gradient" aria-hidden="true"></div>
+                <div class="project-category-badge">INDUSTRIAL SHADES</div>
+                
+                <div class="project-info-overlay">
+                  <h3 class="project-title">Industrial Shades &amp; Warehouse Infrastructure</h3>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         Trusted By Section (Reference Matching: Dark Grid with Subtle Intersection Points)
+         White Monochrome Logos turning Orange on Hover
+         ========================================================================= -->
+    <section id="trusted-by" class="trusted-by-section" aria-label="Trusted By Clients &amp; Partners">
+      <div class="trusted-container">
+        
+        <div class="trusted-header">
+          <span class="trusted-eyebrow">PARTNERS &amp; COLLABORATORS</span>
+          <h2 class="trusted-headline">Trusted By</h2>
+        </div>
+
+        <div class="trusted-grid-wrap">
+          <div class="trusted-grid">
+            
+            <!-- Logo 1: 11.png -->
+            <div class="trusted-logo-card" data-index="1">
+              <div class="trusted-logo-box">
+                <img src="assets/images/logos/white-11.png" alt="Client Logo 1" class="logo-state-normal" loading="lazy">
+                <img src="assets/images/logos/orange-11.png" alt="Client Logo 1" class="logo-state-hover" loading="lazy">
+              </div>
+              <span class="grid-cross tr" aria-hidden="true">+</span>
+            </div>
+
+            <!-- Logo 2: 22.png -->
+            <div class="trusted-logo-card" data-index="2">
+              <div class="trusted-logo-box">
+                <img src="assets/images/logos/white-22.png" alt="Client Logo 2" class="logo-state-normal" loading="lazy">
+                <img src="assets/images/logos/orange-22.png" alt="Client Logo 2" class="logo-state-hover" loading="lazy">
+              </div>
+              <span class="grid-cross tr" aria-hidden="true">+</span>
+            </div>
+
+            <!-- Logo 3: 33.png -->
+            <div class="trusted-logo-card" data-index="3">
+              <div class="trusted-logo-box">
+                <img src="assets/images/logos/white-33.png" alt="Client Logo 3" class="logo-state-normal" loading="lazy">
+                <img src="assets/images/logos/orange-33.png" alt="Client Logo 3" class="logo-state-hover" loading="lazy">
+              </div>
+              <span class="grid-cross tr" aria-hidden="true">+</span>
+            </div>
+
+            <!-- Logo 4: 44.png -->
+            <div class="trusted-logo-card" data-index="4">
+              <div class="trusted-logo-box">
+                <img src="assets/images/logos/white-44.png" alt="Client Logo 4" class="logo-state-normal" loading="lazy">
+                <img src="assets/images/logos/orange-44.png" alt="Client Logo 4" class="logo-state-hover" loading="lazy">
+              </div>
+            </div>
+
+            <!-- Logo 5: 55.png -->
+            <div class="trusted-logo-card" data-index="5">
+              <div class="trusted-logo-box">
+                <img src="assets/images/logos/white-55.png" alt="Client Logo 5" class="logo-state-normal" loading="lazy">
+                <img src="assets/images/logos/orange-55.png" alt="Client Logo 5" class="logo-state-hover" loading="lazy">
+              </div>
+              <span class="grid-cross tr" aria-hidden="true">+</span>
+            </div>
+
+            <!-- Logo 6: 66.png -->
+            <div class="trusted-logo-card" data-index="6">
+              <div class="trusted-logo-box">
+                <img src="assets/images/logos/white-66.png" alt="Client Logo 6" class="logo-state-normal" loading="lazy">
+                <img src="assets/images/logos/orange-66.png" alt="Client Logo 6" class="logo-state-hover" loading="lazy">
+              </div>
+              <span class="grid-cross tr" aria-hidden="true">+</span>
+            </div>
+
+            <!-- Logo 7: 77.png -->
+            <div class="trusted-logo-card" data-index="7">
+              <div class="trusted-logo-box">
+                <img src="assets/images/logos/white-77.png" alt="Client Logo 7" class="logo-state-normal" loading="lazy">
+                <img src="assets/images/logos/orange-77.png" alt="Client Logo 7" class="logo-state-hover" loading="lazy">
+              </div>
+              <span class="grid-cross tr" aria-hidden="true">+</span>
+            </div>
+
+            <!-- Logo 8: 88.png -->
+            <div class="trusted-logo-card" data-index="8">
+              <div class="trusted-logo-box">
+                <img src="assets/images/logos/white-88.png" alt="Client Logo 8" class="logo-state-normal" loading="lazy">
+                <img src="assets/images/logos/orange-88.png" alt="Client Logo 8" class="logo-state-hover" loading="lazy">
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         Our Client Says Section (Reference Matching: 3-Column Testimonial Showcase)
+         Left: Heading & Eyebrow | Center: Distinctive Architectural Visual | Right: Quote & Controls
+         ========================================================================= -->
+    <section id="client-says" class="client-says-section" aria-label="Our Client Testimonials">
+      <div class="client-says-container">
+        
+        <div class="client-says-grid">
+          
+          <!-- Column 1: Top Left Heading & Context (Title Case, Clean) -->
+          <div class="client-col-left">
+            <div class="client-heading-block">
+              <span class="client-eyebrow">TESTIMONIALS &amp; RECOGNITION</span>
+              <h2 class="client-headline">Our Client Says</h2>
+              <p class="client-subtext">
+                Personal relationships, enduring built forms, and trust forged through architectural integrity across Pune and Maharashtra.
+              </p>
+            </div>
+          </div>
+
+          <!-- Column 2: Center Architectural Visual for Each Review -->
+          <div class="client-col-center">
+            <div class="client-image-carousel" id="clientImgCarousel">
+              
+              <!-- Review 1 Image: Mr. Vasant Kate -->
+              <div class="client-image-slide is-active" data-slide="0">
+                <div class="client-img-wrapper">
+                  <img src="assets/images/review-1-vasant-kate.jpg" alt="Architectural Project — Mr. Vasant Kate" class="client-showcase-photo" loading="lazy">
+                </div>
+              </div>
+
+              <!-- Review 2 Image: Vision Creative Group -->
+              <div class="client-image-slide" data-slide="1">
+                <div class="client-img-wrapper">
+                  <img src="assets/images/review-2-vision-creative.jpg" alt="Architectural Project — Vision Creative Group" class="client-showcase-photo" loading="lazy">
+                </div>
+              </div>
+
+              <!-- Review 3 Image: Pratham Yash Builders -->
+              <div class="client-image-slide" data-slide="2">
+                <div class="client-img-wrapper">
+                  <img src="assets/images/review-3-pratham-yash.jpg" alt="Architectural Project — Pratham Yash Builders" class="client-showcase-photo" loading="lazy">
+                </div>
+              </div>
+
+              <!-- Review 4 Image: Giritirtha Associates -->
+              <div class="client-image-slide" data-slide="3">
+                <div class="client-img-wrapper">
+                  <img src="assets/images/review-4-giritirtha.jpg" alt="Architectural Project — Giritirtha Associates" class="client-showcase-photo" loading="lazy">
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Column 3: Right Quote, Author & Arrow Navigation (Uncropped) -->
+          <div class="client-col-right">
+            
+            <div class="client-quote-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="currentColor">
+                <path d="M10 8c-3.3 0-6 2.7-6 6v10h10V14H8c0-1.1.9-2 2-2V8zm16 0c-3.3 0-6 2.7-6 6v10h10V14h-6c0-1.1.9-2 2-2V8z"/>
+              </svg>
+            </div>
+
+            <div class="client-reviews-carousel" id="clientReviewCarousel">
+              
+              <!-- Review 1 Content -->
+              <div class="client-review-slide is-active" data-slide="0">
+                <blockquote class="client-quote-text">
+                  “We've known them for more than five years now, and our planning has been with them since. The planning and designing they've done over the years have been phenomenal. Customers should receive satisfactory returns for every square foot, and that's only possible because of Ar. Mahendra Thakur's designing and styling in the Pune and Pimpri Chinchwad Region.”
+                </blockquote>
+                <div class="client-author-info">
+                  <h3 class="client-author-name">Mr. Vasant Kate</h3>
+                </div>
+              </div>
+
+              <!-- Review 2 Content -->
+              <div class="client-review-slide" data-slide="1">
+                <blockquote class="client-quote-text">
+                  “We have built or renovated several buildings and several homes in the past. Dream Space Architects is a design firm, and from the very first meeting through the final walk-through, we had been thoroughly impressed with them. Mahendra Thakur and his team showed the rare ability to quickly and fairly resolve any disputes, whether with ourselves, the local authority, suppliers, or the sub-contractors. believe me! I would (and already have) recommend Mahendra Thakur and his firm to anyone who is facing any construction project.”
+                </blockquote>
+                <div class="client-author-info">
+                  <h3 class="client-author-name">Vision Creative Group</h3>
+                </div>
+              </div>
+
+              <!-- Review 3 Content -->
+              <div class="client-review-slide" data-slide="2">
+                <blockquote class="client-quote-text">
+                  “I've had the great pleasure of collaborating with Dream Space Architects on several projects over the years. Ar. Mahendra Thakur, the driving force behind the firm has a unique way of balancing environmental stewardship, great design, and realistic budgets. He never ceases to impress me with his ability to come up with ideas for sustainable design, weaving them together in beautiful, creative ways.”
+                </blockquote>
+                <div class="client-author-info">
+                  <h3 class="client-author-name">Pratham Yash Builders</h3>
+                </div>
+              </div>
+
+              <!-- Review 4 Content -->
+              <div class="client-review-slide" data-slide="3">
+                <blockquote class="client-quote-text">
+                  “Top-of-the-line company. Great working with you!!! The most important part of any construction project... the planning process. Look no further than Mahendra Thakur and his staff for all planning and construction needs; they are the best!”
+                </blockquote>
+                <div class="client-author-info">
+                  <h3 class="client-author-name">Giritirtha Associates</h3>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Bottom Right Navigation Arrows -->
+            <div class="client-nav-controls">
+              <button class="client-arrow-btn prev" id="clientPrevBtn" aria-label="Previous Review" title="Previous Review">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+              </button>
+              <button class="client-arrow-btn next" id="clientNextBtn" aria-label="Next Review" title="Next Review">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         Insights & Knowledge (Blog Section)
+         Editorial Grid with Dynamic Typography, Badge Badges, and Hover Elevation
+         ========================================================================= -->
+    <section id="insights" class="insights-section" aria-label="Insights &amp; Knowledge">
+      <div class="insights-container">
+        
+        <!-- Header Row: Headline & Description on Left, CTA on Right -->
+        <div class="insights-header-row">
+          <div class="insights-header-left">
+            <span class="insights-eyebrow">INSIGHTS &amp; KNOWLEDGE</span>
+            <h2 class="insights-headline">
+              Thoughtful Design.<br>
+              Better Spaces.
+            </h2>
+            <p class="insights-desc">
+              Explore ideas, insights and expert perspectives on architecture, interior design, sustainable materials and evolving construction practices. Discover how thoughtful planning, innovative solutions and intelligent design shape the spaces we live and work in.
+            </p>
+          </div>
+
+          <div class="insights-header-right">
+            <a href="#insights" class="insights-cta-btn">
+              <span>EXPLORE ALL INSIGHTS</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- 3-Column Article Cards Grid -->
+        <div class="insights-cards-grid">
+          
+          <!-- Article 1: ARCHITECTURE -->
+          <article class="insight-card">
+            <div class="insight-card-inner">
+              <div class="insight-img-frame">
+                <img 
+                  src="assets/images/blog-1-architecture.jpg" 
+                  alt="Beyond Aesthetics: The Role of Architecture in Everyday Living" 
+                  class="insight-card-img"
+                  loading="lazy"
+                >
+                <div class="insight-tag-pill">
+                  <span class="tag-dot dot-purple"></span>
+                  <span class="tag-label">ARCHITECTURE</span>
+                </div>
+              </div>
+
+              <div class="insight-content-block">
+                <div class="insight-meta">
+                  <span class="insight-read-time">5 MIN READ</span>
+                  <span class="meta-separator">•</span>
+                  <span class="insight-date">APR 2026</span>
+                </div>
+                <h3 class="insight-title">
+                  Beyond Aesthetics: The Role of Architecture in Everyday Living
+                </h3>
+                <p class="insight-summary">
+                  How spatial proportion, daylighting, and ergonomic layouts unconsciously elevate wellness and everyday human vitality.
+                </p>
+                <div class="insight-read-more">
+                  <span>Read Article</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Article 2: SUSTAINABILITY -->
+          <article class="insight-card">
+            <div class="insight-card-inner">
+              <div class="insight-img-frame">
+                <img 
+                  src="assets/images/blog-2-sustainability.jpg" 
+                  alt="Building for Tomorrow: Materials That Make Architecture More Sustainable" 
+                  class="insight-card-img"
+                  loading="lazy"
+                >
+                <div class="insight-tag-pill">
+                  <span class="tag-dot dot-green"></span>
+                  <span class="tag-label">SUSTAINABILITY</span>
+                </div>
+              </div>
+
+              <div class="insight-content-block">
+                <div class="insight-meta">
+                  <span class="insight-read-time">6 MIN READ</span>
+                  <span class="meta-separator">•</span>
+                  <span class="insight-date">MAR 2026</span>
+                </div>
+                <h3 class="insight-title">
+                  Building for Tomorrow: Materials That Make Architecture More Sustainable
+                </h3>
+                <p class="insight-summary">
+                  Examining low-carbon embodied materials, passive thermal mass, and circular timber systems shaping resilient habitats.
+                </p>
+                <div class="insight-read-more">
+                  <span>Read Article</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Article 3: TECHNOLOGY -->
+          <article class="insight-card">
+            <div class="insight-card-inner">
+              <div class="insight-img-frame">
+                <img 
+                  src="assets/images/blog-3-technology.jpg" 
+                  alt="AI in Architecture: Transforming the Way We Design Spaces" 
+                  class="insight-card-img"
+                  loading="lazy"
+                >
+                <div class="insight-tag-pill">
+                  <span class="tag-dot dot-blue"></span>
+                  <span class="tag-label">TECHNOLOGY</span>
+                </div>
+              </div>
+
+              <div class="insight-content-block">
+                <div class="insight-meta">
+                  <span class="insight-read-time">4 MIN READ</span>
+                  <span class="meta-separator">•</span>
+                  <span class="insight-date">FEB 2026</span>
+                </div>
+                <h3 class="insight-title">
+                  AI in Architecture: Transforming the Way We Design Spaces
+                </h3>
+                <p class="insight-summary">
+                  From generative structural topologies to environmental microclimate simulations: the computational future of DSA studios.
+                </p>
+                <div class="insight-read-more">
+                  <span>Read Article</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         Frequently Asked Questions (FAQs) Section
+         Reference Matching: 2-Column Split (Left: Bold Headline & Context, Right: Interactive Accordion Cards)
+         ========================================================================= -->
+    <section id="faqs" class="faqs-section" aria-label="Frequently Asked Questions">
+      <div class="faqs-container">
+        
+        <div class="faqs-layout">
+          
+          <!-- Left Column: Headline, Description & Contact Prompt -->
+          <div class="faqs-intro-col">
+            <span class="faqs-eyebrow">COMMON INQUIRIES &amp; CLARITY</span>
+            <h2 class="faqs-headline">FAQ'S</h2>
+            <p class="faqs-desc">
+              Everything you need to know about working with Dream Space Architects on architectural planning, liaisoning, project management, and construction in Pune and Maharashtra.
+            </p>
+
+            <div class="faqs-contact-card">
+              <div class="contact-pulse-dot" aria-hidden="true"></div>
+              <div class="contact-card-text">
+                <span class="contact-card-label">Have a specific project question?</span>
+                <a href="contact.html" class="contact-card-link">Consult Ar. Mahendra Thakur ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Accordion Stack -->
+          <div class="faqs-accordion-col" id="faqsAccordion">
+            
+            <!-- FAQ Item 1 (Active by default) -->
+            <div class="faq-item is-open" data-faq="0">
+              <button class="faq-question-btn" aria-expanded="true">
+                <span class="faq-question-text">What architectural services does Dream Space Architects provide in Pune?</span>
+                <span class="faq-toggle-circle" aria-hidden="true">
+                  <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </button>
+              <div class="faq-answer-collapse">
+                <div class="faq-answer-inner">
+                  <p>
+                    We provide end-to-end architectural designing, master planning, interior architecture, landscape design, and structural liaisoning across residential towers, commercial corporate plazas, bespoke luxury bungalows, and pre-engineered industrial shades.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ Item 2 -->
+            <div class="faq-item" data-faq="1">
+              <button class="faq-question-btn" aria-expanded="false">
+                <span class="faq-question-text">How does Dream Space Architects handle government sanctions and liaisoning in Pune?</span>
+                <span class="faq-toggle-circle" aria-hidden="true">
+                  <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </button>
+              <div class="faq-answer-collapse">
+                <div class="faq-answer-inner">
+                  <p>
+                    With over 17 years of specialized liaisoning expertise across PMC, PCMC, PMRDA, and MIDC authorities, our team manages statutory permissions, building sanction approvals, fire NOCs, environmental clearances, and completion certificates seamlessly, eliminating administrative bottlenecks.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ Item 3 -->
+            <div class="faq-item" data-faq="2">
+              <button class="faq-question-btn" aria-expanded="false">
+                <span class="faq-question-text">What is the typical architectural design and execution workflow?</span>
+                <span class="faq-toggle-circle" aria-hidden="true">
+                  <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </button>
+              <div class="faq-answer-collapse">
+                <div class="faq-answer-inner">
+                  <p>
+                    Our structured process involves five comprehensive phases: (1) Site analysis &amp; spatial feasibility, (2) Concept design &amp; 3D visualization, (3) Statutory sanction documentation &amp; liaisoning, (4) Detailed construction drawings &amp; BOQ estimation, and (5) Project Management Consultancy (PMC) with periodic on-site quality and timeline audits.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ Item 4 -->
+            <div class="faq-item" data-faq="3">
+              <button class="faq-question-btn" aria-expanded="false">
+                <span class="faq-question-text">Do you work with both large-scale commercial developers and private bungalow owners?</span>
+                <span class="faq-toggle-circle" aria-hidden="true">
+                  <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </button>
+              <div class="faq-answer-collapse">
+                <div class="faq-answer-inner">
+                  <p>
+                    Yes. We deliver tailored architectural solutions across scales—from multi-acre commercial developments, IT parks, and logistics warehouses to custom cantilevered luxury villas and private residential estates across Pune and Maharashtra.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ Item 5 -->
+            <div class="faq-item" data-faq="4">
+              <button class="faq-question-btn" aria-expanded="false">
+                <span class="faq-question-text">How do you ensure sustainable and climate-responsive building design?</span>
+                <span class="faq-toggle-circle" aria-hidden="true">
+                  <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </button>
+              <div class="faq-answer-collapse">
+                <div class="faq-answer-inner">
+                  <p>
+                    We weave bioclimatic passive design principles into every project—optimizing sun angles, thermal mass, cross-ventilation, rainwater harvesting, solar energy integration, and locally sourced materials to deliver comfortable spaces with minimal ecological footprints.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+        <!-- =========================================================================
+         Architectural Consultation CTA Banner
+         "Let's stay connected!" with Unrolled Blueprint & Consultation Form
+         ========================================================================= -->
+    <section id="cta" class="cta-connected-section" aria-label="Let's Stay Connected">
+      <div class="cta-banner-wrapper">
+        <div class="cta-banner-container">
+          
+          <!-- Left Column: Typography & Input Form -->
+          <div class="cta-banner-content">
+            <h2 class="cta-banner-eyebrow">Let's stay connected!</h2>
+            <p class="cta-banner-title">Contact us and let's start a<br>conversation today.</p>
+            
+            <form class="cta-banner-form" id="ctaConnectedForm" novalidate>
+              <div class="cta-banner-form-row">
+                <!-- Field 1: Name (Mandatory) -->
+                <div class="cta-banner-field-group">
+                  <input 
+                    type="text" 
+                    name="name" 
+                    id="ctaNameInput" 
+                    class="cta-banner-input" 
+                    placeholder="Name" 
+                    required
+                    aria-label="Your Name"
+                  >
+                </div>
+
+                <!-- Field 2: Mobile No. (Mandatory) -->
+                <div class="cta-banner-field-group">
+                  <input 
+                    type="tel" 
+                    name="mobile" 
+                    id="ctaMobileInput" 
+                    class="cta-banner-input" 
+                    placeholder="Mobile No." 
+                    required
+                    maxlength="10"
+                    pattern="[0-9]{10}"
+                    inputmode="numeric"
+                    aria-label="Mobile Number (10 digits)"
+                  >
+                </div>
+
+                <!-- Field 3: Email ID (Mandatory) -->
+                <div class="cta-banner-field-group">
+                  <input 
+                    type="email" 
+                    name="email" 
+                    id="ctaEmailInput" 
+                    class="cta-banner-input" 
+                    placeholder="Email ID" 
+                    required
+                    aria-label="Email Address"
+                  >
+                </div>
+
+                <!-- Submit Button -->
+                <div class="cta-banner-btn-group">
+                  <button type="submit" class="cta-banner-btn" id="ctaSubmitBtn">
+                    <span>Get Free Consultation</span>
+                  </button>
+                </div>
+              </div>
+              <div class="cta-form-feedback" id="ctaFormFeedback" aria-live="polite"></div>
+            </form>
+          </div>
+
+
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+    <!-- =========================================================================
+       Architectural Signature Orange Footer (Reference Image 1)
+       Vibrant DSA Orange Background with Centered Logo, Nav, Socials & Bottom Credits
+       ========================================================================= -->
+  <footer class="site-footer orange-footer" id="contact" role="contentinfo" aria-label="Site Footer">
+    <div class="orange-footer-container">
+      
+      <!-- Top: Centered DSA Brand Logo -->
+      <div class="orange-footer-logo-wrap">
+        <a href="#home" class="orange-footer-logo-link" aria-label="Dream Space Architects — Return to Home">
+          <img src="Footer DSA_Logo.png" alt="Dream Space Architects Logo" class="orange-footer-logo-img">
+        </a>
+      </div>
+
+      <!-- Center: Clean Horizontal Navigation Menu -->
+      <nav class="orange-footer-nav" aria-label="Footer Navigation">
+        <a href="#home" class="orange-nav-link">HOME</a>
+        <a href="about.html" class="orange-nav-link">ABOUT DSA</a>
+        <a href="team.html" class="orange-nav-link">OUR TEAM</a>
+        <a href="projects.html" class="orange-nav-link">PROJECTS</a>
+        <a href="dsa-diaries.html" class="orange-nav-link">DSA DIARIES</a>
+        <a href="blogs.html" class="orange-nav-link">BLOG</a>
+        <a href="careers.html" class="orange-nav-link">CAREER</a>
+        <a href="contact.html" class="orange-nav-link">CONTACT US</a>
+      </nav>
+
+      <!-- Center: Social Media Icons Row -->
+      <div class="orange-footer-socials" aria-label="Social Media Profiles">
+        <a href="https://www.instagram.com/dreamspace_architects_pune/" target="_blank" rel="noopener noreferrer" class="orange-social-btn" aria-label="Instagram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+        <a href="https://www.facebook.com/people/Dreamspace-Architects/100085934891922/" target="_blank" rel="noopener noreferrer" class="orange-social-btn" aria-label="Facebook">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/company/dream-space-architects-pune/" target="_blank" rel="noopener noreferrer" class="orange-social-btn" aria-label="LinkedIn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+          </svg>
+        </a>
+        <a href="https://www.youtube.com/@DreamSpaceArchitectsPune" target="_blank" rel="noopener noreferrer" class="orange-social-btn" aria-label="YouTube">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Bottom Credits Bar: Left Copyright, Center/Right Brand Credit & Circular Back To Top Button -->
+      <div class="orange-footer-bottom">
+        <div class="orange-footer-bottom-left">
+          <p class="orange-copyright-text">
+            &copy; 2026 Dream Space Architects. All Rights Reserved.
+          </p>
+        </div>
+
+        <div class="orange-footer-bottom-center">
+          <p class="orange-credit-text">
+            Brand Design &amp; Management by <a href="https://thedesignnarrative.in/" target="_blank" rel="noopener noreferrer" class="orange-credit-link">The Design Narrative</a>.
+          </p>
+        </div>
+
+        <div class="orange-footer-bottom-right">
+          <button type="button" class="orange-circle-top-btn" id="backToTopBtn" aria-label="Scroll back to top of page">
+            <svg class="orange-top-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="19" x2="12" y2="5"></line>
+              <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Main JavaScript File -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

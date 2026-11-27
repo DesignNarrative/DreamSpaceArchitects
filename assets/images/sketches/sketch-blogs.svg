@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Conceptual Journal, Architect's Sketchbook & Geometric Form Studies -->
+  <g class="sketch-lines" opacity="0.88">
+    <!-- Sketchbook sheet border -->
+    <rect x="80" y="70" width="440" height="310" rx="6" stroke-width="1.5" stroke-dasharray="8 5" />
+    <path d="M 80 110 L 520 110" stroke-width="1.2" />
+    <text x="100" y="96" font-family="'Courier New', monospace" font-size="12" font-weight="bold" fill="currentColor">DSA JOURNAL // DISCOURSE &amp; THEORY</text>
+    
+    <!-- Geometric interlocking forms -->
+    <g stroke-width="2">
+      <!-- Polyhedron / geometric massing -->
+      <polygon points="170,160 260,140 310,190 270,270 170,250" />
+      <polygon points="260,140 350,150 380,220 310,190" />
+      <polygon points="310,190 380,220 340,290 270,270" />
+      <polygon points="170,250 270,270 240,340 150,310" />
+    </g>
+    <!-- Hatching & section cut -->
+    <g stroke-width="0.9">
+      <path d="M 180,180 L 250,160 M 185,195 L 255,175 M 190,210 L 260,190 M 195,225 L 265,205" />
+      <path d="M 280,220 L 330,240 M 285,235 L 335,255 M 290,250 L 340,270" />
+    </g>
+    <!-- Drafting annotations and callouts -->
+    <path d="M 380 220 L 440 210 M 440 210 L 470 210" stroke-width="1.2" />
+    <text x="445" y="200" font-family="'Courier New', monospace" font-size="10" fill="currentColor">VOLUMETRIC FOLD</text>
+    <path d="M 240 340 L 240 365 M 240 365 L 290 365" stroke-width="1.2" />
+    <text x="295" y="369" font-family="'Courier New', monospace" font-size="10" fill="currentColor">FOUNDATION AXIS</text>
+  </g>
+</svg>

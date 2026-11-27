@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Join Dream Space Architects (DSA) — Contemporary architectural practice based in Pimpri Chinchwad, Pune. Current openings for Senior Architect, Junior Architect, and Office Administrator.">
+  <title>Careers — Dream Space Architects | Current Openings & Design Studio Careers</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="DSA_Logo2.png">
+
+  <!-- Preconnect to Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Primary Styling -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="careers-page-body">
+
+  <!-- =========================================================================
+       Floating Header with Clean Transparent Rectangle (Matching Home & Projects)
+       ========================================================================= -->
+  <header class="dsa-header-wrapper" role="banner">
+    <div class="brand-pill-container">
+      <a href="index.html#home" id="dsaLogoLink" class="pill-logo-link" aria-label="Dream Space Architects Home" title="Dream Space Architects — Return to Home">
+        <img src="DSA_Logo2.png" alt="Dream Space Architects Logo" class="dsa-logo-img">
+      </a>
+      <span class="pill-divider" aria-hidden="true"></span>
+      <button id="pillHamburgerBtn" class="pill-hamburger-btn skyline-menu-trigger" aria-label="Open Navigation Menu" title="Open Menu">
+        <div class="skyline-icon" aria-hidden="true">
+          <span class="skyline-bar bar-1"></span>
+          <span class="skyline-bar bar-2"></span>
+          <span class="skyline-bar bar-3"></span>
+        </div>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       Slide-In Architectural Navigation Overlay (Zero Scroll Required - Fits 100vh)
+       ========================================================================= -->
+  <div id="slideOverlay" class="slide-menu-overlay" role="dialog" aria-modal="true" aria-label="Site Navigation">
+    <div class="overlay-bg-grid" aria-hidden="true"></div>
+
+    <div class="overlay-header">
+      <div class="overlay-brand">
+        <a href="index.html#home" class="overlay-logo-link" onclick="closeSlideMenu();">
+          <img src="DSA_Logo2.png" alt="DSA Logo" class="overlay-brand-logo">
+        </a>
+      </div>
+
+      <div class="overlay-controls">
+        <button id="overlaySearchBtn" class="overlay-search-btn" aria-label="Search Archives" title="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="16.5" y1="16.5" x2="22" y2="22"></line>
+          </svg>
+        </button>
+
+        <button id="overlayCloseBtn" class="overlay-close-btn" aria-label="Close Navigation" title="Close Menu (Esc)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="overlay-body">
+      <div class="overlay-sketch-col">
+        <div class="sketch-frame">
+          <img id="sketch-about" class="sketch-image-layer" src="assets/images/sketches/sketch-about.svg" alt="About Site Master Plan">
+          <img id="sketch-projects" class="sketch-image-layer" src="assets/images/sketches/sketch-projects.svg" alt="Projects Cantilever Structure">
+          <img id="sketch-events" class="sketch-image-layer" src="assets/images/sketches/sketch-events.svg" alt="DSA Diaries Pavilion Structure">
+          <img id="sketch-blogs" class="sketch-image-layer" src="assets/images/sketches/sketch-blogs.svg" alt="Design Journal and Form Studies">
+          <img id="sketch-career" class="sketch-image-layer active" src="assets/images/sketches/sketch-career.svg" alt="Design Studio and Workshop">
+          <img id="sketch-contact" class="sketch-image-layer" src="assets/images/sketches/sketch-contact.svg" alt="DSA Studio Elevation">
+        </div>
+      </div>
+
+      <nav class="overlay-nav-col">
+        <ul class="nav-links-list">
+          <li class="nav-item-row" data-sketch="about">
+            <div class="nav-item-content">
+              <a href="about.html" class="nav-link-main">About Us</a>
+            </div>
+          </li>
+
+          <!-- Our Team -->
+          <li class="nav-item-row" data-sketch="about">
+            <div class="nav-item-content">
+              <a href="team.html" class="nav-link-main">Our Team</a>
+            </div>
+          </li>
+
+          <li class="nav-item-row" data-sketch="projects">
+            <div class="nav-item-content">
+              <a href="projects.html" class="nav-link-main">Projects</a>
+            </div>
+          </li>
+          <li class="nav-item-row" data-sketch="events">
+            <div class="nav-item-content">
+              <a href="dsa-diaries.html" class="nav-link-main">DSA Diaries</a>
+            </div>
+          </li>
+          <li class="nav-item-row" data-sketch="blogs">
+            <div class="nav-item-content">
+              <a href="blogs.html" class="nav-link-main">Blogs</a>
+            </div>
+          </li>
+          <li class="nav-item-row is-hovered" data-sketch="career">
+            <div class="nav-item-content">
+              <a href="careers.html" class="nav-link-main">Career</a>
+            </div>
+          </li>
+          <li class="nav-item-row" data-sketch="contact">
+            <div class="nav-item-content">
+              <a href="contact.html" class="nav-link-main">Contact us</a>
+            </div>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="overlay-footer">
+      <div class="theme-mode-box">
+        <span class="mode-label">MODE</span>
+        <div class="mode-toggle-group">
+          <button id="lightModeBtn" class="mode-btn active" type="button">Light</button>
+          <button id="darkModeBtn" class="mode-btn" type="button">Dark</button>
+        </div>
+      </div>
+      <div class="overlay-quick-contact">
+        <a href="tel:+919823555761" class="overlay-phone">+91 98235 55761</a>
+        <a href="mailto:Info@dsarch.in" class="overlay-email">Info@dsarch.in</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div id="searchModal" class="search-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="search-modal-backdrop" id="searchBackdrop"></div>
+    <div class="search-modal-box">
+      <div class="search-input-wrap">
+        <svg class="search-icon-inside" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="16.5" y1="16.5" x2="22" y2="22"></line>
+        </svg>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search careers, roles, studio..." autocomplete="off">
+        <button id="searchCloseBtn" class="search-close-x" aria-label="Close Search">&times;</button>
+      </div>
+      <div class="search-results-area">
+        <span class="search-results-hint">Popular Searches:</span>
+        <div class="suggestion-pills">
+          <a href="#openings" class="sugg-pill">Senior Architect</a>
+          <a href="#openings" class="sugg-pill">Junior Architect</a>
+          <a href="#openings" class="sugg-pill">Office Administrator</a>
+          <a href="#openings" class="sugg-pill">Pimpri Chinchwad</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MAIN CAREERS PAGE CONTENT
+       ========================================================================= -->
+  <main id="main-content" class="careers-main-wrapper">
+
+    <!-- 1. HERO SECTION (WITH ARCHITECTURAL FIRM BANNER IMAGES) -->
+    <section class="careers-hero-section" aria-label="Careers Hero">
+      <div class="careers-container">
+        
+        <div class="careers-hero-grid">
+          
+          <!-- Left Column: Eye-Catching Typography & Studio Call-To-Action -->
+          <div class="careers-hero-text-col">
+            
+            <!-- Top Hiring Pill Badge -->
+            <div class="hiring-pill-badge" role="status">
+              <span class="hiring-pulse-dot" aria-hidden="true"></span>
+              <svg class="hiring-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+              </svg>
+              <span class="hiring-badge-text">WE ARE HIRING</span>
+            </div>
+
+            <!-- Hero Headline (Reference Matched Typography in Title Case) -->
+            <h1 class="careers-hero-headline">
+              <span class="hero-line-block">Make Your</span>
+              <span class="hero-line-block">Next</span>
+              <span class="hero-accent-text">Move Matter</span>
+            </h1>
+
+            <!-- Tagline -->
+            <p class="careers-tagline">
+              CREATE. INNOVATE. <span class="tagline-highlight">GROW WITH US.</span>
+            </p>
+
+            <!-- Persuasive Pitch Copy -->
+            <p class="careers-desc">
+              Passionate about spatial innovation, sustainable architecture, and structural craft? Dream Space Architects is expanding its core studio in Pimpri Chinchwad, Pune. Send your resume and portfolio to <a href="mailto:Info@dsarch.in" class="hero-email-link">Info@dsarch.in</a> and take the next step in your career.
+            </p>
+
+            <!-- Hero Action Button -->
+            <div class="careers-hero-actions">
+              <a href="#openings" class="careers-primary-btn">
+                <span>View Current Openings</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <polyline points="19 12 12 19 5 12"></polyline>
+                </svg>
+              </a>
+            </div>
+
+          </div>
+
+          <!-- Right Column: 3 Staggered Architectural Firm Photo Cards -->
+          <div class="careers-hero-visual-col">
+            <div class="hero-photo-trio" aria-label="DSA Studio Culture Gallery">
+              
+              <!-- Card 1: Architectural Drafting & Planning -->
+              <div class="trio-card card-left">
+                <div class="trio-card-inner">
+                  <img src="assets/images/architect-drafting.jpg" alt="Architectural Drafting at DSA Studio" class="trio-img" loading="eager">
+                  <div class="trio-overlay-gradient"></div>
+                  <div class="trio-caption">
+                    <span class="caption-tag">STUDIO</span>
+                    <span class="caption-title">Drafting &amp; Precision</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 2: Landmark Commercial Architecture (Offset Downward for Architectural Stagger) -->
+              <div class="trio-card card-center">
+                <div class="trio-card-inner">
+                  <img src="assets/images/project-commercial.jpg" alt="Landmark Commercial Architecture by DSA" class="trio-img" loading="eager">
+                  <div class="trio-overlay-gradient"></div>
+                  <div class="trio-caption">
+                    <span class="caption-tag">LANDMARKS</span>
+                    <span class="caption-title">Commercial Scale</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 3: Blueprint Tools & Technical Drawings -->
+              <div class="trio-card card-right">
+                <div class="trio-card-inner">
+                  <img src="assets/images/architectural-blueprint-tools.jpg" alt="Architectural Tools & Precision Detailing" class="trio-img" loading="eager">
+                  <div class="trio-overlay-gradient"></div>
+                  <div class="trio-caption">
+                    <span class="caption-tag">CRAFT</span>
+                    <span class="caption-title">Blueprint &amp; Detail</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2. CURRENT OPENINGS MATRIX SECTION (MATCHING HOME PAGE FONTS & SIZES) -->
+    <section id="openings" class="careers-summary-matrix-section" aria-label="Current Job Openings">
+      <div class="careers-container">
+        
+        <div class="matrix-card">
+          <div class="matrix-header">
+            <div class="matrix-header-left">
+              <span class="matrix-eyebrow">CAREER BOARD</span>
+              <h2 class="matrix-title">Current Openings</h2>
+            </div>
+            <div class="matrix-header-right">
+              <span class="matrix-badge">5 OPEN VACANCIES</span>
+            </div>
+          </div>
+
+          <!-- Structured Responsive Job Openings Table -->
+          <div class="matrix-table-wrap">
+            <table class="careers-matrix-table">
+              <thead>
+                <tr>
+                  <th scope="col">Positions</th>
+                  <th scope="col">Vacancy</th>
+                  <th scope="col">Location</th>
+                  <th scope="col">Type</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                <!-- Role 1: Senior Architect (Replaced from Senior Interior) -->
+                <tr>
+                  <td class="pos-title-cell">
+                    <div class="pos-name">Senior Architect</div>
+                    <span class="pos-sub">High-Density Townships, Commercial Landmarks &amp; Master Planning</span>
+                  </td>
+                  <td>
+                    <span class="vacancy-pill">2 Openings</span>
+                  </td>
+                  <td>
+                    <div class="loc-text">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                      <span>Pimpri Chinchwad Pune</span>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="work-type-tag">Full-Time</span>
+                  </td>
+                  <td>
+                    <a href="#apply-form-section" class="table-view-btn apply-job-btn" data-role="Senior Architect (2 Vacancies)">Apply Now ↗</a>
+                  </td>
+                </tr>
+
+                <!-- Role 2: Junior Architect -->
+                <tr>
+                  <td class="pos-title-cell">
+                    <div class="pos-name">Junior Architect</div>
+                    <span class="pos-sub">Concept Development, Municipal Sanctioning &amp; Working Drawings</span>
+                  </td>
+                  <td>
+                    <span class="vacancy-pill">2 Openings</span>
+                  </td>
+                  <td>
+                    <div class="loc-text">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                      <span>Pimpri Chinchwad Pune</span>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="work-type-tag">Full-Time</span>
+                  </td>
+                  <td>
+                    <a href="#apply-form-section" class="table-view-btn apply-job-btn" data-role="Junior Architect (2 Vacancies)">Apply Now ↗</a>
+                  </td>
+                </tr>
+
+                <!-- Role 3: Office Administrator (New Role) -->
+                <tr>
+                  <td class="pos-title-cell">
+                    <div class="pos-name">Office Administrator</div>
+                    <span class="pos-sub">Studio Operations, Document Coordination &amp; Client Scheduling</span>
+                  </td>
+                  <td>
+                    <span class="vacancy-pill">1 Opening</span>
+                  </td>
+                  <td>
+                    <div class="loc-text">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                      <span>Pimpri Chinchwad Pune</span>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="work-type-tag">Full-Time</span>
+                  </td>
+                  <td>
+                    <a href="#apply-form-section" class="table-view-btn apply-job-btn" data-role="Office Administrator (1 Vacancy)">Apply Now ↗</a>
+                  </td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. WHY BUILD WITH DSA (CULTURE & PERKS - MATCHING HOME PAGE FONTS) -->
+    <section class="careers-perks-section" aria-label="Why Join Dream Space Architects">
+      <div class="careers-container">
+        
+        <div class="perks-header">
+          <span class="perks-eyebrow">OUR STUDIO ENVIRONMENT</span>
+          <h2 class="perks-title">Why Build Your Career at DSA?</h2>
+          <p class="perks-desc">
+            We don't just draw buildings; we engineer spaces that inspire generations. Here is how we empower our architects and designers.
+          </p>
+        </div>
+
+        <div class="perks-grid">
+          
+          <div class="perk-box">
+            <div class="perk-num">01</div>
+            <h3 class="perk-name">Landmark Scale Projects</h3>
+            <p class="perk-text">
+              Lead 19,000+ sq.m. commercial townships, luxury private estates, and civic institutions that actively redefine Pune's urban landscape.
+            </p>
+          </div>
+
+          <div class="perk-box">
+            <div class="perk-num">02</div>
+            <h3 class="perk-name">Collaborative Studio Culture</h3>
+            <p class="perk-text">
+              Zero bureaucracy. Open design critiques, direct collaboration with founding partners, and an environment that celebrates fresh architectural experimentation.
+            </p>
+          </div>
+
+          <div class="perk-box">
+            <div class="perk-num">03</div>
+            <h3 class="perk-name">Modern BIM &amp; 3D Stack</h3>
+            <p class="perk-text">
+              Work with state-of-the-art software, Lumion rendering, BIM workflows, parametric tools, and real-time client presentation suites.
+            </p>
+          </div>
+
+          <div class="perk-box">
+            <div class="perk-num">04</div>
+            <h3 class="perk-name">Accelerated Career Trajectory</h3>
+            <p class="perk-text">
+              Fast-track leadership opportunities, real on-site execution experience, contractor meetings, and proactive support for Council of Architecture licenses.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. APPLICATION SUBMISSION FORM (MATCHING HOME PAGE FONTS) -->
+    <section class="careers-form-section" id="apply-form-section" aria-label="Direct Application Form">
+      <div class="careers-container">
+        
+        <div class="apply-form-wrapper">
+          <div class="apply-form-header">
+            <span class="apply-eyebrow">JOIN OUR COLLECTIVE</span>
+            <h2 class="apply-title">Direct Application</h2>
+            <p class="apply-desc">
+              Fill out the form below or drop your credentials directly to <a href="mailto:Info@dsarch.in" class="apply-link">Info@dsarch.in</a>.
+            </p>
+          </div>
+
+          <form id="careersForm" class="careers-interactive-form">
+            <div class="form-row-grid">
+              
+              <div class="form-group">
+                <label for="applicantName" class="form-label">Full Name *</label>
+                <input type="text" id="applicantName" class="form-input" placeholder="e.g. Rahul Sharma" required>
+              </div>
+
+              <div class="form-group">
+                <label for="applicantEmail" class="form-label">Email Address *</label>
+                <input type="email" id="applicantEmail" class="form-input" placeholder="e.g. rahul@example.com" required>
+              </div>
+
+            </div>
+
+            <div class="form-row-grid">
+              
+              <div class="form-group">
+                <label for="applicantPhone" class="form-label">Phone Number *</label>
+                <input type="tel" id="applicantPhone" class="form-input" placeholder="10-digit mobile number" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);" required>
+              </div>
+
+              <div class="form-group">
+                <label for="applicantRole" class="form-label">Position Applying For *</label>
+                <select id="applicantRole" class="form-select" required>
+                  <option value="" disabled selected>Select Position</option>
+                  <option value="Senior Architect (2 Vacancies)">Senior Architect (2 Vacancies • Pimpri Chinchwad)</option>
+                  <option value="Junior Architect (2 Vacancies)">Junior Architect (2 Vacancies • Pimpri Chinchwad)</option>
+                  <option value="Office Administrator (1 Vacancy)">Office Administrator (1 Vacancy • Pimpri Chinchwad)</option>
+                  <option value="General Architectural Application">General Portfolio Submission</option>
+                </select>
+              </div>
+
+            </div>
+
+            <div class="form-group">
+              <label for="applicantPortfolio" class="form-label">Portfolio &amp; CV Link (Google Drive / Behance / Website) *</label>
+              <input type="url" id="applicantPortfolio" class="form-input" placeholder="https://drive.google.com/... or https://behance.net/..." required>
+            </div>
+
+            <div class="form-group">
+              <label for="applicantMessage" class="form-label">Brief Introduction &amp; Experience Summary</label>
+              <textarea id="applicantMessage" class="form-textarea" rows="4" placeholder="Tell us about your architectural philosophy, software expertise, and why you would like to join Dream Space Architects..."></textarea>
+            </div>
+
+            <div class="form-action-row">
+              <button type="submit" class="form-submit-btn" id="submitAppBtn">
+                <span>SUBMIT APPLICATION ↗</span>
+              </button>
+              <p class="form-security-note">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <span>Your information is kept strictly confidential.</span>
+              </p>
+            </div>
+
+            <div id="formSuccessToast" class="form-toast-msg" role="alert" style="display: none;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Application received! Our design team will review your portfolio and reach out shortly.</span>
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       SIGNATURE DSA ORANGE FOOTER (MATCHING HOME & PROJECTS PAGES)
+       ========================================================================= -->
+  <footer class="site-footer orange-footer" id="contact" role="contentinfo" aria-label="Site Footer">
+    <div class="orange-footer-container">
+      
+      <!-- Top: Centered DSA Brand Logo -->
+      <div class="orange-footer-logo-wrap">
+        <a href="index.html#home" class="orange-footer-logo-link" aria-label="Dream Space Architects — Return to Home">
+          <img src="Footer DSA_Logo.png" alt="Dream Space Architects Logo" class="orange-footer-logo-img">
+        </a>
+      </div>
+
+      <!-- Center: Clean Horizontal Navigation Menu -->
+      <nav class="orange-footer-nav" aria-label="Footer Navigation">
+        <a href="index.html#home" class="orange-nav-link">HOME</a>
+        <a href="about.html" class="orange-nav-link">ABOUT DSA</a>
+        <a href="team.html" class="orange-nav-link">OUR TEAM</a>
+        <a href="projects.html" class="orange-nav-link">PROJECTS</a>
+        <a href="dsa-diaries.html" class="orange-nav-link">DSA DIARIES</a>
+        <a href="blogs.html" class="orange-nav-link">BLOG</a>
+        <a href="careers.html" class="orange-nav-link">CAREER</a>
+        <a href="contact.html" class="orange-nav-link">CONTACT US</a>
+      </nav>
+
+      <!-- Center: Social Media Icons Row -->
+      <div class="orange-footer-socials" aria-label="Social Media Profiles">
+        <a href="https://www.instagram.com/dreamspace_architects_pune/" target="_blank" rel="noopener noreferrer" class="orange-social-btn" aria-label="Instagram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+        <a href="https://www.facebook.com/people/Dreamspace-Architects/100085934891922/" target="_blank" rel="noopener noreferrer" class="orange-social-btn" aria-label="Facebook">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/company/dream-space-architects-pune/" target="_blank" rel="noopener noreferrer" class="orange-social-btn" aria-label="LinkedIn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+          </svg>
+        </a>
+        <a href="https://www.youtube.com/@DreamSpaceArchitectsPune" target="_blank" rel="noopener noreferrer" class="orange-social-btn" aria-label="YouTube">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Bottom Credits Bar -->
+      <div class="orange-footer-bottom">
+        <div class="orange-footer-bottom-left">
+          <p class="orange-copyright-text">
+            &copy; 2026 Dream Space Architects. All Rights Reserved.
+          </p>
+        </div>
+
+        <div class="orange-footer-bottom-center">
+          <p class="orange-credit-text">
+            Brand Design &amp; Management by <a href="https://thedesignnarrative.in/" target="_blank" rel="noopener noreferrer" class="orange-credit-link">The Design Narrative</a>.
+          </p>
+        </div>
+
+        <div class="orange-footer-bottom-right">
+          <button type="button" class="orange-circle-top-btn" id="backToTopBtn" aria-label="Scroll back to top of page">
+            <svg class="orange-top-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="19" x2="12" y2="5"></line>
+              <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Master JavaScript Logic -->
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Handle 'Apply Now' click from the Openings table to pre-select position in the application form
+    document.querySelectorAll('.apply-job-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const role = btn.getAttribute('data-role');
+        const select = document.getElementById('applicantRole');
+        if (select && role) {
+          select.value = role;
+        }
+        const nameInput = document.getElementById('applicantName');
+        if (nameInput) {
+          setTimeout(() => nameInput.focus(), 300);
+        }
+      });
+    });
+
+    // Careers Interactive Form Submission Handler
+    const careersForm = document.getElementById('careersForm');
+    if (careersForm) {
+      careersForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const submitBtn = document.getElementById('submitAppBtn');
+        const toast = document.getElementById('formSuccessToast');
+        
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.innerText = 'Submitting Application...';
+        }
+
+        setTimeout(() => {
+          if (toast) {
+            toast.style.display = 'flex';
+          }
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerText = 'APPLICATION SENT ✓';
+          }
+          careersForm.reset();
+        }, 800);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DSA Diaries — Visual Chronicles & Architectural Gallery of Dream Space Architects in Pune.">
+  <title>DSA Diaries — Dream Space Architects | Pune</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="DSA_Logo2.png">
+
+  <!-- Current Website Fonts Exclusively -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    /* =========================================================================
+       CLEAN, MODERN ARCHITECTURAL PHOTO GALLERY (17 EXCLUSIVE PHOTOS)
+       ========================================================================= */
+    body.clean-diaries-body {
+      background-color: var(--bg-primary, #faf9f6);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      width: 100%;
+      min-height: 100vh;
+      font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+    }
+
+    [data-theme="dark"] body.clean-diaries-body {
+      background-color: #0c0b0a;
+    }
+
+    /* Fixed Top-Left Header Pill (Matching Home Page) */
+    .dsa-header-wrapper {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 2.2rem 3.5rem;
+      z-index: 1000;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start; /* TOP LEFT SIDE */
+      box-sizing: border-box;
+      transition: padding 0.35s ease;
+    }
+
+    .brand-pill-container {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 1.15rem;
+      padding: 0.65rem 1.35rem;
+      background: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-theme="dark"] .brand-pill-container {
+      background: rgba(20, 19, 17, 0.55);
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .brand-pill-container:hover {
+      background: rgba(255, 255, 255, 0.65);
+      border-color: rgba(234, 88, 12, 0.4);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.14);
+    }
+
+    [data-theme="dark"] .brand-pill-container:hover {
+      background: rgba(26, 25, 22, 0.75);
+      border-color: rgba(234, 88, 12, 0.4);
+    }
+
+    .dsa-logo-img {
+      height: 34px;
+      max-width: 145px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Main Pure Photo Gallery Container */
+    .clean-diaries-gallery {
+      width: 100%;
+      max-width: 1720px;
+      margin: 0 auto;
+      padding: 125px 28px 100px 28px;
+      box-sizing: border-box;
+    }
+
+    .clean-diaries-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      align-items: start;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .clean-diaries-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    /* Pure Photo Card */
+    .clean-photo-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 6px;
+      background: #141414;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease;
+      will-change: transform;
+    }
+
+    .clean-photo-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
+    }
+
+    .clean-photo-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .clean-photo-card:hover .clean-photo-img {
+      transform: scale(1.045);
+    }
+
+    /* Sleek Expand Overlay */
+    .clean-photo-hover-veil {
+      position: absolute;
+      inset: 0;
+      background: rgba(14, 13, 11, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .clean-photo-card:hover .clean-photo-hover-veil {
+      opacity: 1;
+    }
+
+    .clean-expand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #ea580c;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(234, 88, 12, 0.45);
+      transform: scale(0.8);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .clean-photo-card:hover .clean-expand-icon {
+      transform: scale(1);
+    }
+
+    /* Responsive Grid */
+    @media (max-width: 1200px) {
+      .clean-diaries-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .clean-diaries-gallery {
+        padding: 110px 20px 80px 20px;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .clean-diaries-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .dsa-header-wrapper {
+        padding: 1.4rem 1.6rem;
+      }
+      .clean-diaries-gallery {
+        padding: 95px 14px 60px 14px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .clean-diaries-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .dsa-header-wrapper {
+        padding: 1rem 1.2rem;
+      }
+      .clean-diaries-gallery {
+        padding: 85px 12px 50px 12px;
+      }
+      .clean-photo-hover-veil {
+        opacity: 0;
+      }
+    }
+
+    /* Minimalist High-Speed Lightbox */
+    .clean-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      background: rgba(10, 10, 10, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .clean-lightbox.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .clean-lightbox-close {
+      position: absolute;
+      top: 24px;
+      right: 28px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+      transition: all 0.2s ease;
+    }
+
+    .clean-lightbox-close:hover {
+      background: #ea580c;
+      border-color: #ea580c;
+      transform: scale(1.08);
+    }
+
+    .clean-lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+      transition: all 0.2s ease;
+    }
+
+    .clean-lightbox-nav:hover {
+      background: #ea580c;
+      border-color: #ea580c;
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .clean-lightbox-prev { left: 24px; }
+    .clean-lightbox-next { right: 24px; }
+
+    .clean-lightbox-inner {
+      max-width: 90vw;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .clean-lightbox-image {
+      max-width: 100%;
+      max-height: 84vh;
+      object-fit: contain;
+      border-radius: 4px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+      user-select: none;
+    }
+
+    .clean-lightbox-counter {
+      margin-top: 14px;
+      font-family: var(--font-mono, 'Space Mono', monospace);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: #9ca3af;
+      text-transform: uppercase;
+    }
+
+    .clean-lightbox-counter span {
+      color: #ea580c;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body class="clean-diaries-body">
+
+  <!-- =========================================================================
+       FLOATING TOP-LEFT LOGO & SKYLINE MENU PILL (EXACTLY LIKE HOME PAGE)
+       ========================================================================= -->
+  <header class="dsa-header-wrapper" role="banner">
+    <div class="brand-pill-container">
+      <a href="index.html#home" id="dsaLogoLink" class="pill-logo-link" aria-label="Dream Space Architects Home" title="Dream Space Architects — Return to Home">
+        <img src="DSA_Logo2.png" alt="Dream Space Architects Logo" class="dsa-logo-img">
+      </a>
+      <span class="pill-divider" aria-hidden="true"></span>
+      <button id="pillHamburgerBtn" class="pill-hamburger-btn skyline-menu-trigger" aria-label="Open Navigation Menu" title="Open Menu">
+        <div class="skyline-icon" aria-hidden="true">
+          <span class="skyline-bar bar-1"></span>
+          <span class="skyline-bar bar-2"></span>
+          <span class="skyline-bar bar-3"></span>
+        </div>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       SLIDE-IN ARCHITECTURAL NAVIGATION OVERLAY (POWERED BY MAIN.JS)
+       ========================================================================= -->
+  <div id="slideOverlay" class="slide-menu-overlay" role="dialog" aria-modal="true" aria-label="Site Navigation">
+    <div class="overlay-bg-grid" aria-hidden="true"></div>
+
+    <div class="overlay-header">
+      <div class="overlay-brand">
+        <a href="index.html#home" class="overlay-logo-link" onclick="closeSlideMenu();">
+          <img src="DSA_Logo2.png" alt="DSA Logo" class="overlay-brand-logo">
+        </a>
+      </div>
+
+      <div class="overlay-controls">
+        <button id="overlaySearchBtn" class="overlay-search-btn" aria-label="Search Archives" title="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="16.5" y1="16.5" x2="22" y2="22"></line>
+          </svg>
+        </button>
+
+        <button id="overlayCloseBtn" class="overlay-close-btn" aria-label="Close Navigation" title="Close Menu (Esc)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="overlay-body">
+      <div class="overlay-sketch-col">
+        <div class="sketch-frame">
+          <img id="sketch-about" class="sketch-image-layer" src="assets/images/sketches/sketch-about.svg" alt="About Site Master Plan">
+          <img id="sketch-projects" class="sketch-image-layer" src="assets/images/sketches/sketch-projects.svg" alt="Projects Cantilever Structure">
+          <img id="sketch-events" class="sketch-image-layer active" src="assets/images/sketches/sketch-events.svg" alt="DSA Diaries Pavilion Structure">
+          <img id="sketch-blogs" class="sketch-image-layer" src="assets/images/sketches/sketch-blogs.svg" alt="Design Journal and Form Studies">
+          <img id="sketch-career" class="sketch-image-layer" src="assets/images/sketches/sketch-career.svg" alt="Design Studio and Workshop">
+          <img id="sketch-contact" class="sketch-image-layer" src="assets/images/sketches/sketch-contact.svg" alt="DSA Studio Elevation">
+        </div>
+      </div>
+
+      <nav class="overlay-nav-col">
+        <ul class="nav-links-list">
+          <li class="nav-item-row" data-sketch="about">
+            <div class="nav-item-content">
+              <a href="about.html" class="nav-link-main">About Us</a>
+            </div>
+          </li>
+
+          <!-- Our Team -->
+          <li class="nav-item-row" data-sketch="about">
+            <div class="nav-item-content">
+              <a href="team.html" class="nav-link-main">Our Team</a>
+            </div>
+          </li>
+
+          <li class="nav-item-row" data-sketch="projects">
+            <div class="nav-item-content">
+              <a href="projects.html" class="nav-link-main">Projects</a>
+            </div>
+          </li>
+          <li class="nav-item-row is-hovered" data-sketch="events">
+            <div class="nav-item-content">
+              <a href="dsa-diaries.html" class="nav-link-main">DSA Diaries</a>
+            </div>
+          </li>
+          <li class="nav-item-row" data-sketch="blogs">
+            <div class="nav-item-content">
+              <a href="blogs.html" class="nav-link-main">Blogs</a>
+            </div>
+          </li>
+          <li class="nav-item-row" data-sketch="career">
+            <div class="nav-item-content">
+              <a href="careers.html" class="nav-link-main">Career</a>
+            </div>
+          </li>
+          <li class="nav-item-row" data-sketch="contact">
+            <div class="nav-item-content">
+              <a href="contact.html" class="nav-link-main">Contact us</a>
+            </div>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="overlay-footer">
+      <div class="theme-mode-box">
+        <span class="mode-label">MODE</span>
+        <div class="mode-toggle-group">
+          <button id="lightModeBtn" class="mode-btn active" type="button">Light</button>
+          <button id="darkModeBtn" class="mode-btn" type="button">Dark</button>
+        </div>
+      </div>
+      <div class="overlay-quick-contact">
+        <a href="tel:+919823555761" class="overlay-phone">+91 98235 55761</a>
+        <a href="mailto:Info@dsarch.in" class="overlay-email">Info@dsarch.in</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div id="searchModal" class="search-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="search-modal-backdrop" id="searchBackdrop"></div>
+    <div class="search-modal-box">
+      <div class="search-input-wrap">
+        <svg class="search-icon-inside" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="16.5" y1="16.5" x2="22" y2="22"></line>
+        </svg>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search architectural projects, disciplines..." autocomplete="off">
+        <button id="searchCloseBtn" class="search-close-x" aria-label="Close Search">&times;</button>
+      </div>
+      <div class="search-results-area">
+        <span class="search-results-hint">Quick Links:</span>
+        <div class="suggestion-pills">
+          <a href="projects.html" class="sugg-pill">Projects</a>
+          <a href="blogs.html" class="sugg-pill">Blogs</a>
+          <a href="careers.html" class="sugg-pill">Careers</a>
+          <a href="contact.html" class="sugg-pill">Contact</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MAIN: 17 EXCLUSIVE FRESH & UNIQUE PHOTOS GALLERY
+       ========================================================================= -->
+  <main id="main-content" class="clean-diaries-gallery">
+    <div class="clean-diaries-grid" id="photoGrid">
+      
+      <div class="clean-diaries-col" data-col="1">
+        
+        <div class="clean-photo-card" 
+             data-id="1" 
+             data-name="das1.jpg"
+             data-src="assets/images/diaries/das1.jpg" 
+             role="button" 
+             tabindex="0" 
+             aria-label="View photo das1.jpg">
+          <img src="assets/images/diaries/das1.jpg" 
+               alt="das1.jpg" 
+               class="clean-photo-img" 
+               loading="lazy">
+          <div class="clean-photo-hover-veil" aria-hidden="true">
+            <div class="clean-expand-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="clean-photo-card" 
+             data-id="5" 
+             data-name="Dream Space-1 (10).jpg"
+             data-src="assets/images/diaries/Dream%20Space-1%20(10).jpg" 
+             role="button" 
+             tabindex="0" 
+             aria-label="View photo Dream Space-1 (10).jpg">
+          <img src="assets/images/diaries/Dream%20Space-1%20(10).jpg" 
+               alt="Dream Space-1 (10).jpg" 
+               class="clean-photo-img" 
+               loading="lazy">
+          <div class="clean-photo-hover-veil" aria-hidden="true">
+            <div class="clean-expand-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="clean-photo-card" 
+             data-id="9" 
+             data-name="Dream Space-2  (11).jpg"
+             data-src="assets/images/diaries/Dream%20Space-2%20%20(11).jpg" 
+             role="button" 
+             tabindex="0" 
+             aria-label="View photo Dream Space-2  (11).jpg">
+          <img src="assets/images/diaries/Dream%20Space-2%20%20(11).jpg" 
+               alt="Dream Space-2  (11).jpg" 
+               class="clean-photo-img" 
+               loading="lazy">
+          <div class="clean-photo-hover-veil" aria-hidden="true">
+            <div class="clean-expand-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="clean-photo-card" 
+             data-id="13" 
+             data-name="dsa3.jpg"
+             data-src="assets/images/diaries/dsa3.jpg" 
+             role="button" 
+             tabindex="0" 
+             aria-label="View photo dsa3.jpg">
+          <img src="assets/images/diaries/dsa3.jpg" 
+               alt="dsa3.jpg" 
+               class="clean-photo-img" 
+               loading="lazy">
+          <div class="clean-photo-hover-veil" aria-hidden="true">
+            <div class="clean-expand-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="clean-photo-card" 
+             data-id="17" 
+             data-name="dsa12.jpg"
+             data-src="assets/images/diaries/dsa12.jpg" 
+             role="button" 
+             tabindex="0" 
+             aria-label="View photo dsa12.jpg">
+          <img src="assets/images/diaries/dsa12.jpg" 
+               alt="dsa12.jpg" 
+               class="clean-photo-img" 
+               loading="lazy">
+          <div class="clean-photo-hover-veil" aria-hidden="true">
+            <div class="clean-expand-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="clean-diaries-col" data-col="2">
+        
+        <div class="clean-photo-card" 
+             data-id="2" 
+             data-name="das6.jpg"
+             data-src="assets/images/diaries/das6.jpg" 
+             role="button" 
+             tabindex="0" 
+             aria-label="View photo das6.jpg">
+          <img src="assets/images/diaries/das6.jpg" 
+               alt="das6.jpg" 
+               class="clean-photo-img" 
+               loading="lazy">
+          <div class="clean-photo-hover-veil" aria-hidden="true">
+            <div class="clean-expand-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="clean-photo-card" 
+             data-id="6" 
+             data-name="Dream Space-1 (13).jpg"
+             data-src="assets/images/diaries/Dream%20Space-1%20(13).jpg" 
+             role="button" 
+             tabindex="0" 
+             aria-label="View photo Dream Space-1 (13).jpg">
+          <img src="assets/images/diaries/Dream%20Space-1%20(13).jpg" 
+               alt="Dream Space-1 (13).jpg" 
+               class="clean-photo-img" 
+               loading="lazy">
+          <div class="clean-photo-hover-veil" aria-hidden="true">
+            <div class="clean-expand-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="clean-photo-card" 
+             data-id="10" 
+             data-name="Dream Space-2  (12).jpg"
+             data-src="assets/images/diaries/Dream%20Space-2%20%20(12).jpg" 
+             role="button" 
+             tabindex="0" 
+             aria-label="View photo Dream Space-2  (12).jpg">
+          <img src="assets/images/diaries/Dream%20Space-2%20%20(12).jpg" 
+               alt="Dream Space-2  (12).jpg" 
+               class="clean-photo-img" 
+               loading="lazy">
+          <div class="clean-photo-hover-veil" aria-hidden="true">
+            <div class="clean-expand-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="clean-photo-card" 
+             data-id="14" 
+             data-name="dsa4.jpg"
+             data-src="assets/images/diaries/dsa4.jpg" 
+             role="button" 
+             tabindex="0" 
+             aria-label="View photo dsa4.jpg">
+          <img src="assets/images/diaries/dsa4.jpg" 
+               alt="dsa4.jpg" 
+               class="clean-photo-img" 
+               loading="lazy">
+          <div class="clean-photo-hover-veil" aria-hidden="true">
+            <div class="clean-expand-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="clean-diaries-col" data-col="3">
+        
+        <div class="clean-photo-card" 
+             data-id="3" 
+             data-name="das8.jpg"
+             data-src="assets/images/diaries/das8.jpg" 
+             role="button" 
+             tabindex="0" 
+             aria-label="View photo das8.jpg">
+          <img src="assets/images/diaries/das8.jpg" 
+               alt="das8.jpg" 
+               class="clean-photo-img" 
+               loading="lazy">
+          <div class="clean-photo-hover-veil" aria-hidden="true">
+            <div class="clean-expand-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="clean-photo-card" 
+             data-id="7" 
+             data-name="Dream Space-1 (18).jpg"
+             data-src="assets/images/diaries/Dream%20Space-1%20(18).jpg" 
+             role="button" 
+             tabindex="0" 
+             aria-label="View photo Dream Space-1 (18).jpg">
+          <img src="assets/images/diaries/Dream%20Space-1%20(18).jpg" 
+               alt="Dream Space-1 (18).jpg" 
+               class="clean-photo-img" 
+               loading="lazy">
+          <div class="clean-photo-hover-veil" aria-hidden="true">
+            <div class="clean-expand-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="clean-photo-card" 
+             data-id="11" 
+             data-name="Dream Space-3 (11).jpg"
+             data-src="assets/images/diaries/Dream%20Space-3%20(11).jpg" 
+             role="button" 
+             tabindex="0" 
+             aria-label="View photo Dream Space-3 (11).jpg">
+          <img src="assets/images/diaries/Dream%20Space-3%20(11).jpg" 
+               alt="Dream Space-3 (11).jpg" 
+               class="clean-photo-img" 
+               loading="lazy">
+          <div class="clean-photo-hover-veil" aria-hidden="true">
+            <div class="clean-expand-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="clean-photo-card" 
+             data-id="15" 
+             data-name="dsa5.jpg"
+             data-src="assets/images/diaries/dsa5.jpg" 
+             role="button" 
+             tabindex="0" 
+             aria-label="View photo dsa5.jpg">
+          <img src="assets/images/diaries/dsa5.jpg" 
+               alt="dsa5.jpg" 
+               class="clean-photo-img" 
+               loading="lazy">
+          <div class="clean-photo-hover-veil" aria-hidden="true">
+            <div class="clean-expand-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="clean-diaries-col" data-col="4">
+        
+        <div class="clean-photo-card" 
+             data-id="4" 
+             data-name="das9.jpg"
+             data-src="assets/images/diaries/das9.jpg" 
+             role="button" 
+             tabindex="0" 
+             aria-label="View photo das9.jpg">
+          <img src="assets/images/diaries/das9.jpg" 
+               alt="das9.jpg" 
+               class="clean-photo-img" 
+               loading="lazy">
+          <div class="clean-photo-hover-veil" aria-hidden="true">
+            <div class="clean-expand-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="clean-photo-card" 
+             data-id="8" 
+             data-name="Dream Space-2  (3).jpg"
+             data-src="assets/images/diaries/Dream%20Space-2%20%20(3).jpg" 
+             role="button" 
+             tabindex="0" 
+             aria-label="View photo Dream Space-2  (3).jpg">
+          <img src="assets/images/diaries/Dream%20Space-2%20%20(3).jpg" 
+               alt="Dream Space-2  (3).jpg" 
+               class="clean-photo-img" 
+               loading="lazy">
+          <div class="clean-photo-hover-veil" aria-hidden="true">
+            <div class="clean-expand-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="clean-photo-card" 
+             data-id="12" 
+             data-name="dsa2.jpg"
+             data-src="assets/images/diaries/dsa2.jpg" 
+             role="button" 
+             tabindex="0" 
+             aria-label="View photo dsa2.jpg">
+          <img src="assets/images/diaries/dsa2.jpg" 
+               alt="dsa2.jpg" 
+               class="clean-photo-img" 
+               loading="lazy">
+          <div class="clean-photo-hover-veil" aria-hidden="true">
+            <div class="clean-expand-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="clean-photo-card" 
+             data-id="16" 
+             data-name="dsa10.jpg"
+             data-src="assets/images/diaries/dsa10.jpg" 
+             role="button" 
+             tabindex="0" 
+             aria-label="View photo dsa10.jpg">
+          <img src="assets/images/diaries/dsa10.jpg" 
+               alt="dsa10.jpg" 
+               class="clean-photo-img" 
+               loading="lazy">
+          <div class="clean-photo-hover-veil" aria-hidden="true">
+            <div class="clean-expand-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       FULL-RESOLUTION INTERACTIVE LIGHTBOX (17 PHOTOS)
+       ========================================================================= -->
+  <div id="cleanLightbox" class="clean-lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="High-Resolution Photo Preview">
+    <button type="button" class="clean-lightbox-close" id="lightboxCloseBtn" aria-label="Close Preview (Esc)">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
+    <button type="button" class="clean-lightbox-nav clean-lightbox-prev" id="lightboxPrevBtn" aria-label="Previous Photo (Left Arrow)">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+
+    <button type="button" class="clean-lightbox-nav clean-lightbox-next" id="lightboxNextBtn" aria-label="Next Photo (Right Arrow)">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+
+    <div class="clean-lightbox-inner" id="lightboxInner">
+      <img src="" alt="" class="clean-lightbox-image" id="lightboxMainImg">
+      <div class="clean-lightbox-counter" id="lightboxCounter">
+        PHOTO <span id="curPhotoIdx">1</span> OF 17
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SITE FOOTER — EXACT FROM HOME PAGE AS REQUESTED
+       ========================================================================= -->
+  <footer class="site-footer orange-footer" id="contact" role="contentinfo" aria-label="Site Footer">
+    <div class="orange-footer-container">
+      
+      <!-- Top: Centered DSA Brand Logo -->
+      <div class="orange-footer-logo-wrap">
+        <a href="#home" class="orange-footer-logo-link" aria-label="Dream Space Architects — Return to Home">
+          <img src="Footer DSA_Logo.png" alt="Dream Space Architects Logo" class="orange-footer-logo-img">
+        </a>
+      </div>
+
+      <!-- Center: Clean Horizontal Navigation Menu -->
+      <nav class="orange-footer-nav" aria-label="Footer Navigation">
+        <a href="index.html#home" class="orange-nav-link">HOME</a>
+        <a href="about.html" class="orange-nav-link">ABOUT DSA</a>
+        <a href="team.html" class="orange-nav-link">OUR TEAM</a>
+        <a href="projects.html" class="orange-nav-link">PROJECTS</a>
+        <a href="dsa-diaries.html" class="orange-nav-link">DSA DIARIES</a>
+        <a href="blogs.html" class="orange-nav-link">BLOG</a>
+        <a href="careers.html" class="orange-nav-link">CAREER</a>
+        <a href="contact.html" class="orange-nav-link">CONTACT US</a>
+      </nav>
+
+      <!-- Center: Social Media Icons Row -->
+      <div class="orange-footer-socials" aria-label="Social Media Profiles">
+        <a href="https://www.instagram.com/dreamspace_architects_pune/" target="_blank" rel="noopener noreferrer" class="orange-social-btn" aria-label="Instagram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+        <a href="https://www.facebook.com/people/Dreamspace-Architects/100085934891922/" target="_blank" rel="noopener noreferrer" class="orange-social-btn" aria-label="Facebook">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/company/dream-space-architects-pune/" target="_blank" rel="noopener noreferrer" class="orange-social-btn" aria-label="LinkedIn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+          </svg>
+        </a>
+        <a href="https://www.youtube.com/@DreamSpaceArchitectsPune" target="_blank" rel="noopener noreferrer" class="orange-social-btn" aria-label="YouTube">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Bottom Credits Bar: Left Copyright, Center/Right Brand Credit & Circular Back To Top Button -->
+      <div class="orange-footer-bottom">
+        <div class="orange-footer-bottom-left">
+          <p class="orange-copyright-text">
+            &copy; 2026 Dream Space Architects. All Rights Reserved.
+          </p>
+        </div>
+
+        <div class="orange-footer-bottom-center">
+          <p class="orange-credit-text">
+            Brand Design &amp; Management by <a href="https://thedesignnarrative.in/" target="_blank" rel="noopener noreferrer" class="orange-credit-link">The Design Narrative</a>.
+          </p>
+        </div>
+
+        <div class="orange-footer-bottom-right">
+          <button type="button" class="orange-circle-top-btn" id="backToTopBtn" aria-label="Scroll back to top of page">
+            <svg class="orange-top-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="19" x2="12" y2="5"></line>
+              <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Master Interactive Logic for Navigation, Theme & Overlay -->
+  <script src="assets/js/main.js"></script>
+
+  <!-- Lightweight Lightbox Logic -->
+  <script>
+    const PHOTOS = [{"id":1,"name":"das1.jpg","file":"assets/images/diaries/das1.jpg"},{"id":2,"name":"das6.jpg","file":"assets/images/diaries/das6.jpg"},{"id":3,"name":"das8.jpg","file":"assets/images/diaries/das8.jpg"},{"id":4,"name":"das9.jpg","file":"assets/images/diaries/das9.jpg"},{"id":5,"name":"Dream Space-1 (10).jpg","file":"assets/images/diaries/Dream%20Space-1%20(10).jpg"},{"id":6,"name":"Dream Space-1 (13).jpg","file":"assets/images/diaries/Dream%20Space-1%20(13).jpg"},{"id":7,"name":"Dream Space-1 (18).jpg","file":"assets/images/diaries/Dream%20Space-1%20(18).jpg"},{"id":8,"name":"Dream Space-2  (3).jpg","file":"assets/images/diaries/Dream%20Space-2%20%20(3).jpg"},{"id":9,"name":"Dream Space-2  (11).jpg","file":"assets/images/diaries/Dream%20Space-2%20%20(11).jpg"},{"id":10,"name":"Dream Space-2  (12).jpg","file":"assets/images/diaries/Dream%20Space-2%20%20(12).jpg"},{"id":11,"name":"Dream Space-3 (11).jpg","file":"assets/images/diaries/Dream%20Space-3%20(11).jpg"},{"id":12,"name":"dsa2.jpg","file":"assets/images/diaries/dsa2.jpg"},{"id":13,"name":"dsa3.jpg","file":"assets/images/diaries/dsa3.jpg"},{"id":14,"name":"dsa4.jpg","file":"assets/images/diaries/dsa4.jpg"},{"id":15,"name":"dsa5.jpg","file":"assets/images/diaries/dsa5.jpg"},{"id":16,"name":"dsa10.jpg","file":"assets/images/diaries/dsa10.jpg"},{"id":17,"name":"dsa12.jpg","file":"assets/images/diaries/dsa12.jpg"}];
+    let currentIndex = 0;
+
+    const lightbox = document.getElementById('cleanLightbox');
+    const lightboxImg = document.getElementById('lightboxMainImg');
+    const curPhotoIdx = document.getElementById('curPhotoIdx');
+    const closeBtn = document.getElementById('lightboxCloseBtn');
+    const prevBtn = document.getElementById('lightboxPrevBtn');
+    const nextBtn = document.getElementById('lightboxNextBtn');
+
+    function openLightbox(index) {
+      if (index < 0) index = PHOTOS.length - 1;
+      if (index >= PHOTOS.length) index = 0;
+      currentIndex = index;
+
+      const p = PHOTOS[index];
+      lightboxImg.src = p.file;
+      lightboxImg.alt = p.name;
+      curPhotoIdx.textContent = index + 1;
+
+      lightbox.classList.add('active');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    function nextPhoto() {
+      openLightbox((currentIndex + 1) % PHOTOS.length);
+    }
+
+    function prevPhoto() {
+      openLightbox((currentIndex - 1 + PHOTOS.length) % PHOTOS.length);
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+    if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); nextPhoto(); });
+    if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); prevPhoto(); });
+    if (lightbox) {
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox || e.target.id === 'lightboxInner') closeLightbox();
+      });
+    }
+
+    // Card click events
+    document.querySelectorAll('.clean-photo-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const id = parseInt(card.getAttribute('data-id'), 10);
+        const idx = PHOTOS.findIndex(x => x.id === id);
+        if (idx !== -1) openLightbox(idx);
+      });
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const id = parseInt(card.getAttribute('data-id'), 10);
+          const idx = PHOTOS.findIndex(x => x.id === id);
+          if (idx !== -1) openLightbox(idx);
+        }
+      });
+    });
+
+    // Keyboard support for Lightbox
+    window.addEventListener('keydown', (e) => {
+      if (!lightbox || !lightbox.classList.contains('active')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') nextPhoto();
+      if (e.key === 'ArrowLeft') prevPhoto();
+    });
+
+    // Back to top button in footer
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    if (backToTopBtn) {
+      backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+  </script>
+</body>
+</html>

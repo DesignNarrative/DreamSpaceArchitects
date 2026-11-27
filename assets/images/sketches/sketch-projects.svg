@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Architectural Elevation & Cantilever Concept (Reference Style) -->
+  <g class="sketch-lines" opacity="0.88">
+    <!-- Ground line -->
+    <path d="M 30 380 Q 250 378 570 382" stroke-width="2.5" />
+    <path d="M 40 385 Q 260 384 560 386" stroke-width="1.2" stroke-dasharray="8 6" />
+
+    <!-- Palm trees & landscape hints -->
+    <g stroke-width="1.5">
+      <path d="M 470 380 Q 473 355 470 340 M 470 340 Q 455 330 445 338 M 470 340 Q 470 322 478 326 M 470 340 Q 485 332 490 342 M 470 340 Q 460 348 452 352" />
+      <path d="M 505 380 Q 507 350 503 335 M 503 335 Q 490 325 480 332 M 503 335 Q 508 318 515 322 M 503 335 Q 520 327 523 338" />
+      <path d="M 535 380 Q 536 360 534 348 M 534 348 Q 522 340 516 345 M 534 348 Q 544 338 548 348" />
+    </g>
+
+    <!-- Structural Pilotis / Support Stilts -->
+    <g stroke-width="2.2">
+      <!-- Left diagonal stilt -->
+      <path d="M 120 380 L 105 280" />
+      <path d="M 125 380 L 110 280" />
+      <!-- Center-left A-frame -->
+      <path d="M 190 380 L 210 280" />
+      <path d="M 195 380 L 215 280" />
+      <path d="M 270 380 L 245 280" />
+      <path d="M 275 380 L 250 280" />
+      <!-- Ramp supports -->
+      <path d="M 330 380 L 335 320" />
+      <path d="M 380 380 L 382 335" />
+    </g>
+
+    <!-- Lower Organic / Elliptical Pod -->
+    <g stroke-width="2">
+      <!-- Outer curved pod -->
+      <path d="M 50 365 C 50 320, 110 300, 180 315 C 210 322, 220 355, 190 375 C 150 390, 60 395, 50 365 Z" />
+      <!-- Organic hatching on lower pod -->
+      <path d="M 60 365 L 75 330 M 75 372 L 95 322 M 95 376 L 115 318 M 115 377 L 135 318 M 135 377 L 155 320 M 155 374 L 175 326" stroke-width="1.2" />
+      <!-- Horizontal rib lines -->
+      <path d="M 55 348 Q 120 328 190 342" stroke-width="1.2" />
+      <path d="M 65 362 Q 130 345 185 360" stroke-width="1.2" />
+    </g>
+
+    <!-- Middle Floating Pod / Sphere -->
+    <g stroke-width="2">
+      <ellipse cx="360" cy="300" rx="90" ry="50" transform="rotate(-6 360 300)" />
+      <!-- Glazing / window details -->
+      <path d="M 300 295 Q 360 280 420 295" stroke-width="1.2" />
+      <path d="M 310 310 Q 360 298 415 312" stroke-width="1.2" />
+      <path d="M 350 280 L 345 325 M 380 278 L 382 322 M 325 290 L 320 315 M 405 288 L 408 318" stroke-width="1" />
+      <!-- Center architectural emblem/sketch -->
+      <circle cx="365" cy="300" r="16" stroke-width="1.5" />
+      <path d="M 358 295 L 372 305 M 358 305 L 372 295" stroke-width="1.2" />
+    </g>
+
+    <!-- Connecting Ramp / Walkway -->
+    <g stroke-width="2">
+      <path d="M 180 315 Q 230 300 290 280" />
+      <path d="M 185 325 Q 235 310 295 290" />
+      <path d="M 205 310 L 207 319 M 230 300 L 232 311 M 255 292 L 257 304 M 280 284 L 282 296" stroke-width="1.2" />
+    </g>
+
+    <!-- Upper Massive Rectangular Suspended Truss Grid -->
+    <g stroke-width="2.4">
+      <!-- Main volume outline -->
+      <path d="M 80 160 L 410 140 L 415 250 L 85 270 Z" />
+      <path d="M 75 150 L 405 130 L 410 140 L 80 160 Z" />
+      <path d="M 405 130 L 435 145 L 440 235 L 415 250" />
+    </g>
+
+    <!-- Grid / Curtain Wall subdivisions on upper truss -->
+    <g stroke-width="1.1">
+      <!-- Vertical mullions -->
+      <path d="M 110 158 L 115 268" />
+      <path d="M 140 156 L 145 266" />
+      <path d="M 170 154 L 175 264" />
+      <path d="M 200 152 L 205 262" />
+      <path d="M 230 150 L 235 260" />
+      <path d="M 260 148 L 265 258" />
+      <path d="M 290 146 L 295 256" />
+      <path d="M 320 144 L 325 254" />
+      <path d="M 350 142 L 355 252" />
+      <path d="M 380 141 L 385 251" />
+
+      <!-- Horizontal floor bands / transoms -->
+      <path d="M 82 185 L 411 165" />
+      <path d="M 83 210 L 412 190" />
+      <path d="M 84 235 L 413 215" />
+      <path d="M 85 255 L 414 235" />
+
+      <!-- Side projection grid -->
+      <path d="M 408 160 L 436 170" />
+      <path d="M 410 185 L 437 195" />
+      <path d="M 412 210 L 438 218" />
+      <path d="M 420 138 L 426 242" />
+    </g>
+
+    <!-- Diagonal bracing lines & architect's drafting gestures -->
+    <g stroke-width="0.8" opacity="0.6">
+      <path d="M 80 160 L 140 210 M 140 156 L 200 210 M 200 152 L 260 210 M 260 148 L 320 210" />
+      <path d="M 110 268 L 170 210 M 170 264 L 230 210 M 230 260 L 290 210 M 290 256 L 350 210" />
+      <!-- Drafting bleed / extension lines -->
+      <path d="M 60 162 L 440 138" stroke-dasharray="3 5" />
+      <path d="M 80 130 L 86 290" stroke-dasharray="4 6" />
+      <path d="M 410 115 L 416 270" stroke-dasharray="4 6" />
+    </g>
+  </g>
+</svg>

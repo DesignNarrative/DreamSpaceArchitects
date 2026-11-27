@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Architectural Site Master Plan (Hafeez Contractor Screenshot 3 Style) -->
+  <g class="sketch-lines" opacity="0.88">
+    <!-- Property boundary / site boundary -->
+    <path d="M 70 80 L 160 80 L 160 145 L 290 145 L 290 380 L 60 370 L 70 80" stroke-width="2" />
+    <path d="M 55 350 L 52 385 L 305 395" stroke-width="1.2" stroke-dasharray="6 4" />
+
+    <!-- Right road / avenue lines -->
+    <path d="M 320 60 L 320 400" stroke-width="2" />
+    <path d="M 350 60 L 350 400" stroke-width="2.5" />
+    <path d="M 335 70 L 335 390" stroke-width="1.2" stroke-dasharray="12 8" />
+    <path d="M 370 60 L 370 400" stroke-width="1.5" />
+
+    <!-- Site entrance / arrow from road -->
+    <path d="M 350 290 L 295 290" stroke-width="2" />
+    <path d="M 310 282 L 295 290 L 310 298" stroke-width="1.8" />
+    <path d="M 290 290 L 260 290" stroke-width="1.5" stroke-dasharray="4 4" />
+
+    <!-- Building footprint blocks (heavy solid hatching like in the screenshot) -->
+    <!-- Top-left Building block -->
+    <g stroke-width="2">
+      <rect x="80" y="100" width="55" height="50" rx="3" fill="currentColor" fill-opacity="0.75" />
+      <rect x="80" y="155" width="45" height="60" rx="3" fill="currentColor" fill-opacity="0.75" />
+      <rect x="75" y="220" width="55" height="65" rx="3" fill="currentColor" fill-opacity="0.75" />
+      <rect x="80" y="290" width="60" height="50" rx="3" fill="currentColor" fill-opacity="0.75" />
+
+      <!-- Top horizontal wing -->
+      <rect x="140" y="100" width="70" height="35" rx="3" fill="currentColor" fill-opacity="0.75" />
+      <rect x="215" y="100" width="65" height="35" rx="3" fill="currentColor" fill-opacity="0.75" />
+
+      <!-- Center-right blocks -->
+      <rect x="180" y="160" width="90" height="40" rx="3" fill="currentColor" fill-opacity="0.75" />
+      <rect x="180" y="215" width="85" height="38" rx="3" fill="currentColor" fill-opacity="0.75" />
+
+      <!-- Bottom horizontal block -->
+      <rect x="150" y="295" width="105" height="45" rx="3" fill="currentColor" fill-opacity="0.75" />
+    </g>
+
+    <!-- Courtyard & Central Organic Landscape Plaza -->
+    <g stroke-width="1.5">
+      <!-- Curved central garden walk -->
+      <path d="M 135 150 C 145 140, 175 145, 175 160 C 175 180, 140 185, 140 210 C 140 240, 175 250, 175 275 C 175 285, 155 290, 145 285" />
+      <path d="M 145 160 C 155 155, 165 165, 165 190 C 165 220, 150 235, 152 260 C 153 275, 165 278, 165 285" stroke-dasharray="3 3" />
+      
+      <!-- Water body / fountain feature in courtyard -->
+      <path d="M 150 215 C 150 195, 170 190, 175 205 C 180 220, 170 235, 158 230 Z" stroke-width="1.8" />
+      <path d="M 155 210 Q 165 205 170 215 M 158 220 Q 165 215 168 223" stroke-width="0.8" />
+
+      <!-- Trees in courtyard and perimeter (architectural tree symbols) -->
+      <g stroke-width="1.2">
+        <circle cx="140" cy="180" r="7" />
+        <circle cx="155" cy="175" r="9" />
+        <circle cx="170" cy="245" r="8" />
+        <circle cx="145" cy="265" r="8" />
+        <circle cx="210" cy="270" r="10" />
+        <circle cx="230" cy="272" r="7" />
+        <circle cx="245" cy="270" r="8" />
+        <circle cx="160" cy="140" r="6" />
+        <circle cx="270" cy="148" r="7" />
+        <circle cx="275" cy="205" r="8" />
+        <circle cx="275" cy="255" r="9" />
+      </g>
+    </g>
+
+    <!-- Architectural hand-written notes and annotations (like "Promenade" in screenshot 3) -->
+    <g stroke-width="1">
+      <path d="M 68 230 Q 64 210 65 190" />
+      <path d="M 65 190 L 61 198 M 65 190 L 70 196" />
+      <!-- Handwritten callout path -->
+      <text x="42" y="220" font-family="'Courier New', monospace, sans-serif" font-size="11" font-style="italic" fill="currentColor" transform="rotate(-90 42 220)">Promenade</text>
+      <!-- North arrow -->
+      <path d="M 335 110 L 335 85 M 330 95 L 335 85 L 340 95" stroke-width="1.8" />
+      <text x="331" y="80" font-family="sans-serif" font-size="10" font-weight="bold" fill="currentColor">N</text>
+    </g>
+  </g>
+</svg>

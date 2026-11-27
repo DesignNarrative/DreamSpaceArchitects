@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Dream Space Architects (DSA) — Contemporary architectural practice led by Mahendra Thakur. Studio at MSR Capital Building, Pimpri Chinchwad, Pune. Business inquiries for residential, commercial, bungalow, and industrial projects.">
+  <title>Contact Us — Dream Space Architects | Pune Architectural Studio</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="DSA_Logo2.png">
+
+  <!-- Preconnect to Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Primary Styling -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="contact-page-body">
+
+  <!-- =========================================================================
+       Floating Header with Clean Transparent Rectangle (Matching Home & Careers)
+       ========================================================================= -->
+  <header class="dsa-header-wrapper" role="banner">
+    <div class="brand-pill-container">
+      <a href="index.html#home" id="dsaLogoLink" class="pill-logo-link" aria-label="Dream Space Architects Home" title="Dream Space Architects — Return to Home">
+        <img src="DSA_Logo2.png" alt="Dream Space Architects Logo" class="dsa-logo-img">
+      </a>
+      <span class="pill-divider" aria-hidden="true"></span>
+      <button id="pillHamburgerBtn" class="pill-hamburger-btn skyline-menu-trigger" aria-label="Open Navigation Menu" title="Open Menu">
+        <div class="skyline-icon" aria-hidden="true">
+          <span class="skyline-bar bar-1"></span>
+          <span class="skyline-bar bar-2"></span>
+          <span class="skyline-bar bar-3"></span>
+        </div>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       Slide-In Architectural Navigation Overlay (Zero Scroll Required - Fits 100vh)
+       ========================================================================= -->
+  <div id="slideOverlay" class="slide-menu-overlay" role="dialog" aria-modal="true" aria-label="Site Navigation">
+    <div class="overlay-bg-grid" aria-hidden="true"></div>
+
+    <div class="overlay-header">
+      <div class="overlay-brand">
+        <a href="index.html#home" class="overlay-logo-link" onclick="closeSlideMenu();">
+          <img src="DSA_Logo2.png" alt="DSA Logo" class="overlay-brand-logo">
+        </a>
+      </div>
+
+      <div class="overlay-controls">
+        <button id="overlaySearchBtn" class="overlay-search-btn" aria-label="Search Archives" title="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="16.5" y1="16.5" x2="22" y2="22"></line>
+          </svg>
+        </button>
+
+        <button id="overlayCloseBtn" class="overlay-close-btn" aria-label="Close Navigation" title="Close Menu (Esc)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="overlay-body">
+      <div class="overlay-sketch-col">
+        <div class="sketch-frame">
+          <img id="sketch-about" class="sketch-image-layer" src="assets/images/sketches/sketch-about.svg" alt="About Site Master Plan">
+          <img id="sketch-projects" class="sketch-image-layer" src="assets/images/sketches/sketch-projects.svg" alt="Projects Cantilever Structure">
+          <img id="sketch-events" class="sketch-image-layer" src="assets/images/sketches/sketch-events.svg" alt="DSA Diaries Pavilion Structure">
+          <img id="sketch-blogs" class="sketch-image-layer" src="assets/images/sketches/sketch-blogs.svg" alt="Design Journal and Form Studies">
+          <img id="sketch-career" class="sketch-image-layer" src="assets/images/sketches/sketch-career.svg" alt="Design Studio and Workshop">
+          <img id="sketch-contact" class="sketch-image-layer active" src="assets/images/sketches/sketch-contact.svg" alt="DSA Studio Elevation">
+        </div>
+      </div>
+
+      <nav class="overlay-nav-col">
+        <ul class="nav-links-list">
+          <li class="nav-item-row" data-sketch="about">
+            <div class="nav-item-content">
+              <a href="about.html" class="nav-link-main">About Us</a>
+            </div>
+          </li>
+
+          <!-- Our Team -->
+          <li class="nav-item-row" data-sketch="about">
+            <div class="nav-item-content">
+              <a href="team.html" class="nav-link-main">Our Team</a>
+            </div>
+          </li>
+
+          <li class="nav-item-row" data-sketch="projects">
+            <div class="nav-item-content">
+              <a href="projects.html" class="nav-link-main">Projects</a>
+            </div>
+          </li>
+          <li class="nav-item-row" data-sketch="events">
+            <div class="nav-item-content">
+              <a href="dsa-diaries.html" class="nav-link-main">DSA Diaries</a>
+            </div>
+          </li>
+          <li class="nav-item-row" data-sketch="blogs">
+            <div class="nav-item-content">
+              <a href="blogs.html" class="nav-link-main">Blogs</a>
+            </div>
+          </li>
+          <li class="nav-item-row" data-sketch="career">
+            <div class="nav-item-content">
+              <a href="careers.html" class="nav-link-main">Career</a>
+            </div>
+          </li>
+          <li class="nav-item-row is-hovered" data-sketch="contact">
+            <div class="nav-item-content">
+              <a href="contact.html" class="nav-link-main">Contact us</a>
+            </div>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="overlay-footer">
+      <div class="theme-mode-box">
+        <span class="mode-label">MODE</span>
+        <div class="mode-toggle-group">
+          <button id="lightModeBtn" class="mode-btn active" type="button">Light</button>
+          <button id="darkModeBtn" class="mode-btn" type="button">Dark</button>
+        </div>
+      </div>
+      <div class="overlay-quick-contact">
+        <a href="tel:+919823555761" class="overlay-phone">+91 98235 55761</a>
+        <a href="mailto:Info@dsarch.in" class="overlay-email">Info@dsarch.in</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div id="searchModal" class="search-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="search-modal-backdrop" id="searchBackdrop"></div>
+    <div class="search-modal-box">
+      <div class="search-input-wrap">
+        <svg class="search-icon-inside" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="16.5" y1="16.5" x2="22" y2="22"></line>
+        </svg>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search projects, disciplines, studio..." autocomplete="off">
+        <button id="searchCloseBtn" class="search-close-x" aria-label="Close Search">&times;</button>
+      </div>
+      <div class="search-results-area">
+        <span class="search-results-hint">Popular Searches:</span>
+        <div class="suggestion-pills">
+          <a href="projects.html" class="sugg-pill">Residential</a>
+          <a href="projects.html" class="sugg-pill">Commercial</a>
+          <a href="projects.html" class="sugg-pill">Bungalow</a>
+          <a href="projects.html" class="sugg-pill">Industrial</a>
+          <a href="#studio-map" class="sugg-pill">Studio Map</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MAIN CONTACT US CONTENT
+       ========================================================================= -->
+  <main id="main-content" class="contact-main-wrapper">
+
+    <!-- 1. HERO SECTION -->
+    <section class="contact-hero-section" aria-label="Contact Us Hero">
+      <div class="contact-container">
+        
+        <div class="contact-hero-content">
+          <!-- Top Eyebrow Badge -->
+          <div class="contact-eyebrow-badge" role="status">
+            <span class="contact-pulse-dot" aria-hidden="true"></span>
+            <span class="contact-badge-text">PUNE STUDIO • CONNECT WITH US</span>
+          </div>
+
+          <!-- Main Hero Title in Title Case -->
+          <h1 class="contact-hero-title">
+            Contact Us
+          </h1>
+
+          <!-- Compelling Subtitle -->
+          <p class="contact-hero-desc">
+            Have a visionary architectural or master planning project in mind? Connect directly with our studio to discuss design concepts, municipal liaisoning, GDCR sanctions, and turnkey execution.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2. MAIN STACKED SECTION: BUSINESS ENQUIRY FORM + STUDIO HEADQUARTERS CARD BELOW IT -->
+    <section class="contact-main-section" aria-label="Business Inquiry and Studio Information">
+      <div class="contact-container">
+        
+        <!-- 2A. Business Enquiry Form -->
+        <div class="contact-form-wrapper">
+          <div class="contact-form-card">
+            
+            <div class="form-card-header">
+              <span class="form-card-eyebrow">START A CONVERSATION</span>
+              <h2 class="form-card-title">Business Enquiry</h2>
+              <p class="form-card-desc">
+                Share your project vision, site location, or development goals. Our principal team will review your enquiry and respond promptly.
+              </p>
+            </div>
+
+            <form id="businessEnquiryForm" class="contact-interactive-form">
+              
+              <div class="form-row-grid">
+                <div class="form-group">
+                  <label for="clientName" class="form-label">Full Name *</label>
+                  <input type="text" id="clientName" class="form-input" placeholder="e.g. Rajesh Patil" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="clientEmail" class="form-label">Email Address *</label>
+                  <input type="email" id="clientEmail" class="form-input" placeholder="e.g. rajesh@example.com" required>
+                </div>
+              </div>
+
+              <div class="form-row-grid">
+                <div class="form-group">
+                  <label for="clientPhone" class="form-label">Phone Number *</label>
+                  <input type="tel" id="clientPhone" class="form-input" placeholder="10-digit mobile number" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);" required>
+                </div>
+
+                <!-- Enquiry For Dropdown (All in Title Case) -->
+                <div class="form-group">
+                  <label for="enquiryCategory" class="form-label">Enquiry For *</label>
+                  <select id="enquiryCategory" class="form-select" required>
+                    <option value="" disabled selected>Select Discipline</option>
+                    <option value="Residential">Residential</option>
+                    <option value="Commercial">Commercial</option>
+                    <option value="Bungalow">Bungalow</option>
+                    <option value="Interior Designing">Interior Designing</option>
+                    <option value="Industrial Shades &amp; Warehouse Infrastructure">Industrial Shades &amp; Warehouse Infrastructure</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="projectLocation" class="form-label">Project Location / Land Area (Optional)</label>
+                <input type="text" id="projectLocation" class="form-input" placeholder="e.g. Moshi, Pune • 15,000 sq.ft plot">
+              </div>
+
+              <div class="form-group">
+                <label for="projectMessage" class="form-label">Project Details &amp; Requirements *</label>
+                <textarea id="projectMessage" class="form-textarea" rows="4" placeholder="Briefly describe your proposed development, architectural scope, timeline, or consultation requirements..." required></textarea>
+              </div>
+
+              <div class="form-action-row">
+                <button type="submit" class="form-submit-btn" id="submitEnquiryBtn">
+                  <span>SEND ENQUIRY ↗</span>
+                </button>
+              </div>
+
+              <div id="enquirySuccessToast" class="form-toast-msg" role="alert" style="display: none;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Thank you! Your business enquiry has been received. Our team will connect with you within 24 hours.</span>
+              </div>
+
+            </form>
+
+          </div>
+        </div>
+
+        <!-- 2B. Studio Headquarters Information Card (Positioned Directly Below Enquiry Form) -->
+        <div class="studio-info-wrapper" id="studio-details">
+          <div class="studio-info-card">
+            
+            <div class="studio-card-top-bar">
+              <!-- Card Header Accent Tag -->
+              <div class="studio-card-top-tag">
+                <span class="studio-tag-dot"></span>
+                <span>DSA STUDIO HEADQUARTERS</span>
+              </div>
+
+              <div class="studio-card-header">
+                <h3 class="studio-firm-name">Dream Space Architects</h3>
+                <span class="studio-lead">Mahendra Thakur — Principal Architect</span>
+              </div>
+            </div>
+
+            <div class="studio-card-details-grid">
+              
+              <!-- Address Section (Exact Requested Location) -->
+              <div class="detail-block">
+                <span class="detail-label">OFFICE ADDRESS</span>
+                <div class="detail-content with-icon">
+                  <svg class="detail-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                  <address class="detail-address-text">
+                    <strong>MSR CAPITAL BUILDING, OFFICE NO. 3 &amp; 4, GROUND FLOOR</strong><br>
+                    SAMRAT CHOWK, PIMPRI COURT ROAD,<br>
+                    Morewadi, Pimpri Colony, Pimpri-Chinchwad, Maharashtra 411018
+                  </address>
+                </div>
+              </div>
+
+              <!-- Direct Communication Channels -->
+              <div class="detail-block">
+                <span class="detail-label">DIRECT CONTACT CHANNELS</span>
+                
+                <div class="contact-channel-row">
+                  <span class="channel-title">Business Enquiries:</span>
+                  <a href="mailto:Info@dsarch.in" class="channel-link">Info@dsarch.in</a>
+                </div>
+
+                <div class="contact-channel-row">
+                  <span class="channel-title">Careers &amp; HR:</span>
+                  <a href="mailto:Info@dsarch.in" class="channel-link">Info@dsarch.in</a>
+                </div>
+
+                <div class="contact-channel-row">
+                  <span class="channel-title">Phone &amp; Consultation:</span>
+                  <a href="tel:+919823555761" class="channel-link phone-link">+91 98235 55761</a>
+                </div>
+              </div>
+
+              <!-- Studio Working Hours & Actions -->
+              <div class="detail-block">
+                <span class="detail-label">STUDIO HOURS</span>
+                <div class="hours-schedule">
+                  <div class="hours-row">
+                    <span>Monday – Saturday:</span>
+                    <strong style="white-space: nowrap;">10:00 AM – 7:00 PM</strong>
+                  </div>
+                  <div class="hours-row">
+                    <span>Sunday:</span>
+                    <strong>By Prior Appointment</strong>
+                  </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="studio-card-footer">
+                  <a href="#studio-map" class="studio-nav-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+                    </svg>
+                    <span>VIEW ON MAP BELOW ↓</span>
+                  </a>
+                  <a href="https://maps.google.com/?q=Dream+Space+Architects+MSR+Capital+Building+Morewadi+Pimpri+Chinchwad+Maharashtra+411018" target="_blank" rel="noopener noreferrer" class="studio-directions-btn">
+                    <span>GET DIRECTIONS ↗</span>
+                  </a>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE GOOGLE MAP SHOWCASE SECTION -->
+    <section class="contact-map-section" id="studio-map" aria-label="Interactive Studio Location Map">
+      <div class="contact-container">
+        
+        <div class="map-section-header">
+          <span class="process-eyebrow">LOCATION &amp; NAVIGATION</span>
+          <h2 class="process-main-title">Find Our Studio</h2>
+          <p class="map-section-desc">
+            Conveniently situated at MSR Capital Building in Morewadi, Pimpri Colony — easily accessible from Old Mumbai-Pune Highway, Pune Metro, and PCMC municipal headquarters.
+          </p>
+        </div>
+
+        <!-- Google Maps Embed Canvas -->
+        <div class="map-frame-wrapper">
+          
+          <iframe 
+            title="Dream Space Architects Studio Location on Google Maps" 
+            src="https://maps.google.com/maps?q=Dream%20Space%20Architects%2C%20MSR%20Capital%20Building%2C%20Morewadi%2C%20Pimpri%20Colony%2C%20Pimpri-Chinchwad%2C%20Maharashtra%20411018&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed" 
+            class="google-map-iframe" 
+            loading="lazy" 
+            allowfullscreen 
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+
+          <!-- Floating Studio Badge Overlay -->
+          <div class="map-floating-badge" aria-label="Studio Location Marker">
+            <div class="badge-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </div>
+            <div class="badge-text-box">
+              <strong class="badge-name">Dream Space Architects</strong>
+              <span class="badge-sub">MSR Capital • Ground Floor (Office 3 &amp; 4) • Pimpri</span>
+            </div>
+            <a href="https://maps.google.com/?q=Dream+Space+Architects+MSR+Capital+Building+Morewadi+Pimpri+Chinchwad+Maharashtra+411018" target="_blank" rel="noopener noreferrer" class="badge-open-link" aria-label="Open in Google Maps">
+              <span>Open Map ↗</span>
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       SIGNATURE DSA ORANGE FOOTER (MATCHING HOME, PROJECTS & CAREERS)
+       ========================================================================= -->
+  <footer class="site-footer orange-footer" id="contact" role="contentinfo" aria-label="Site Footer">
+    <div class="orange-footer-container">
+      
+      <!-- Top: Centered DSA Brand Logo -->
+      <div class="orange-footer-logo-wrap">
+        <a href="index.html#home" class="orange-footer-logo-link" aria-label="Dream Space Architects — Return to Home">
+          <img src="Footer DSA_Logo.png" alt="Dream Space Architects Logo" class="orange-footer-logo-img">
+        </a>
+      </div>
+
+      <!-- Center: Clean Horizontal Navigation Menu -->
+      <nav class="orange-footer-nav" aria-label="Footer Navigation">
+        <a href="index.html#home" class="orange-nav-link">HOME</a>
+        <a href="about.html" class="orange-nav-link">ABOUT DSA</a>
+        <a href="team.html" class="orange-nav-link">OUR TEAM</a>
+        <a href="projects.html" class="orange-nav-link">PROJECTS</a>
+        <a href="dsa-diaries.html" class="orange-nav-link">DSA DIARIES</a>
+        <a href="blogs.html" class="orange-nav-link">BLOG</a>
+        <a href="careers.html" class="orange-nav-link">CAREER</a>
+        <a href="contact.html" class="orange-nav-link active">CONTACT US</a>
+      </nav>
+
+      <!-- Center: Social Media Icons Row -->
+      <div class="orange-footer-socials" aria-label="Social Media Profiles">
+        <a href="https://www.instagram.com/dreamspace_architects_pune/" target="_blank" rel="noopener noreferrer" class="orange-social-btn" aria-label="Instagram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+        <a href="https://www.facebook.com/people/Dreamspace-Architects/100085934891922/" target="_blank" rel="noopener noreferrer" class="orange-social-btn" aria-label="Facebook">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/company/dream-space-architects-pune/" target="_blank" rel="noopener noreferrer" class="orange-social-btn" aria-label="LinkedIn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+          </svg>
+        </a>
+        <a href="https://www.youtube.com/@DreamSpaceArchitectsPune" target="_blank" rel="noopener noreferrer" class="orange-social-btn" aria-label="YouTube">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Bottom Credits Bar -->
+      <div class="orange-footer-bottom">
+        <div class="orange-footer-bottom-left">
+          <p class="orange-copyright-text">
+            &copy; 2026 Dream Space Architects. All Rights Reserved.
+          </p>
+        </div>
+
+        <div class="orange-footer-bottom-center">
+          <p class="orange-credit-text">
+            Brand Design &amp; Management by <a href="https://thedesignnarrative.in/" target="_blank" rel="noopener noreferrer" class="orange-credit-link">The Design Narrative</a>.
+          </p>
+        </div>
+
+        <div class="orange-footer-bottom-right">
+          <button type="button" class="orange-circle-top-btn" id="backToTopBtn" aria-label="Scroll back to top of page">
+            <svg class="orange-top-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="19" x2="12" y2="5"></line>
+              <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Master JavaScript Logic -->
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Business Enquiry Interactive Form Handler
+    const enquiryForm = document.getElementById('businessEnquiryForm');
+    if (enquiryForm) {
+      enquiryForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const submitBtn = document.getElementById('submitEnquiryBtn');
+        const toast = document.getElementById('enquirySuccessToast');
+        
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.innerText = 'Submitting Enquiry...';
+        }
+
+        setTimeout(() => {
+          if (toast) {
+            toast.style.display = 'flex';
+          }
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerText = 'ENQUIRY SENT ✓';
+          }
+          enquiryForm.reset();
+        }, 800);
+      });
+    }
+  </script>
+</body>
+</html>

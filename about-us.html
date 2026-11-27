@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="About Dream Space Architects (DSA) — Our Leadership, Vision, Mission, Core Values, and Comprehensive Architectural Disciplines in Pune and PCMC.">
+  <title>About Us — Dream Space Architects | Pune</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="DSA_Logo2.png">
+
+  <!-- Current Website Fonts Exclusively -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="about-page-body">
+
+  <!-- =========================================================================
+       FLOATING TOP-LEFT BRAND PILL (EXACTLY LIKE HOME PAGE)
+       ========================================================================= -->
+  <header class="dsa-header-wrapper" role="banner">
+    <div class="brand-pill-container">
+      <a href="index.html#home" id="dsaLogoLink" class="pill-logo-link" aria-label="Dream Space Architects Home" title="Dream Space Architects — Return to Home">
+        <img src="DSA_Logo2.png" alt="Dream Space Architects Logo" class="dsa-logo-img">
+      </a>
+      <span class="pill-divider" aria-hidden="true"></span>
+      <button id="pillHamburgerBtn" class="pill-hamburger-btn skyline-menu-trigger" aria-label="Open Navigation Menu" title="Open Menu">
+        <div class="skyline-icon" aria-hidden="true">
+          <span class="skyline-bar bar-1"></span>
+          <span class="skyline-bar bar-2"></span>
+          <span class="skyline-bar bar-3"></span>
+        </div>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       SLIDE-IN ARCHITECTURAL NAVIGATION OVERLAY (POWERED BY MAIN.JS)
+       ========================================================================= -->
+  <div id="slideOverlay" class="slide-menu-overlay" role="dialog" aria-modal="true" aria-label="Site Navigation">
+    <div class="overlay-bg-grid" aria-hidden="true"></div>
+
+    <div class="overlay-header">
+      <div class="overlay-brand">
+        <a href="index.html#home" class="overlay-logo-link" onclick="closeSlideMenu();">
+          <img src="DSA_Logo2.png" alt="DSA Logo" class="overlay-brand-logo">
+        </a>
+      </div>
+
+      <div class="overlay-controls">
+        <button id="overlaySearchBtn" class="overlay-search-btn" aria-label="Search Archives" title="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="16.5" y1="16.5" x2="22" y2="22"></line>
+          </svg>
+        </button>
+
+        <button id="overlayCloseBtn" class="overlay-close-btn" aria-label="Close Navigation" title="Close Menu (Esc)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="overlay-body">
+      <div class="overlay-sketch-col">
+        <div class="sketch-frame">
+          <img id="sketch-about" class="sketch-image-layer active" src="assets/images/sketches/sketch-about.svg" alt="About Site Master Plan">
+          <img id="sketch-projects" class="sketch-image-layer" src="assets/images/sketches/sketch-projects.svg" alt="Projects Cantilever Structure">
+          <img id="sketch-events" class="sketch-image-layer" src="assets/images/sketches/sketch-events.svg" alt="DSA Diaries Pavilion Structure">
+          <img id="sketch-blogs" class="sketch-image-layer" src="assets/images/sketches/sketch-blogs.svg" alt="Design Journal and Form Studies">
+          <img id="sketch-career" class="sketch-image-layer" src="assets/images/sketches/sketch-career.svg" alt="Design Studio and Workshop">
+          <img id="sketch-contact" class="sketch-image-layer" src="assets/images/sketches/sketch-contact.svg" alt="DSA Studio Elevation">
+        </div>
+      </div>
+
+      <nav class="overlay-nav-col">
+        <ul class="nav-links-list">
+          <li class="nav-item-row is-hovered" data-sketch="about">
+            <div class="nav-item-content">
+              <a href="about.html" class="nav-link-main">About Us</a>
+            </div>
+          </li>
+          <li class="nav-item-row" data-sketch="about">
+            <div class="nav-item-content">
+              <a href="team.html" class="nav-link-main">Our Team</a>
+            </div>
+          </li>
+          <li class="nav-item-row" data-sketch="projects">
+            <div class="nav-item-content">
+              <a href="projects.html" class="nav-link-main">Projects</a>
+            </div>
+          </li>
+          <li class="nav-item-row" data-sketch="events">
+            <div class="nav-item-content">
+              <a href="dsa-diaries.html" class="nav-link-main">DSA Diaries</a>
+            </div>
+          </li>
+          <li class="nav-item-row" data-sketch="blogs">
+            <div class="nav-item-content">
+              <a href="blogs.html" class="nav-link-main">Blogs</a>
+            </div>
+          </li>
+          <li class="nav-item-row" data-sketch="career">
+            <div class="nav-item-content">
+              <a href="careers.html" class="nav-link-main">Career</a>
+            </div>
+          </li>
+          <li class="nav-item-row" data-sketch="contact">
+            <div class="nav-item-content">
+              <a href="contact.html" class="nav-link-main">Contact us</a>
+            </div>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="overlay-footer">
+      <div class="theme-mode-box">
+        <span class="mode-label">MODE</span>
+        <div class="mode-toggle-group">
+          <button id="lightModeBtn" class="mode-btn active" type="button">Light</button>
+          <button id="darkModeBtn" class="mode-btn" type="button">Dark</button>
+        </div>
+      </div>
+      <div class="overlay-quick-contact">
+        <a href="tel:+919823555761" class="overlay-phone">+91 98235 55761</a>
+        <a href="mailto:Info@dsarch.in" class="overlay-email">Info@dsarch.in</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div id="searchModal" class="search-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="search-modal-backdrop" id="searchBackdrop"></div>
+    <div class="search-modal-box">
+      <div class="search-input-wrap">
+        <svg class="search-icon-inside" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="16.5" y1="16.5" x2="22" y2="22"></line>
+        </svg>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search architectural leadership, vision, values, projects..." autocomplete="off">
+        <button id="searchCloseBtn" class="search-close-x" aria-label="Close Search">&times;</button>
+      </div>
+      <div class="search-results-area">
+        <span class="search-results-hint">Popular Searches:</span>
+        <div class="suggestion-pills">
+          <a href="#leadership" class="sugg-pill">Our Leadership</a>
+          <a href="#vision" class="sugg-pill">Our Vision</a>
+          <a href="#mission" class="sugg-pill">Our Mission</a>
+          <a href="#values" class="sugg-pill">Core Values</a>
+          <a href="#expertise" class="sugg-pill">Our Expertise</a>
+          <a href="projects.html" class="sugg-pill">Projects</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MAIN CONTENT: ABOUT US
+       ========================================================================= -->
+  <main id="main-content">
+
+    <!-- =======================================================================
+         1. PURE CLEAN HERO VIDEO BANNER (download.mp4)
+         Zero Text Overlay, Zero Sound Button - Pure Ambient Visual Experience
+         ======================================================================= -->
+    <section class="about-hero-section" aria-label="Dream Space Architects Hero Video Banner">
+      <video id="aboutHeroVideo" class="about-hero-video" autoplay muted loop playsinline preload="auto">
+        <source src="download.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </section>
+
+    <!-- =======================================================================
+         2. OUR LEADERSHIP – MAHENDRA SIR (Before Our Vision)
+         Image: DreamSpace-20.jpg
+         Typography & Side Margins matching Our Mission section exactly
+         ======================================================================= -->
+    <section id="leadership" class="about-editorial-section" aria-label="Our Leadership – Mahendra Sir">
+      <div class="about-content-container">
+        <div class="editorial-split-grid reversed">
+          <div class="editorial-image-col">
+            <img src="DreamSpace-20.jpg" alt="Mahendra Sir — Principal Architect &amp; Founder, Dream Space Architects" class="editorial-photo" loading="lazy">
+          </div>
+
+          <div class="editorial-text-col">
+            <span class="editorial-eyebrow">● 01 / PRINCIPAL ARCHITECT &amp; FOUNDER</span>
+            <h2 class="editorial-title">Our Leadership – Mahendra Sir</h2>
+            <p class="editorial-body-text">
+              At the heart of Dream Space Architects is Mahendra Sir, whose vision and passion for architecture have shaped the journey of DSA. With a commitment to thoughtful design and a belief in creating spaces that truly matter, he continues to inspire the team to think creatively, work collaboratively and turn ideas into meaningful spaces that stand the test of time.
+            </p>
+            <div class="editorial-pill-tags">
+              <span class="editorial-tag">Principal Architect &amp; Founder</span>
+              <span class="editorial-tag">Design Vision &amp; Passion</span>
+              <span class="editorial-tag">Collaborative Mentorship</span>
+            </div>
+            <div style="margin-top: 24px;">
+              <a href="team.html" class="editorial-team-cta" style="display:inline-flex; align-items:center; gap:8px; font-family:var(--font-mono,'Space Mono',monospace); font-size:0.85rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#ea580c; text-decoration:none;">
+                Meet Our Entire Team &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="about-content-container">
+      <div class="about-section-divider" aria-hidden="true"></div>
+    </div>
+
+    <!-- =======================================================================
+         3. OUR VISION
+         Image: dsa2.jpg
+         Typography & Side Margins matching Our Mission section exactly
+         ======================================================================= -->
+    <section id="vision" class="about-editorial-section" aria-label="Our Vision">
+      <div class="about-content-container">
+        <div class="editorial-split-grid">
+          <div class="editorial-text-col">
+            <span class="editorial-eyebrow">● 02 / STRATEGIC HORIZONS</span>
+            <h2 class="editorial-title">Our Vision</h2>
+            <p class="editorial-body-text">
+              In the approaching years, we aim to be leading architectural practice in Pune. With extraordinary commitment, professionalism, well-balanced design, technical expertise, applied technology, and service quality, we aspire to elevate our clients. To support the development and advancement of our business, our vision is committed to training the architects and engineers of tomorrow.
+            </p>
+            <div class="editorial-pill-tags">
+              <span class="editorial-tag">Pune &amp; PCMC Leadership</span>
+              <span class="editorial-tag">Advanced Technology &amp; BIM</span>
+              <span class="editorial-tag">Training Tomorrow's Architects</span>
+            </div>
+          </div>
+
+          <div class="editorial-image-col">
+            <img src="dsa2.jpg" alt="Dream Space Architects Vision — Spatial Innovation &amp; Built Excellence" class="editorial-photo" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="about-content-container">
+      <div class="about-section-divider" aria-hidden="true"></div>
+    </div>
+
+    <!-- =======================================================================
+         4. OUR MISSION
+         Image: Dream Space-1 (10).JPG
+         Typography & Side Margins matching Our Mission section exactly
+         ======================================================================= -->
+    <section id="mission" class="about-editorial-section" aria-label="Our Mission">
+      <div class="about-content-container">
+        <div class="editorial-split-grid reversed">
+          <div class="editorial-image-col">
+            <img src="Dream Space-1 (10).JPG" alt="Dream Space Architects Mission — Built Environment" class="editorial-photo" loading="lazy">
+          </div>
+
+          <div class="editorial-text-col">
+            <span class="editorial-eyebrow">● 03 / DESIGN PHILOSOPHY</span>
+            <h2 class="editorial-title">Our Mission</h2>
+            <p class="editorial-body-text">
+              Our purpose is to produce beautiful, inspirational architecture that improves people's lives &amp; the environment. We want to be one of the top businesses in Pune that value people's lives via the design of spaces. Through the use of modern technical advancements, our design approach aims to be in perfect harmony with history and culture as well as fully integrated with the natural environment.
+            </p>
+            <div class="editorial-pill-tags">
+              <span class="editorial-tag">Human-Centric Spaces</span>
+              <span class="editorial-tag">Ecological Integration</span>
+              <span class="editorial-tag">Cultural &amp; Historical Harmony</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="about-content-container">
+      <div class="about-section-divider" aria-hidden="true"></div>
+    </div>
+
+    <!-- =======================================================================
+         5. CORE VALUES SECTION (SINGLE HORIZONTAL ROW MATCHING USER IMAGE)
+         5 Values across 1 Row, Custom Orange Line Icons in Rounded White Cards
+         Side Margins & Typography matching Projects Page exactly
+         ======================================================================= -->
+    <section id="values" class="about-values-section" aria-label="Core Values">
+      <div class="about-content-container">
+        
+        <h2 class="values-title-center">Core Values</h2>
+
+        <div class="values-horizontal-row">
+          
+          <!-- 1. Integrity -->
+          <div class="value-item-col">
+            <div class="value-icon-card" aria-hidden="true">
+              <svg class="value-icon-svg" viewBox="0 0 48 48" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Radiating rays -->
+                <line x1="24" y1="4" x2="24" y2="8"></line>
+                <line x1="10" y1="10" x2="13" y2="13"></line>
+                <line x1="38" y1="10" x2="35" y2="13"></line>
+                <line x1="4" y1="24" x2="8" y2="24"></line>
+                <line x1="44" y1="24" x2="40" y2="24"></line>
+                <!-- Bulb body -->
+                <path d="M16 33c0 2.2 1.8 4 4 4h8c2.2 0 4-1.8 4-4 0-3 2.5-5.5 4-8.5 2.2-4.4 1.2-9.8-2.5-13.1-4.7-4.2-11.9-3.7-16 1-3.5 4-3.7 9.8-1 14.1 1.5 3 4 5.5 4 6.5z"></path>
+                <line x1="19" y1="41" x2="29" y2="41"></line>
+                <path d="M21 44h6"></path>
+                <!-- Central gear mechanism -->
+                <circle cx="24" cy="23" r="3.5"></circle>
+                <path d="M24 17v2m0 8v2m-6-6h2m8 0h2m-5.24-4.24l1.41 1.41m5.66 5.66l1.41 1.41m-7.07 0l-1.41 1.41m5.66-5.66l-1.41-1.41"></path>
+              </svg>
+            </div>
+            <h3 class="value-col-title">Integrity</h3>
+            <p class="value-col-desc">
+              We innovate together. Our customer’s input helps us develop products that best serve their business needs and new initiatives gives our customers a competitive advantage
+            </p>
+          </div>
+
+          <!-- 2. Transparency -->
+          <div class="value-item-col">
+            <div class="value-icon-card" aria-hidden="true">
+              <svg class="value-icon-svg" viewBox="0 0 48 48" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <defs>
+                  <pattern id="diagHatchPattern" width="4" height="4" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                    <line x1="0" y1="0" x2="0" y2="4" stroke="#ea580c" stroke-width="1.8" />
+                  </pattern>
+                </defs>
+                <!-- Top-Right Circle with Diagonal Hatching -->
+                <circle cx="29" cy="19" r="12" fill="url(#diagHatchPattern)" stroke="#ea580c" stroke-width="2.2"></circle>
+                <!-- Bottom-Left Transparent Circle -->
+                <circle cx="19" cy="29" r="12" fill="none" stroke="#ea580c" stroke-width="2.2"></circle>
+              </svg>
+            </div>
+            <h3 class="value-col-title">Transparency</h3>
+            <p class="value-col-desc">
+              It's a core business practice to act in a transparent, trustworthy manner that earns the respect of colleagues, clients, and the public.
+            </p>
+          </div>
+
+          <!-- 3. Accountability -->
+          <div class="value-item-col">
+            <div class="value-icon-card" aria-hidden="true">
+              <svg class="value-icon-svg" viewBox="0 0 48 48" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Balanced Scales of Justice -->
+                <line x1="24" y1="8" x2="24" y2="42"></line>
+                <line x1="16" y1="42" x2="32" y2="42"></line>
+                <circle cx="24" cy="8" r="2.5"></circle>
+                <!-- Horizontal beam -->
+                <line x1="10" y1="14" x2="38" y2="14"></line>
+                <!-- Left balance pan -->
+                <line x1="10" y1="14" x2="5" y2="26"></line>
+                <line x1="10" y1="14" x2="15" y2="26"></line>
+                <path d="M4 26c0 4 3 6 6 6s6-2 6-6H4z"></path>
+                <!-- Right balance pan -->
+                <line x1="38" y1="14" x2="33" y2="26"></line>
+                <line x1="38" y1="14" x2="43" y2="26"></line>
+                <path d="M32 26c0 4 3 6 6 6s6-2 6-6H32z"></path>
+              </svg>
+            </div>
+            <h3 class="value-col-title">Accountability</h3>
+            <p class="value-col-desc">
+              Acting with strong ethics is a priority for everyone representing the organization as well as the company's behaviour as a whole.
+            </p>
+          </div>
+
+          <!-- 4. Quality -->
+          <div class="value-item-col">
+            <div class="value-icon-card" aria-hidden="true">
+              <svg class="value-icon-svg" viewBox="0 0 48 48" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Rosette badge with checkmark and ribbons -->
+                <circle cx="24" cy="19" r="10"></circle>
+                <path d="M24 6l2.3 2 3-.5 1.5 2.6 3 .5.4 3 2.5 1.7-.8 3 1.7 2.5-2 2.3.5 3-2.6 1.5-.5 3-3 .4-1.7 2.5-3-.8-2.5 1.7-2.3-2-3 .5-1.5-2.6-3-.5-.4-3-2.5-1.7.8-3-1.7-2.5 2-2.3-.5-3 2.6-1.5.5-3 3-.4 1.7-2.5 3 .8z"></path>
+                <polyline points="20 19 23 22 28 16"></polyline>
+                <!-- Ribbon tails -->
+                <path d="M18 31l-3 11 6-3 3 3"></path>
+                <path d="M30 31l3 11-6-3-3 3"></path>
+              </svg>
+            </div>
+            <h3 class="value-col-title">Quality</h3>
+            <p class="value-col-desc">
+              Companies are judged by the craftsmanship of their products and services, so the highest standards must be maintained
+            </p>
+          </div>
+
+          <!-- 5. Innovation -->
+          <div class="value-item-col">
+            <div class="value-icon-card" aria-hidden="true">
+              <svg class="value-icon-svg" viewBox="0 0 48 48" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Document / Checklist -->
+                <path d="M14 6h15l10 10v24a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"></path>
+                <polyline points="29 6 29 16 39 16"></polyline>
+                <!-- Checkmark row 1 -->
+                <circle cx="18" cy="24" r="2.5"></circle>
+                <polyline points="17 24 18 25 20 23"></polyline>
+                <line x1="24" y1="23" x2="33" y2="23"></line>
+                <line x1="24" y1="26" x2="30" y2="26"></line>
+                <!-- Checkmark row 2 -->
+                <circle cx="18" cy="34" r="2.5"></circle>
+                <polyline points="17 34 18 35 20 33"></polyline>
+                <line x1="24" y1="33" x2="33" y2="33"></line>
+                <line x1="24" y1="36" x2="28" y2="36"></line>
+              </svg>
+            </div>
+            <h3 class="value-col-title">Innovation</h3>
+            <p class="value-col-desc">
+              Accepting responsibility for your actions (&amp; inactions) is the ultimate way to build trust internally &amp; externally
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="about-content-container">
+      <div class="about-section-divider" aria-hidden="true"></div>
+    </div>
+
+    <!-- =======================================================================
+         6. EXPERTISE SECTION (DESSAU REFERENCE: WHAT DSA IS ABOUT & ROLLING NUMBERS)
+         Side Margins & Typography matching Projects Page exactly
+         ======================================================================= -->
+    <section id="expertise" class="about-expertise-section" aria-label="Our Expertise and Disciplines">
+      <div class="about-content-container">
+        <div class="expertise-split-grid">
+          <!-- Left: Rolling Numbers & Progress Bars -->
+          <div class="expertise-left-col">
+            <span class="editorial-eyebrow">● 04 / Specialized Disciplines</span>
+            <h2 class="expertise-heading">What DSA Is About</h2>
+
+            <div class="expertise-list" id="expertiseList">
+              <!-- 1. Designing -->
+              <div class="expertise-item" data-target="98">
+                <div class="expertise-item-header">
+                  <span class="expertise-name">Designing</span>
+                  <span class="expertise-number">0%</span>
+                </div>
+                <div class="expertise-track">
+                  <div class="expertise-fill"></div>
+                </div>
+              </div>
+
+              <!-- 2. Liaisoning -->
+              <div class="expertise-item" data-target="96">
+                <div class="expertise-item-header">
+                  <span class="expertise-name">Liaisoning</span>
+                  <span class="expertise-number">0%</span>
+                </div>
+                <div class="expertise-track">
+                  <div class="expertise-fill"></div>
+                </div>
+              </div>
+
+              <!-- 3. Environmental Consulting -->
+              <div class="expertise-item" data-target="91">
+                <div class="expertise-item-header">
+                  <span class="expertise-name">Environmental Consulting</span>
+                  <span class="expertise-number">0%</span>
+                </div>
+                <div class="expertise-track">
+                  <div class="expertise-fill"></div>
+                </div>
+              </div>
+
+              <!-- 4. Corporation Sanctioning -->
+              <div class="expertise-item" data-target="99">
+                <div class="expertise-item-header">
+                  <span class="expertise-name">Corporation Sanctioning</span>
+                  <span class="expertise-number">0%</span>
+                </div>
+                <div class="expertise-track">
+                  <div class="expertise-fill"></div>
+                </div>
+              </div>
+
+              <!-- 5. M E P -->
+              <div class="expertise-item" data-target="93">
+                <div class="expertise-item-header">
+                  <span class="expertise-name">M E P</span>
+                  <span class="expertise-number">0%</span>
+                </div>
+                <div class="expertise-track">
+                  <div class="expertise-fill"></div>
+                </div>
+              </div>
+
+              <!-- 6. Fire N.O.C Consulting -->
+              <div class="expertise-item" data-target="95">
+                <div class="expertise-item-header">
+                  <span class="expertise-name">Fire N.O.C Consulting</span>
+                  <span class="expertise-number">0%</span>
+                </div>
+                <div class="expertise-track">
+                  <div class="expertise-fill"></div>
+                </div>
+              </div>
+
+              <!-- 7. R C C -->
+              <div class="expertise-item" data-target="97">
+                <div class="expertise-item-header">
+                  <span class="expertise-name">R C C</span>
+                  <span class="expertise-number">0%</span>
+                </div>
+                <div class="expertise-track">
+                  <div class="expertise-fill"></div>
+                </div>
+              </div>
+
+              <!-- 8. Interior Designing -->
+              <div class="expertise-item" data-target="97">
+                <div class="expertise-item-header">
+                  <span class="expertise-name">Interior Designing</span>
+                  <span class="expertise-number">0%</span>
+                </div>
+                <div class="expertise-track">
+                  <div class="expertise-fill"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Signature Showcase Architectural Image -->
+          <div class="expertise-right-col">
+            <img src="Architectural Sketch of Joseph’s Home1.jpg" alt="Architectural Sketch of Joseph’s Home — Dream Space Architects" class="expertise-showcase-img" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       SITE FOOTER — EXACT FROM HOME PAGE AS REQUESTED
+       ========================================================================= -->
+  <footer class="site-footer orange-footer" id="contact" role="contentinfo" aria-label="Site Footer">
+    <div class="orange-footer-container">
+      
+      <!-- Top: Centered DSA Brand Logo -->
+      <div class="orange-footer-logo-wrap">
+        <a href="#home" class="orange-footer-logo-link" aria-label="Dream Space Architects — Return to Home">
+          <img src="Footer DSA_Logo.png" alt="Dream Space Architects Logo" class="orange-footer-logo-img">
+        </a>
+      </div>
+
+      <!-- Center: Clean Horizontal Navigation Menu -->
+      <nav class="orange-footer-nav" aria-label="Footer Navigation">
+        <a href="index.html#home" class="orange-nav-link">HOME</a>
+        <a href="about.html" class="orange-nav-link active">ABOUT DSA</a>
+        <a href="team.html" class="orange-nav-link">OUR TEAM</a>
+        <a href="projects.html" class="orange-nav-link">PROJECTS</a>
+        <a href="dsa-diaries.html" class="orange-nav-link">DSA DIARIES</a>
+        <a href="blogs.html" class="orange-nav-link">BLOG</a>
+        <a href="careers.html" class="orange-nav-link">CAREER</a>
+        <a href="contact.html" class="orange-nav-link">CONTACT US</a>
+      </nav>
+
+      <!-- Center: Social Media Icons Row -->
+      <div class="orange-footer-socials" aria-label="Social Media Profiles">
+        <a href="https://www.instagram.com/dreamspace_architects_pune/" target="_blank" rel="noopener noreferrer" class="orange-social-btn" aria-label="Instagram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+        <a href="https://www.facebook.com/people/Dreamspace-Architects/100085934891922/" target="_blank" rel="noopener noreferrer" class="orange-social-btn" aria-label="Facebook">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/company/dream-space-architects-pune/" target="_blank" rel="noopener noreferrer" class="orange-social-btn" aria-label="LinkedIn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+          </svg>
+        </a>
+        <a href="https://www.youtube.com/@DreamSpaceArchitectsPune" target="_blank" rel="noopener noreferrer" class="orange-social-btn" aria-label="YouTube">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Bottom Credits Bar: Left Copyright, Center/Right Brand Credit & Circular Back To Top Button -->
+      <div class="orange-footer-bottom">
+        <div class="orange-footer-bottom-left">
+          <p class="orange-copyright-text">
+            &copy; 2026 Dream Space Architects. All Rights Reserved.
+          </p>
+        </div>
+
+        <div class="orange-footer-bottom-center">
+          <p class="orange-credit-text">
+            Brand Design &amp; Management by <a href="https://thedesignnarrative.in/" target="_blank" rel="noopener noreferrer" class="orange-credit-link">The Design Narrative</a>.
+          </p>
+        </div>
+
+        <div class="orange-footer-bottom-right">
+          <button type="button" class="orange-circle-top-btn" id="backToTopBtn" aria-label="Scroll back to top of page">
+            <svg class="orange-top-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="19" x2="12" y2="5"></line>
+              <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Master Interactive Logic for Navigation, Theme & Overlay -->
+  <script src="assets/js/main.js"></script>
+
+  <!-- Rolling Numbers & Progress Bars Script -->
+  <script>
+    // Rolling Numbers & Progress Bars (Intersection Observer)
+    function animateCounter(el, target, duration = 1600) {
+      let startTimestamp = null;
+      const step = (timestamp) => {
+        if (!startTimestamp) startTimestamp = timestamp;
+        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+        const ease = 1 - Math.pow(1 - progress, 3);
+        const currentVal = Math.floor(ease * target);
+        el.textContent = currentVal + '%';
+        if (progress < 1) {
+          window.requestAnimationFrame(step);
+        } else {
+          el.textContent = target + '%';
+        }
+      };
+      window.requestAnimationFrame(step);
+    }
+
+    const expertiseList = document.getElementById('expertiseList');
+    if (expertiseList) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const items = expertiseList.querySelectorAll('.expertise-item');
+            items.forEach((item, idx) => {
+              const target = parseInt(item.getAttribute('data-target'), 10);
+              const numEl = item.querySelector('.expertise-number');
+              const fillEl = item.querySelector('.expertise-fill');
+
+              setTimeout(() => {
+                animateCounter(numEl, target, 1600);
+                if (fillEl) fillEl.style.width = target + '%';
+              }, idx * 120);
+            });
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.25 });
+
+      observer.observe(expertiseList);
+    }
+
+    // Back to top button in footer
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    if (backToTopBtn) {
+      backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+  </script>
+</body>
+</html>

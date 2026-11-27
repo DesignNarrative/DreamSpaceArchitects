@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Architectural Insights & Design Journals by Dream Space Architects (DSA) — Explorations on sustainable construction, vernacular traditions, urban planning in Pune and PCMC, and spatial psychology.">
+  <title>Architectural Insights &amp; Journals — Dream Space Architects | Pune</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="DSA_Logo2.png">
+
+  <!-- Preconnect to Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Primary Styling -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="blog-page-body">
+
+  <!-- =========================================================================
+       Floating Header with Clean Transparent Rectangle
+       ========================================================================= -->
+  <header class="dsa-header-wrapper" role="banner">
+    <div class="brand-pill-container">
+      <a href="index.html#home" id="dsaLogoLink" class="pill-logo-link" aria-label="Dream Space Architects Home" title="Dream Space Architects — Return to Home">
+        <img src="DSA_Logo2.png" alt="Dream Space Architects Logo" class="dsa-logo-img">
+      </a>
+      <span class="pill-divider" aria-hidden="true"></span>
+      <button id="pillHamburgerBtn" class="pill-hamburger-btn skyline-menu-trigger" aria-label="Open Navigation Menu" title="Open Menu">
+        <div class="skyline-icon" aria-hidden="true">
+          <span class="skyline-bar bar-1"></span>
+          <span class="skyline-bar bar-2"></span>
+          <span class="skyline-bar bar-3"></span>
+        </div>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       Slide-In Architectural Navigation Overlay (Zero Scroll Required - Fits 100vh)
+       ========================================================================= -->
+  <div id="slideOverlay" class="slide-menu-overlay" role="dialog" aria-modal="true" aria-label="Site Navigation">
+    <div class="overlay-bg-grid" aria-hidden="true"></div>
+
+    <div class="overlay-header">
+      <div class="overlay-brand">
+        <a href="index.html#home" class="overlay-logo-link" onclick="closeSlideMenu();">
+          <img src="DSA_Logo2.png" alt="DSA Logo" class="overlay-brand-logo">
+        </a>
+      </div>
+
+      <div class="overlay-controls">
+        <button id="overlaySearchBtn" class="overlay-search-btn" aria-label="Search Archives" title="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="16.5" y1="16.5" x2="22" y2="22"></line>
+          </svg>
+        </button>
+
+        <button id="overlayCloseBtn" class="overlay-close-btn" aria-label="Close Navigation" title="Close Menu (Esc)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="overlay-body">
+      <div class="overlay-sketch-col">
+        <div class="sketch-frame">
+          <img id="sketch-about" class="sketch-image-layer" src="assets/images/sketches/sketch-about.svg" alt="About Site Master Plan">
+          <img id="sketch-projects" class="sketch-image-layer" src="assets/images/sketches/sketch-projects.svg" alt="Projects Cantilever Structure">
+          <img id="sketch-events" class="sketch-image-layer" src="assets/images/sketches/sketch-events.svg" alt="DSA Diaries Pavilion Structure">
+          <img id="sketch-blogs" class="sketch-image-layer active" src="assets/images/sketches/sketch-blogs.svg" alt="Design Journal and Form Studies">
+          <img id="sketch-career" class="sketch-image-layer" src="assets/images/sketches/sketch-career.svg" alt="Design Studio and Workshop">
+          <img id="sketch-contact" class="sketch-image-layer" src="assets/images/sketches/sketch-contact.svg" alt="DSA Studio Elevation">
+        </div>
+      </div>
+
+      <nav class="overlay-nav-col">
+        <ul class="nav-links-list">
+          <li class="nav-item-row" data-sketch="about">
+            <div class="nav-item-content">
+              <a href="about.html" class="nav-link-main">About Us</a>
+            </div>
+          </li>
+
+          <!-- Our Team -->
+          <li class="nav-item-row" data-sketch="about">
+            <div class="nav-item-content">
+              <a href="team.html" class="nav-link-main">Our Team</a>
+            </div>
+          </li>
+
+          <li class="nav-item-row" data-sketch="projects">
+            <div class="nav-item-content">
+              <a href="projects.html" class="nav-link-main">Projects</a>
+            </div>
+          </li>
+          <li class="nav-item-row" data-sketch="events">
+            <div class="nav-item-content">
+              <a href="dsa-diaries.html" class="nav-link-main">DSA Diaries</a>
+            </div>
+          </li>
+          <li class="nav-item-row is-hovered" data-sketch="blogs">
+            <div class="nav-item-content">
+              <a href="blogs.html" class="nav-link-main">Blogs</a>
+            </div>
+          </li>
+          <li class="nav-item-row" data-sketch="career">
+            <div class="nav-item-content">
+              <a href="careers.html" class="nav-link-main">Career</a>
+            </div>
+          </li>
+          <li class="nav-item-row" data-sketch="contact">
+            <div class="nav-item-content">
+              <a href="contact.html" class="nav-link-main">Contact us</a>
+            </div>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="overlay-footer">
+      <div class="theme-mode-box">
+        <span class="mode-label">MODE</span>
+        <div class="mode-toggle-group">
+          <button id="lightModeBtn" class="mode-btn active" type="button">Light</button>
+          <button id="darkModeBtn" class="mode-btn" type="button">Dark</button>
+        </div>
+      </div>
+      <div class="overlay-quick-contact">
+        <a href="tel:+919823555761" class="overlay-phone">+91 98235 55761</a>
+        <a href="mailto:Info@dsarch.in" class="overlay-email">Info@dsarch.in</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div id="searchModal" class="search-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="search-modal-backdrop" id="searchBackdrop"></div>
+    <div class="search-modal-box">
+      <div class="search-input-wrap">
+        <svg class="search-icon-inside" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="16.5" y1="16.5" x2="22" y2="22"></line>
+        </svg>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search architectural essays, projects, disciplines..." autocomplete="off">
+        <button id="searchCloseBtn" class="search-close-x" aria-label="Close Search">&times;</button>
+      </div>
+      <div class="search-results-area">
+        <span class="search-results-hint">Popular Searches:</span>
+        <div class="suggestion-pills">
+          <a href="blogs.html#trending-carousel" class="sugg-pill">Trending Articles</a>
+          <a href="blogs.html#publications-grid" class="sugg-pill">Vernacular Architecture</a>
+          <a href="blogs.html#publications-grid" class="sugg-pill">Sustainability &amp; WELL</a>
+          <a href="blogs.html#publications-grid" class="sugg-pill">Acoustics</a>
+          <a href="projects.html" class="sugg-pill">Projects</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MAIN BLOG PAGE CONTENT
+       ========================================================================= -->
+  <main id="main-content">
+
+    <!-- =========================================================================
+         1. SECTION 1: TRENDING 8 BLOGS (Arc / Ferris Wheel Carousel - Image 1 Reference)
+         ========================================================================= -->
+    <section id="trending-carousel" class="arc-wheel-section" aria-label="Trending Architectural Stories Carousel" style="--cur: 3;">
+      
+      <!-- Center Top Header -->
+      <div class="arc-wheel-header">
+        <div class="arc-wheel-eyebrow">
+          <span>●</span> TOP 8 CURATED READS
+        </div>
+        <h1 class="arc-wheel-title">
+          Trending Architectural Stories
+        </h1>
+      </div>
+
+      <!-- Navigation Arrows -->
+      <button type="button" class="arc-nav-btn prev-btn" id="arcPrevBtn" aria-label="Previous Trending Story" title="Previous Story">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <button type="button" class="arc-nav-btn next-btn" id="arcNextBtn" aria-label="Next Trending Story" title="Next Story">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+
+      <!-- Zero-size .wheel anchor for rotating cards along the top arc -->
+      <div class="arc-wheel" id="arcWheel">
+        
+        <!-- Card 0: Vernacular Architecture -->
+        <a href="https://dsarch.in/blog-details/34" target="_blank" rel="noopener noreferrer" class="arc-card" data-index="0" style="--card-i: 0;" title="Vernacular Architecture: Traditions, Climate & Built Heritage">
+          <img src="assets/images/blogs/blog-34.jpg" alt="Vernacular Architecture" class="arc-card-img" loading="eager">
+          <div class="arc-card-overlay">
+            <span class="arc-card-pill">
+              <span class="arc-card-dot" style="background-color: #f59e0b;"></span>
+              VERNACULAR
+            </span>
+            <div class="arc-card-content">
+              <h3 class="arc-card-blog-title">Vernacular Architecture: Traditions, Climate &amp; Built Heritage</h3>
+              <div class="arc-card-meta">
+                <span>5 min read</span>
+                <span>•</span>
+                <span>Nov 18, 2024</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 1: Dreamspace Architects: The Bright Side -->
+        <a href="https://dsarch.in/blog-details/32" target="_blank" rel="noopener noreferrer" class="arc-card" data-index="1" style="--card-i: 1;" title="Dream Space Architects: The Bright Side of Living">
+          <img src="assets/images/blogs/blog-32.jpg" alt="Dreamspace Architects: The Bright Side" class="arc-card-img" loading="eager">
+          <div class="arc-card-overlay">
+            <span class="arc-card-pill">
+              <span class="arc-card-dot" style="background-color: #ea580c;"></span>
+              STUDIO PRACTICE
+            </span>
+            <div class="arc-card-content">
+              <h3 class="arc-card-blog-title">Dream Space Architects: The Bright Side of Living</h3>
+              <div class="arc-card-meta">
+                <span>4 min read</span>
+                <span>•</span>
+                <span>Nov 12, 2024</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 2: Designing for a Sustainable Future -->
+        <a href="https://dsarch.in/blog-details/33" target="_blank" rel="noopener noreferrer" class="arc-card" data-index="2" style="--card-i: 2;" title="Designing for a Sustainable Future">
+          <img src="assets/images/blogs/blog-33.jpg" alt="Designing for a Sustainable Future" class="arc-card-img" loading="eager">
+          <div class="arc-card-overlay">
+            <span class="arc-card-pill">
+              <span class="arc-card-dot" style="background-color: #10b981;"></span>
+              SUSTAINABILITY
+            </span>
+            <div class="arc-card-content">
+              <h3 class="arc-card-blog-title">Designing for a Sustainable Future: Eco-Centric Architecture</h3>
+              <div class="arc-card-meta">
+                <span>6 min read</span>
+                <span>•</span>
+                <span>Nov 08, 2024</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 3: Biophilic Architecture (Default Center Active) -->
+        <a href="https://dsarch.in/blog-details/24" target="_blank" rel="noopener noreferrer" class="arc-card is-active" data-index="3" style="--card-i: 3;" title="Biophilic Architecture: Integrating Nature into Built Forms">
+          <img src="assets/images/blogs/blog-24.jpg" alt="Biophilic Architecture" class="arc-card-img" loading="eager">
+          <div class="arc-card-overlay">
+            <span class="arc-card-pill">
+              <span class="arc-card-dot" style="background-color: #22c55e;"></span>
+              BIOPHILIC DESIGN
+            </span>
+            <div class="arc-card-content">
+              <h3 class="arc-card-blog-title">Biophilic Architecture: Integrating Nature into Built Forms</h3>
+              <div class="arc-card-meta">
+                <span>5 min read</span>
+                <span>•</span>
+                <span>Nov 04, 2024</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 4: The Power of Light in Architectural Design -->
+        <a href="https://dsarch.in/blog-details/20" target="_blank" rel="noopener noreferrer" class="arc-card" data-index="4" style="--card-i: 4;" title="The Power of Light in Modern Architectural Design">
+          <img src="assets/images/blogs/blog-20.jpg" alt="The Power of Light in Modern Architectural Design" class="arc-card-img" loading="eager">
+          <div class="arc-card-overlay">
+            <span class="arc-card-pill">
+              <span class="arc-card-dot" style="background-color: #3b82f6;"></span>
+              LIGHTING &amp; FORM
+            </span>
+            <div class="arc-card-content">
+              <h3 class="arc-card-blog-title">The Power of Light in Modern Architectural Design</h3>
+              <div class="arc-card-meta">
+                <span>4 min read</span>
+                <span>•</span>
+                <span>Oct 28, 2024</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 5: From Vision to Reality -->
+        <a href="https://dsarch.in/blog-details/18" target="_blank" rel="noopener noreferrer" class="arc-card" data-index="5" style="--card-i: 5;" title="From Vision to Reality: Transforming Spatial Concepts">
+          <img src="assets/images/blogs/blog-18.jpg" alt="From Vision to Reality" class="arc-card-img" loading="eager">
+          <div class="arc-card-overlay">
+            <span class="arc-card-pill">
+              <span class="arc-card-dot" style="background-color: #8b5cf6;"></span>
+              DESIGN EXECUTION
+            </span>
+            <div class="arc-card-content">
+              <h3 class="arc-card-blog-title">From Vision to Reality: Transforming Spatial Concepts</h3>
+              <div class="arc-card-meta">
+                <span>6 min read</span>
+                <span>•</span>
+                <span>Oct 22, 2024</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 6: The Future: Modern Architecture in PCMC -->
+        <a href="https://dsarch.in/blog-details/29" target="_blank" rel="noopener noreferrer" class="arc-card" data-index="6" style="--card-i: 6;" title="The Future: Modern Architecture in PCMC & Pune">
+          <img src="assets/images/blogs/blog-29.jpg" alt="Modern Architecture in PCMC" class="arc-card-img" loading="eager">
+          <div class="arc-card-overlay">
+            <span class="arc-card-pill">
+              <span class="arc-card-dot" style="background-color: #06b6d4;"></span>
+              URBAN PLANNING
+            </span>
+            <div class="arc-card-content">
+              <h3 class="arc-card-blog-title">The Future: Modern Architecture in PCMC &amp; Pune</h3>
+              <div class="arc-card-meta">
+                <span>5 min read</span>
+                <span>•</span>
+                <span>Oct 15, 2024</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 7: Adaptive Reuse -->
+        <a href="https://dsarch.in/blog-details/26" target="_blank" rel="noopener noreferrer" class="arc-card" data-index="7" style="--card-i: 7;" title="Adaptive Reuse: Preserving Legacy with Modern Interventions">
+          <img src="assets/images/blogs/blog-26.jpg" alt="Adaptive Reuse" class="arc-card-img" loading="eager">
+          <div class="arc-card-overlay">
+            <span class="arc-card-pill">
+              <span class="arc-card-dot" style="background-color: #ec4899;"></span>
+              HERITAGE
+            </span>
+            <div class="arc-card-content">
+              <h3 class="arc-card-blog-title">Adaptive Reuse: Preserving Legacy with Modernity</h3>
+              <div class="arc-card-meta">
+                <span>5 min read</span>
+                <span>•</span>
+                <span>Oct 09, 2024</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+      </div>
+
+      <!-- Overlapping White/Theme Half-Circle (Fixed at bottom center) -->
+      <div class="arc-dome" aria-hidden="true"></div>
+
+      <!-- Caption & Scroll Trigger Inside the Dome -->
+      <div class="arc-dome-caption">
+        <h2 class="arc-dome-title">DSA Bulletins</h2>
+        <p class="arc-dome-subheading">Find Your Architectural Inspiration</p>
+        <a href="#publications-grid" class="arc-dome-link">
+          <span>Explore All Publications Below</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <polyline points="19 12 12 19 5 12"></polyline>
+          </svg>
+        </a>
+      </div>
+
+    </section>
+
+    <!-- =========================================================================
+         2. SECTION 2: REMAINING BLOGS (3-Column Modern Grid - Image 2 Reference)
+         ========================================================================= -->
+    <section id="publications-grid" class="articles-section" aria-label="All Architectural Publications">
+      <div class="articles-container">
+
+        <!-- Filter Pills Bar -->
+        <div class="articles-filter-bar" role="tablist" aria-label="Filter Articles by Topic">
+          <button type="button" class="article-filter-btn active" data-filter="all">ALL (9)</button>
+          <button type="button" class="article-filter-btn" data-filter="residential">RESIDENTIAL &amp; URBAN</button>
+          <button type="button" class="article-filter-btn" data-filter="sustainability">SUSTAINABILITY &amp; WELL</button>
+          <button type="button" class="article-filter-btn" data-filter="theory">THEORY &amp; CRAFT</button>
+          <button type="button" class="article-filter-btn" data-filter="tech">TECH &amp; BIM</button>
+        </div>
+
+        <!-- 3-Column Grid Matching Image 2 Reference -->
+        <div class="articles-grid" id="articlesGrid">
+
+          <!-- 1. Maximising Space in Pune's Urban Homes -->
+          <a href="https://dsarch.in/blog-details/31" target="_blank" rel="noopener noreferrer" class="article-card" data-category="residential" title="Read Maximising Space in Pune's Urban Homes">
+            <div class="article-media">
+              <img src="assets/images/blogs/blog-31.jpg" alt="Maximising Space in Pune's Urban Homes" class="article-img" loading="lazy">
+              <span class="article-badge">
+                <span class="article-badge-dot" style="background-color: #ea580c;"></span>
+                RESIDENTIAL
+              </span>
+            </div>
+            <div class="article-body">
+              <h3 class="article-title">Maximising Space in Pune's Urban Homes</h3>
+              <p class="article-excerpt">
+                Pune presents unique spatial challenges as urban density accelerates. Explore smart space planning, multi-functional partitions, and concealed storage engineering for compact luxury living.
+              </p>
+              <div class="article-footer">
+                <div class="article-meta">
+                  <span>4 min read</span>
+                  <span>•</span>
+                  <span>Sep 28, 2024</span>
+                </div>
+                <div class="article-arrow-btn" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- 2. Architecture: A Powerful Art -->
+          <a href="https://dsarch.in/blog-details/17" target="_blank" rel="noopener noreferrer" class="article-card" data-category="theory" title="Read Architecture: A Powerful Art of Space Planning">
+            <div class="article-media">
+              <img src="assets/images/blogs/blog-17.jpg" alt="Architecture: A Powerful Art" class="article-img" loading="lazy">
+              <span class="article-badge">
+                <span class="article-badge-dot" style="background-color: #8b5cf6;"></span>
+                THEORY &amp; CRAFT
+              </span>
+            </div>
+            <div class="article-body">
+              <h3 class="article-title">Architecture: A Powerful Art of Space Planning</h3>
+              <p class="article-excerpt">
+                Architecture is where engineering rigor meets emotional resonance. Discover how minimizing wasted circulation areas creates functional efficiency without sacrificing grandeur.
+              </p>
+              <div class="article-footer">
+                <div class="article-meta">
+                  <span>5 min read</span>
+                  <span>•</span>
+                  <span>Sep 21, 2024</span>
+                </div>
+                <div class="article-arrow-btn" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- 3. Architectural Acoustics -->
+          <a href="https://dsarch.in/blog-details/28" target="_blank" rel="noopener noreferrer" class="article-card" data-category="theory" title="Read Architectural Acoustics: The Science of Sound in Spaces">
+            <div class="article-media">
+              <img src="assets/images/blogs/blog-28.jpg" alt="Architectural Acoustics" class="article-img" loading="lazy">
+              <span class="article-badge">
+                <span class="article-badge-dot" style="background-color: #3b82f6;"></span>
+                ACOUSTICS
+              </span>
+            </div>
+            <div class="article-body">
+              <h3 class="article-title">Architectural Acoustics: The Science of Sound in Spaces</h3>
+              <p class="article-excerpt">
+                From Wallace Clement Sabine's pioneering formulas to modern reverberation control: how strategic geometric diffusers and absorptive paneling shape optimal acoustic environments.
+              </p>
+              <div class="article-footer">
+                <div class="article-meta">
+                  <span>6 min read</span>
+                  <span>•</span>
+                  <span>Sep 14, 2024</span>
+                </div>
+                <div class="article-arrow-btn" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- 4. The Seven Different Types of Architecture -->
+          <a href="https://dsarch.in/blog-details/19" target="_blank" rel="noopener noreferrer" class="article-card" data-category="theory" title="Read The Seven Different Types of Architecture">
+            <div class="article-media">
+              <img src="assets/images/blogs/blog-19.jpg" alt="The Seven Different Types of Architecture" class="article-img" loading="lazy">
+              <span class="article-badge">
+                <span class="article-badge-dot" style="background-color: #f59e0b;"></span>
+                THEORY &amp; CRAFT
+              </span>
+            </div>
+            <div class="article-body">
+              <h3 class="article-title">The Seven Different Types of Architecture</h3>
+              <p class="article-excerpt">
+                A comprehensive primer on the seven core disciplines of architecture — from high-density residential towers and commercial headquarters to civic monuments and industrial infrastructure.
+              </p>
+              <div class="article-footer">
+                <div class="article-meta">
+                  <span>5 min read</span>
+                  <span>•</span>
+                  <span>Sep 07, 2024</span>
+                </div>
+                <div class="article-arrow-btn" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- 5. Urban Planning In India -->
+          <a href="https://dsarch.in/blog-details/27" target="_blank" rel="noopener noreferrer" class="article-card" data-category="residential" title="Read Urban Planning in India: Navigating Rapid Growth">
+            <div class="article-media">
+              <img src="assets/images/blogs/blog-27.jpg" alt="Urban Planning In India" class="article-img" loading="lazy">
+              <span class="article-badge">
+                <span class="article-badge-dot" style="background-color: #06b6d4;"></span>
+                URBAN PLANNING
+              </span>
+            </div>
+            <div class="article-body">
+              <h3 class="article-title">Urban Planning in India: Navigating Rapid Growth</h3>
+              <p class="article-excerpt">
+                Millions migrate to Indian urban centers each year seeking opportunity. We analyze the urgent need for integrated transit-oriented development, sustainable zoning, and civic infrastructure.
+              </p>
+              <div class="article-footer">
+                <div class="article-meta">
+                  <span>7 min read</span>
+                  <span>•</span>
+                  <span>Aug 30, 2024</span>
+                </div>
+                <div class="article-arrow-btn" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- 6. The Role of Architecture in Creating Inclusive Spaces -->
+          <a href="https://dsarch.in/blog-details/21" target="_blank" rel="noopener noreferrer" class="article-card" data-category="theory" title="Read The Role of Architecture in Creating Inclusive Spaces">
+            <div class="article-media">
+              <img src="assets/images/blogs/blog-21.jpg" alt="The Role of Architecture in Creating Inclusive Spaces" class="article-img" loading="lazy">
+              <span class="article-badge">
+                <span class="article-badge-dot" style="background-color: #10b981;"></span>
+                INCLUSIVE DESIGN
+              </span>
+            </div>
+            <div class="article-body">
+              <h3 class="article-title">The Role of Architecture in Creating Inclusive Spaces</h3>
+              <p class="article-excerpt">
+                Universal design goes far beyond ramps and grab bars. Learn how tactile wayfinding, multi-sensory navigation, and empathetic proportions build public dignity and accessibility.
+              </p>
+              <div class="article-footer">
+                <div class="article-meta">
+                  <span>4 min read</span>
+                  <span>•</span>
+                  <span>Aug 22, 2024</span>
+                </div>
+                <div class="article-arrow-btn" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- 7. The Power of WELL Certification -->
+          <a href="https://dsarch.in/blog-details/23" target="_blank" rel="noopener noreferrer" class="article-card" data-category="sustainability" title="Read The Power of WELL Certification in Modern Workplaces">
+            <div class="article-media">
+              <img src="assets/images/blogs/blog-23.jpg" alt="The Power of WELL Certification" class="article-img" loading="lazy">
+              <span class="article-badge">
+                <span class="article-badge-dot" style="background-color: #22c55e;"></span>
+                SUSTAINABILITY
+              </span>
+            </div>
+            <div class="article-body">
+              <h3 class="article-title">The Power of WELL Certification in Modern Workplaces</h3>
+              <p class="article-excerpt">
+                How WELL Building Standard compliance boosts employee productivity, mental clarity, and wellness through certified indoor air purification, circadian lighting, and active design.
+              </p>
+              <div class="article-footer">
+                <div class="article-meta">
+                  <span>5 min read</span>
+                  <span>•</span>
+                  <span>Aug 15, 2024</span>
+                </div>
+                <div class="article-arrow-btn" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- 8. A Stifling Bureaucracy -->
+          <a href="https://dsarch.in/blog-details/30" target="_blank" rel="noopener noreferrer" class="article-card" data-category="sustainability" title="Read A Stifling Bureaucracy: Environmental Impact Assessment">
+            <div class="article-media">
+              <img src="assets/images/blogs/blog-30.jpg" alt="A Stifling Bureaucracy: Environmental Impact Assessment" class="article-img" loading="lazy">
+              <span class="article-badge">
+                <span class="article-badge-dot" style="background-color: #ef4444;"></span>
+                POLICY &amp; GDCR
+              </span>
+            </div>
+            <div class="article-body">
+              <h3 class="article-title">A Stifling Bureaucracy: Environmental Impact Assessment</h3>
+              <p class="article-excerpt">
+                Environmental Impact Assessment (EIA) is critical for sustainable development, yet bureaucratic bottlenecks frequently stall vital infrastructure. An architect's perspective on reform.
+              </p>
+              <div class="article-footer">
+                <div class="article-meta">
+                  <span>6 min read</span>
+                  <span>•</span>
+                  <span>Aug 08, 2024</span>
+                </div>
+                <div class="article-arrow-btn" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- 9. Revolutionizing Architectural Design with Virtual Reality -->
+          <a href="https://dsarch.in/blog-details/25" target="_blank" rel="noopener noreferrer" class="article-card" data-category="tech" title="Read Revolutionizing Architectural Design with Virtual Reality">
+            <div class="article-media">
+              <img src="assets/images/blogs/blog-25.jpg" alt="Revolutionizing Design with Virtual Reality" class="article-img" loading="lazy">
+              <span class="article-badge">
+                <span class="article-badge-dot" style="background-color: #6366f1;"></span>
+                TECH &amp; BIM
+              </span>
+            </div>
+            <div class="article-body">
+              <h3 class="article-title">Revolutionizing Architectural Design with Virtual Reality</h3>
+              <p class="article-excerpt">
+                Virtual reality is reshaping client presentations and clash detection. Step inside photorealistic 1:1 scale digital twins of buildings before the first foundation pile is driven.
+              </p>
+              <div class="article-footer">
+                <div class="article-meta">
+                  <span>4 min read</span>
+                  <span>•</span>
+                  <span>Jul 31, 2024</span>
+                </div>
+                <div class="article-arrow-btn" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       SIGNATURE ARCHITECTURAL ORANGE FOOTER (Matching Home Page Exactly As It Is)
+       ========================================================================= -->
+  <footer class="site-footer orange-footer" id="contact" role="contentinfo" aria-label="Site Footer">
+    <div class="orange-footer-container">
+      
+      <!-- Top: Centered DSA Brand Logo -->
+      <div class="orange-footer-logo-wrap">
+        <a href="index.html#home" class="orange-footer-logo-link" aria-label="Dream Space Architects — Return to Home">
+          <img src="Footer DSA_Logo.png" alt="Dream Space Architects Logo" class="orange-footer-logo-img">
+        </a>
+      </div>
+
+      <!-- Center: Clean Horizontal Navigation Menu -->
+      <nav class="orange-footer-nav" aria-label="Footer Navigation">
+        <a href="index.html#home" class="orange-nav-link">HOME</a>
+        <a href="about.html" class="orange-nav-link">ABOUT DSA</a>
+        <a href="team.html" class="orange-nav-link">OUR TEAM</a>
+        <a href="projects.html" class="orange-nav-link">PROJECTS</a>
+        <a href="dsa-diaries.html" class="orange-nav-link">DSA DIARIES</a>
+        <a href="blogs.html" class="orange-nav-link active">BLOG</a>
+        <a href="careers.html" class="orange-nav-link">CAREER</a>
+        <a href="contact.html" class="orange-nav-link">CONTACT US</a>
+      </nav>
+
+      <!-- Center: Social Media Icons Row -->
+      <div class="orange-footer-socials" aria-label="Social Media Profiles">
+        <a href="https://www.instagram.com/dreamspace_architects_pune/" target="_blank" rel="noopener noreferrer" class="orange-social-btn" aria-label="Instagram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+        <a href="https://www.facebook.com/people/Dreamspace-Architects/100085934891922/" target="_blank" rel="noopener noreferrer" class="orange-social-btn" aria-label="Facebook">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/company/dream-space-architects-pune/" target="_blank" rel="noopener noreferrer" class="orange-social-btn" aria-label="LinkedIn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+          </svg>
+        </a>
+        <a href="https://www.youtube.com/@DreamSpaceArchitectsPune" target="_blank" rel="noopener noreferrer" class="orange-social-btn" aria-label="YouTube">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Bottom Credits Bar: Left Copyright, Center/Right Brand Credit & Circular Back To Top Button -->
+      <div class="orange-footer-bottom">
+        <div class="orange-footer-bottom-left">
+          <p class="orange-copyright-text">
+            &copy; 2026 Dream Space Architects. All Rights Reserved.
+          </p>
+        </div>
+
+        <div class="orange-footer-bottom-center">
+          <p class="orange-credit-text">
+            Brand Design &amp; Management by <a href="https://thedesignnarrative.in/" target="_blank" rel="noopener noreferrer" class="orange-credit-link">The Design Narrative</a>.
+          </p>
+        </div>
+
+        <div class="orange-footer-bottom-right">
+          <button type="button" class="orange-circle-top-btn" id="backToTopBtn" aria-label="Scroll back to top of page">
+            <svg class="orange-top-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="19" x2="12" y2="5"></line>
+              <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Master JavaScript Logic -->
+  <script src="assets/js/main.js"></script>
+
+  <!-- Interactive Arc Wheel Carousel & Article Filter Logic -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* =========================================================================
+         1. ARC / FERRIS WHEEL CAROUSEL LOGIC (Trending 8 Blogs - Image 1 Reference)
+         ========================================================================= */
+      const section = document.getElementById('trending-carousel');
+      const prevBtn = document.getElementById('arcPrevBtn');
+      const nextBtn = document.getElementById('arcNextBtn');
+      const cards = Array.from(document.querySelectorAll('.arc-card'));
+      const totalCards = cards.length;
+      let curIndex = 3; // Initial centered upright card
+
+      function updateWheel() {
+        if (!section) return;
+        section.style.setProperty('--cur', curIndex);
+        
+        cards.forEach((card, idx) => {
+          if (idx === curIndex) {
+            card.classList.add('is-active');
+            card.setAttribute('aria-current', 'true');
+          } else {
+            card.classList.remove('is-active');
+            card.removeAttribute('aria-current');
+          }
+        });
+
+        // Update navigation button disabled states (stops at first and last card)
+        if (prevBtn) prevBtn.disabled = (curIndex === 0);
+        if (nextBtn) nextBtn.disabled = (curIndex === totalCards - 1);
+      }
+
+      function goToPrev() {
+        if (curIndex > 0) {
+          curIndex--;
+          updateWheel();
+        }
+      }
+
+      function goToNext() {
+        if (curIndex < totalCards - 1) {
+          curIndex++;
+          updateWheel();
+        }
+      }
+
+      if (prevBtn) prevBtn.addEventListener('click', goToPrev);
+      if (nextBtn) nextBtn.addEventListener('click', goToNext);
+
+      // Card Click Handling:
+      // Clicking ANY card centers it AND opens that specific blog!
+      let isDragging = false;
+      let hasDragged = false;
+      let startX = 0;
+      let currentX = 0;
+
+      cards.forEach((card, idx) => {
+        card.addEventListener('click', (e) => {
+          if (hasDragged) {
+            e.preventDefault();
+            return;
+          }
+          // Center the clicked card as visual response
+          curIndex = idx;
+          updateWheel();
+          // Allow natural navigation to open card.href in new tab (target="_blank")
+        });
+      });
+
+      // Pointer Drag / Touch Swipe Mechanics
+      if (section) {
+        section.addEventListener('pointerdown', (e) => {
+          // Ignore clicks directly on prev/next buttons or links in dome
+          if (e.target.closest('.arc-nav-btn') || e.target.closest('.arc-dome-caption')) return;
+          isDragging = true;
+          hasDragged = false;
+          startX = e.clientX;
+          currentX = e.clientX;
+        });
+
+        window.addEventListener('pointermove', (e) => {
+          if (!isDragging) return;
+          currentX = e.clientX;
+          const diff = currentX - startX;
+          if (Math.abs(diff) > 10) {
+            hasDragged = true;
+          }
+        });
+
+        window.addEventListener('pointerup', (e) => {
+          if (!isDragging) return;
+          isDragging = false;
+          const diff = currentX - startX;
+          const threshold = 55; // 55px drag threshold to change card
+          
+          if (diff < -threshold) {
+            goToNext();
+          } else if (diff > threshold) {
+            goToPrev();
+          }
+
+          setTimeout(() => {
+            hasDragged = false;
+          }, 60);
+        });
+
+        // Mouse Wheel Scroll Mechanics (Scroll Down advances, Scroll Up goes back)
+        let lastWheelTime = 0;
+        section.addEventListener('wheel', (e) => {
+          const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+          if (Math.abs(delta) < 15) return;
+
+          const now = Date.now();
+          if (delta > 0 && curIndex < totalCards - 1) {
+            e.preventDefault();
+            if (now - lastWheelTime > 280) {
+              lastWheelTime = now;
+              goToNext();
+            }
+          } else if (delta < 0 && curIndex > 0) {
+            e.preventDefault();
+            if (now - lastWheelTime > 280) {
+              lastWheelTime = now;
+              goToPrev();
+            }
+          }
+          // When at end or start, allow standard vertical scrolling through page
+        }, { passive: false });
+
+        // Keyboard Arrow Support
+        window.addEventListener('keydown', (e) => {
+          const rect = section.getBoundingClientRect();
+          const inView = (rect.top < window.innerHeight && rect.bottom > 0);
+          if (!inView) return;
+
+          if (e.key === 'ArrowLeft') {
+            goToPrev();
+          } else if (e.key === 'ArrowRight') {
+            goToNext();
+          }
+        });
+      }
+
+      // Initialize
+      updateWheel();
+
+      /* =========================================================================
+         2. ARTICLES GRID CATEGORY FILTER LOGIC (Image 2 Reference)
+         ========================================================================= */
+      const filterBtns = document.querySelectorAll('.article-filter-btn');
+      const articleCards = document.querySelectorAll('.article-card');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const filter = btn.getAttribute('data-filter');
+
+          articleCards.forEach(card => {
+            const cat = card.getAttribute('data-category');
+            if (filter === 'all' || filter === cat) {
+              card.style.display = 'flex';
+              card.style.opacity = '0';
+              card.style.transform = 'translateY(15px)';
+              setTimeout(() => {
+                card.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+              }, 30);
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+
+    });
+  </script>
+
+</body>
+</html>

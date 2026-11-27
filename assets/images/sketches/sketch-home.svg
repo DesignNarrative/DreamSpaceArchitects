@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Architectural Hero Axonometric Perspective (Home) -->
+  <g class="sketch-lines" opacity="0.88">
+    <!-- Ground plane grid -->
+    <path d="M 60 380 L 300 420 L 540 330 L 300 290 Z" stroke-width="1.2" stroke-dasharray="4 4" />
+    <path d="M 120 360 L 300 395 L 480 320" stroke-width="0.8" />
+    <path d="M 180 340 L 300 370 L 420 310" stroke-width="0.8" />
+
+    <!-- Main Architectural Pavilion Volumes -->
+    <!-- Base podium -->
+    <path d="M 160 340 L 320 375 L 450 315 L 290 280 Z" stroke-width="2.2" />
+    <path d="M 160 340 L 160 310 L 320 345 L 320 375" stroke-width="2.2" />
+    <path d="M 320 345 L 450 285 L 450 315" stroke-width="2.2" />
+
+    <!-- Cantilevered Upper Gallery Block -->
+    <path d="M 130 270 L 340 315 L 470 250 L 260 205 Z" stroke-width="2.4" />
+    <path d="M 130 270 L 130 215 L 340 260 L 340 315" stroke-width="2.4" />
+    <path d="M 340 260 L 470 195 L 470 250" stroke-width="2.4" />
+    <path d="M 130 215 L 260 150 L 470 195" stroke-width="2.4" />
+
+    <!-- Glass curtain wall louvers -->
+    <g stroke-width="1">
+      <path d="M 160 276 L 160 221" />
+      <path d="M 190 282 L 190 227" />
+      <path d="M 220 288 L 220 233" />
+      <path d="M 250 295 L 250 240" />
+      <path d="M 280 301 L 280 246" />
+      <path d="M 310 308 L 310 253" />
+      <!-- Transom bands -->
+      <path d="M 130 242 L 340 287" />
+    </g>
+
+    <!-- Floating Roof Canopy & Pergola Fins -->
+    <path d="M 110 190 L 350 240 L 490 170 L 250 120 Z" stroke-width="2" />
+    <g stroke-width="1.2">
+      <path d="M 140 180 L 150 160 M 170 185 L 180 165 M 200 192 L 210 172 M 230 198 L 240 178" />
+      <path d="M 260 204 L 270 184 M 290 210 L 300 190 M 320 216 L 330 196" />
+    </g>
+
+    <!-- Pilotis & Columns -->
+    <path d="M 180 340 L 180 375" stroke-width="2" />
+    <path d="M 240 355 L 240 390" stroke-width="2" />
+    <path d="M 380 330 L 380 365" stroke-width="2" />
+
+    <!-- Drafting details & dimension extension marks -->
+    <path d="M 100 390 L 80 400 M 130 140 L 110 130" stroke-width="0.8" />
+    <text x="130" y="115" font-family="'Courier New', monospace" font-size="11" fill="currentColor" opacity="0.7">DSA / MASTER STUDY</text>
+  </g>
+</svg>
