@@ -301,10 +301,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function updateShowcaseScrollytelling() {
       if (window.innerWidth <= 1024) {
-        const rect = showcaseSection.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 0.85) {
-          setPhase(2);
-        }
+        setPhase(2);
         return;
       }
 
@@ -413,6 +410,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function updateProjectsTrackMotion() {
     if (!projectsSection || !projectsTrack) return;
+    if (window.innerWidth <= 768) {
+      projectsTrack.style.transform = 'none';
+      return;
+    }
 
     const rect = projectsSection.getBoundingClientRect();
     const windowHeight = window.innerHeight;
@@ -434,8 +435,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  const projectsViewport = document.getElementById('projectsViewport');
+
   if (projPrevBtn && projectsTrack) {
     projPrevBtn.addEventListener('click', () => {
+      if (window.innerWidth <= 768 && projectsViewport) {
+        projectsViewport.scrollBy({ left: -340, behavior: 'smooth' });
+        return;
+      }
       manualOffset = Math.min(manualOffset + 420, 300);
       updateProjectsTrackMotion();
     });
@@ -443,6 +450,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (projNextBtn && projectsTrack) {
     projNextBtn.addEventListener('click', () => {
+      if (window.innerWidth <= 768 && projectsViewport) {
+        projectsViewport.scrollBy({ left: 340, behavior: 'smooth' });
+        return;
+      }
       const trackWidth = projectsTrack.scrollWidth;
       const viewWidth = window.innerWidth;
       const maxScroll = Math.max(0, trackWidth - viewWidth + 140);
@@ -497,6 +508,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function updateClientCarouselHeight() {
     if (!clientReviewCarousel || !reviewSlides.length) return;
+    if (window.innerWidth <= 768) {
+      clientReviewCarousel.style.minHeight = 'auto';
+      return;
+    }
     let maxH = 0;
     reviewSlides.forEach(slide => {
       const quote = slide.querySelector('.client-quote-text');

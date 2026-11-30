@@ -7598,3 +7598,777 @@ button {
     height: 330px;
   }
 }
+
+/* =============================================================================
+   MOBILE VIEW OPTIMIZATION MASTER STYLESHEET (max-width: 768px & 480px)
+   Strictly scoped to mobile devices so PC and Laptop views are 100% UNTOUCHED
+   Fixes: Banner videos, banner images, card carousels, overflow, and animations
+   ============================================================================= */
+
+@media (max-width: 768px) {
+  /* 1. Root & Viewport Overflow: Eliminate horizontal scrolling & width mismatch */
+  html, body {
+    overflow-x: hidden !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    position: relative;
+  }
+
+  .hero-video-section,
+  .stats-breaker-band,
+  .disciplines-section,
+  .latest-projects-section,
+  .projects-motion-viewport,
+  .slide-menu-overlay {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 2. Floating Header Pill: High-contrast backdrop & crisp logo */
+  .dsa-header-wrapper {
+    padding: 0.85rem 1rem !important;
+    position: fixed !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    pointer-events: none !important;
+    z-index: 1000 !important;
+  }
+
+  .brand-pill-container {
+    padding: 0.45rem 0.95rem !important;
+    gap: 0.75rem !important;
+    background: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(18px) !important;
+    -webkit-backdrop-filter: blur(18px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.8) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12) !important;
+    border-radius: 14px !important;
+    pointer-events: auto !important;
+  }
+
+  [data-theme="dark"] .brand-pill-container {
+    background: rgba(18, 17, 22, 0.9) !important;
+    border-color: rgba(255, 255, 255, 0.15) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4) !important;
+  }
+
+  .dsa-logo-img {
+    height: 26px !important;
+    max-width: 105px !important;
+    width: auto !important;
+    filter: none !important;
+  }
+
+  .brand-pill-divider,
+  .pill-divider {
+    background-color: rgba(0, 0, 0, 0.2) !important;
+  }
+
+  [data-theme="dark"] .brand-pill-divider,
+  [data-theme="dark"] .pill-divider {
+    background-color: rgba(255, 255, 255, 0.2) !important;
+  }
+
+  .skyline-bar {
+    background-color: #111827 !important;
+  }
+
+  [data-theme="dark"] .skyline-bar {
+    background-color: #ffffff !important;
+  }
+
+  /* 3. Hero Video Banner: Balanced mobile height & no aggressive side-cropping */
+  .hero-video-section {
+    height: 62vh !important;
+    min-height: 320px !important;
+    max-height: 520px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background-color: #000000 !important;
+    position: relative !important;
+    overflow: hidden !important;
+  }
+
+  .video-container {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .banner-video {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+  }
+
+  .about-hero-section {
+    width: 100% !important;
+    height: 56.25vw !important;
+    min-height: 240px !important;
+    max-height: 420px !important;
+  }
+
+  .about-hero-video {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+  }
+
+  /* 4. Foundation & Philosophy (About Scrollytelling Showcase & Image) */
+  .scroll-showcase-section {
+    width: 100% !important;
+    padding: 3rem 0 2rem 0 !important;
+  }
+
+  .scroll-showcase-track {
+    height: auto !important;
+    min-height: auto !important;
+  }
+
+  .scroll-showcase-sticky {
+    position: relative !important;
+    height: auto !important;
+    min-height: auto !important;
+    padding: 1.5rem 1.25rem !important;
+    overflow: visible !important;
+  }
+
+  .showcase-stage {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+    max-width: 100% !important;
+  }
+
+  .showcase-stage .showcase-media-wrap,
+  .showcase-stage .showcase-content-wrap,
+  .showcase-stage.phase-0 .showcase-media-wrap,
+  .showcase-stage.phase-0 .showcase-content-wrap,
+  .showcase-stage.phase-1 .showcase-media-wrap,
+  .showcase-stage.phase-1 .showcase-content-wrap,
+  .showcase-stage.phase-2 .showcase-media-wrap,
+  .showcase-stage.phase-2 .showcase-content-wrap,
+  .showcase-stage.is-in-view .showcase-media-wrap,
+  .showcase-stage.is-in-view .showcase-content-wrap {
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+  }
+
+  .showcase-img-box {
+    max-width: 100% !important;
+    aspect-ratio: 16 / 10 !important;
+    border-radius: 14px !important;
+    margin: 0 auto !important;
+  }
+
+  .showcase-img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center top !important; /* Preserves architect's head & blueprint work */
+  }
+
+  .showcase-content-wrap {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .quote-mark-icon {
+    font-size: 3rem !important;
+    margin-bottom: 0.25rem !important;
+  }
+
+  .showcase-quote-text {
+    font-size: 1.05rem !important;
+    line-height: 1.65 !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  .showcase-author-block .author-line {
+    display: none !important;
+  }
+
+  /* 5. Process Stage & Canvas Evolution Animation */
+  .process-section {
+    width: 100% !important;
+    border-top: 1px solid var(--border-light) !important;
+    border-bottom: 1px solid var(--border-light) !important;
+  }
+
+  .process-scroll-track {
+    height: auto !important;
+  }
+
+  .process-sticky-stage {
+    position: relative !important;
+    height: auto !important;
+    min-height: auto !important;
+    padding: 3rem 0 2.5rem 0 !important;
+  }
+
+  .process-stage-inner.process-stage-split {
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 1.25rem 1.25rem !important;
+    gap: 1.5rem !important;
+  }
+
+  .process-left-col {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .process-right-col {
+    width: 100% !important;
+    margin: 0 auto !important;
+  }
+
+  .process-right-col .canvas-aspect-box {
+    width: 100% !important;
+    max-width: 360px !important;
+    aspect-ratio: 1 / 1 !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 auto !important;
+    border-radius: 14px !important;
+  }
+
+  .process-controls-panel {
+    width: 100% !important;
+    padding-top: 1rem !important;
+  }
+
+  .process-milestones-stack {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.65rem !important;
+    margin-bottom: 1rem !important;
+  }
+
+  .process-milestones-stack .milestone-pill {
+    padding: 0.65rem 0.85rem !important;
+  }
+
+  .process-milestones-stack .milestone-title {
+    font-size: 0.9rem !important;
+  }
+
+  /* 6. Orange Stats Breaker Band */
+  .stats-breaker-band {
+    padding: 2.5rem 1.25rem !important;
+  }
+
+  .stats-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 1.75rem 1rem !important;
+  }
+
+  .stat-col {
+    padding: 0.5rem !important;
+    border-right: none !important;
+    border-bottom: none !important;
+  }
+
+  .stat-col:nth-child(odd) {
+    border-right: 1px solid rgba(255, 255, 255, 0.25) !important;
+  }
+
+  .stat-col:nth-child(1),
+  .stat-col:nth-child(2) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25) !important;
+    padding-bottom: 1.25rem !important;
+  }
+
+  .stat-col:nth-child(3),
+  .stat-col:nth-child(4) {
+    padding-top: 0.5rem !important;
+  }
+
+  .stat-num-box {
+    font-size: 2.2rem !important;
+  }
+
+  .stat-label {
+    font-size: 0.82rem !important;
+    line-height: 1.35 !important;
+  }
+
+  /* 7. Architectural Disciplines & Services */
+  .disciplines-section {
+    padding: 3rem 1.25rem !important;
+  }
+
+  .disciplines-container {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+
+  .disciplines-img-frame {
+    width: 100% !important;
+    max-width: 100% !important;
+    aspect-ratio: 16 / 10 !important;
+    border-radius: 14px !important;
+  }
+
+  .discipline-card {
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    gap: 1rem !important;
+    padding: 1rem 0.85rem !important;
+  }
+
+  .discipline-icon-box {
+    width: 44px !important;
+    height: 44px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .discipline-icon-box svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  .discipline-desc-wrapper {
+    max-height: 200px !important;
+    opacity: 1 !important;
+    margin-top: 0.4rem !important;
+  }
+
+  /* 8. Our Latest Projects (Smooth Native Touch Swipe, Zero Clipping) */
+  .latest-projects-section {
+    padding: 3.5rem 0 2rem 0 !important;
+  }
+
+  .projects-header-wrap {
+    padding: 0 1.25rem !important;
+    margin-bottom: 1.75rem !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 1.25rem !important;
+  }
+
+  .projects-motion-viewport {
+    width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scroll-snap-type: x mandatory !important;
+    padding: 0.5rem 1.25rem 1.5rem 1.25rem !important;
+    scrollbar-width: none !important;
+  }
+
+  .projects-motion-viewport::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .projects-motion-track {
+    display: flex !important;
+    gap: 1.25rem !important;
+    width: max-content !important;
+    padding: 0 !important;
+    transform: none !important;
+  }
+
+  .project-card {
+    flex: 0 0 82vw !important;
+    max-width: 320px !important;
+    height: 440px !important;
+    scroll-snap-align: center !important;
+  }
+
+  .project-card:hover {
+    transform: none !important;
+  }
+
+  .project-info-box {
+    padding: 1.5rem 1.25rem !important;
+  }
+
+  .project-name {
+    font-size: 1.25rem !important;
+  }
+
+  /* 9. Trusted By Logos (Grid Scaling) */
+  .trusted-by-section {
+    padding: 2.5rem 0 3.5rem 0 !important;
+  }
+
+  .trusted-container {
+    padding: 0 1.25rem !important;
+  }
+
+  .trusted-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .trusted-logo-card {
+    height: 95px !important;
+    padding: 0.5rem 0.75rem !important;
+  }
+
+  .logo-state-normal,
+  .logo-state-hover {
+    max-width: 125px !important;
+    max-height: 48px !important;
+  }
+
+  /* 10. Client Testimonials Carousel */
+  .client-says-section {
+    padding: 3.5rem 0 !important;
+  }
+
+  .client-says-container {
+    padding: 0 1.25rem !important;
+  }
+
+  .client-says-grid {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+
+  .client-image-carousel {
+    height: 280px !important;
+    max-width: 320px !important;
+    margin: 0 auto !important;
+  }
+
+  .client-img-slide {
+    border-radius: 14px !important;
+  }
+
+  .client-reviews-carousel {
+    min-height: 240px !important;
+    max-width: 100% !important;
+  }
+
+  .client-quote-text {
+    font-size: 1.05rem !important;
+    line-height: 1.65 !important;
+    margin-bottom: 1.25rem !important;
+  }
+
+  .client-nav-controls {
+    margin-top: 1.25rem !important;
+    justify-content: flex-start !important;
+  }
+
+  /* 11. Insights Section */
+  .insights-section {
+    padding: 3.5rem 0 !important;
+  }
+
+  .insights-container {
+    padding: 0 1.25rem !important;
+  }
+
+  .insights-header-row {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 1.25rem !important;
+    margin-bottom: 2rem !important;
+  }
+
+  .insights-cards-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+
+  .insight-card-inner {
+    border-radius: 16px !important;
+  }
+
+  .insight-content-box {
+    padding: 1.25rem !important;
+  }
+
+  /* 12. FAQs Section */
+  .faqs-section {
+    padding: 3.5rem 0 !important;
+  }
+
+  .faqs-container {
+    padding: 0 1.25rem !important;
+  }
+
+  .faqs-layout {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+
+  .faq-question-btn {
+    padding: 1.15rem 1.25rem !important;
+  }
+
+  .faq-question-text {
+    font-size: 0.98rem !important;
+  }
+
+  .faq-answer-inner {
+    padding: 0 1.25rem 1.25rem 1.25rem !important;
+  }
+
+  /* 13. Consultation CTA Banner */
+  .cta-connected-section {
+    padding: 3.5rem 0 3.5rem 0 !important;
+    background-position: center bottom !important;
+    background-size: cover !important;
+    position: relative !important;
+  }
+
+  .cta-connected-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(253, 228, 220, 0.9) !important;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .cta-banner-wrapper {
+    padding: 0 1.25rem !important;
+    position: relative;
+    z-index: 2;
+  }
+
+  .cta-banner-container {
+    min-height: auto !important;
+  }
+
+  .cta-banner-content {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .cta-banner-eyebrow {
+    font-size: 1.85rem !important;
+  }
+
+  .cta-banner-title {
+    font-size: 1.05rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  .cta-banner-form-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.85rem !important;
+  }
+
+  .cta-banner-field-group,
+  .cta-banner-btn-group,
+  .cta-banner-btn {
+    width: 100% !important;
+    min-width: 100% !important;
+  }
+
+  .cta-banner-btn {
+    height: 48px !important;
+    font-size: 0.88rem !important;
+  }
+
+  /* 14. Orange Site Footer */
+  .orange-footer {
+    padding: 2.75rem 0 1.5rem 0 !important;
+  }
+
+  .orange-footer-container {
+    padding: 0 1.25rem !important;
+  }
+
+  .orange-footer-logo-img {
+    height: 42px !important;
+  }
+
+  .orange-footer-nav {
+    gap: 1rem 1.4rem !important;
+  }
+
+  .orange-nav-link {
+    font-size: 0.78rem !important;
+  }
+
+  .orange-footer-bottom {
+    flex-direction: column !important;
+    gap: 0.75rem !important;
+    text-align: center !important;
+  }
+
+  /* 15. Slide-In Navigation Menu Drawer */
+  .slide-menu-overlay {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 100dvh !important;
+    max-height: none !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .overlay-header {
+    padding: 1rem 1.25rem !important;
+    flex-shrink: 0 !important;
+  }
+
+  .overlay-body {
+    grid-template-columns: 1fr !important;
+    padding: 1rem 1.25rem !important;
+    overflow: visible !important;
+    height: auto !important;
+    flex: 1 0 auto !important;
+  }
+
+  .overlay-sketch-col {
+    display: none !important;
+  }
+
+  .overlay-nav-col {
+    padding-left: 0 !important;
+    height: auto !important;
+  }
+
+  .nav-link-main {
+    font-size: 1.45rem !important;
+    padding: 0.65rem 0 !important;
+    color: var(--text-primary) !important;
+    opacity: 0.9 !important;
+  }
+
+  .nav-item-row:hover .nav-link-main,
+  .nav-item-row.is-hovered .nav-link-main {
+    color: #ea580c !important;
+  }
+
+  .overlay-footer {
+    padding: 1.25rem !important;
+    flex-shrink: 0 !important;
+    flex-direction: column !important;
+    gap: 1rem !important;
+    align-items: flex-start !important;
+  }
+
+  /* 16. Projects Portfolio Page (projects.html) */
+  .projects-top-banner {
+    padding: 110px 1.25rem 30px 1.25rem !important;
+  }
+
+  .projects-banner-title {
+    font-size: 2.2rem !important;
+  }
+
+  .tabs-scroll-track {
+    gap: 1.25rem !important;
+    padding: 0 1rem !important;
+  }
+
+  .tab-btn {
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+    font-size: 0.76rem !important;
+  }
+
+  .projects-two-column-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+
+  .project-grid-card {
+    height: clamp(340px, 60vh, 440px) !important;
+  }
+
+  /* 17. Careers Page (careers.html) */
+  .careers-hero-section {
+    padding: 110px 1.25rem 40px 1.25rem !important;
+  }
+
+  .careers-hero-headline {
+    font-size: 1.95rem !important;
+  }
+
+  .hero-photo-trio {
+    max-width: 100% !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1rem !important;
+  }
+
+  .trio-card {
+    position: static !important;
+    width: 100% !important;
+    max-width: 320px !important;
+    height: 220px !important;
+    margin: 0 auto !important;
+    transform: none !important;
+  }
+
+  .trio-card.card-left,
+  .trio-card.card-right {
+    display: block !important;
+  }
+}
+
+/* Extra Small Phones (max-width: 480px) */
+@media (max-width: 480px) {
+  .hero-video-section {
+    height: 56.25vw !important;
+    min-height: 250px !important;
+    max-height: 380px !important;
+  }
+
+  .dsa-header-wrapper {
+    padding: 0.75rem 0.85rem !important;
+  }
+
+  .brand-pill-container {
+    padding: 0.4rem 0.75rem !important;
+    gap: 0.55rem !important;
+  }
+
+  .dsa-logo-img {
+    height: 22px !important;
+    max-width: 90px !important;
+  }
+
+  .stat-col:nth-child(1),
+  .stat-col:nth-child(2),
+  .stat-col:nth-child(3),
+  .stat-col:nth-child(4) {
+    padding: 0.4rem !important;
+  }
+
+  .stat-num-box {
+    font-size: 1.9rem !important;
+  }
+
+  .process-milestones-stack {
+    grid-template-columns: 1fr !important;
+  }
+
+  .project-card {
+    flex: 0 0 86vw !important;
+    height: 410px !important;
+  }
+
+  .arc-wheel-section {
+    --R: 440px !important;
+    --step: 26deg !important;
+    --card-w: 165px !important;
+    --card-h: 225px !important;
+    --top-gap: 120px !important;
+    height: calc(var(--card-h) + var(--top-gap) + 120px) !important;
+  }
+
+  .arc-wheel-header {
+    padding-top: 75px !important;
+  }
+
+  .arc-wheel-title {
+    font-size: 18px !important;
+  }
+}
