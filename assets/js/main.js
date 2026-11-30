@@ -509,7 +509,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function updateClientCarouselHeight() {
     if (!clientReviewCarousel || !reviewSlides.length) return;
     if (window.innerWidth <= 768) {
-      clientReviewCarousel.style.minHeight = 'auto';
+      clientReviewCarousel.style.minHeight = '';
       return;
     }
     let maxH = 0;
@@ -588,8 +588,28 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.setAttribute('aria-expanded', 'true');
     }
 
-    item.addEventListener('mouseenter', activateFaq);
-    btn.addEventListener('click', activateFaq);
+    item.addEventListener('mouseenter', () => {
+      if (window.innerWidth > 1024) {
+        activateFaq();
+      }
+    });
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = item.classList.contains('is-open');
+      if (isOpen) {
+        item.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+      } else {
+        faqItems.forEach((other) => {
+          other.classList.remove('is-open');
+          const otherBtn = other.querySelector('.faq-question-btn');
+          if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+        });
+        item.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
   });
 
   /* -------------------------------------------------------------------------
@@ -843,7 +863,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Scroll Scrubbing
     let isTicking = false;
     window.addEventListener('scroll', () => {
-      if (isPlaying || window.innerWidth <= 768) return;
+      if (isPlaying) return;
       if (!isTicking) {
         window.requestAnimationFrame(() => {
           const rect = processScrollTrack.getBoundingClientRect();
