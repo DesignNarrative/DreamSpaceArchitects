@@ -4,6 +4,95 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  /* =========================================================================
+     Logo Buffering Animation (Preloader & Smooth Page Transitions)
+     ========================================================================= */
+  let pageLoader = document.getElementById('pageLoader');
+  if (!pageLoader) {
+    pageLoader = document.createElement('div');
+    pageLoader.className = 'loader_div';
+    pageLoader.id = 'pageLoader';
+    pageLoader.setAttribute('aria-label', 'Loading Dream Space Architects');
+    pageLoader.innerHTML = '<div class="loader"></div>';
+    document.body.prepend(pageLoader);
+  }
+
+  const hideLoader = () => {
+    if (pageLoader) {
+      pageLoader.classList.add('is-hidden');
+    }
+  };
+
+  const showLoader = () => {
+    if (pageLoader) {
+      pageLoader.classList.remove('is-hidden');
+    }
+  };
+
+  // Hide loader after initial load (min 600ms display so animation is visible)
+  const startTime = Date.now();
+  const minDisplayTime = 600;
+
+  const handleInitialLoad = () => {
+    const elapsed = Date.now() - startTime;
+    const remaining = Math.max(0, minDisplayTime - elapsed);
+    setTimeout(hideLoader, remaining);
+  };
+
+  if (document.readyState === 'complete') {
+    handleInitialLoad();
+  } else {
+    window.addEventListener('load', handleInitialLoad);
+  }
+
+  // Handle browser back/forward navigation cache
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) {
+      hideLoader();
+    }
+  });
+
+  // Handle Page Changes (Fade in loader on internal navigation)
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a');
+    if (!link) return;
+
+    const href = link.getAttribute('href');
+    if (!href) return;
+
+    // Skip special links
+    if (
+      link.target === '_blank' ||
+      link.hasAttribute('download') ||
+      href.startsWith('#') ||
+      href.startsWith('mailto:') ||
+      href.startsWith('tel:') ||
+      href.startsWith('javascript:')
+    ) {
+      return;
+    }
+
+    try {
+      const targetUrl = new URL(link.href, window.location.href);
+      // Check if it's the same origin
+      if (targetUrl.origin === window.location.origin) {
+        // Same path with just a hash?
+        if (targetUrl.pathname === window.location.pathname && targetUrl.search === window.location.search && targetUrl.hash) {
+          return;
+        }
+
+        e.preventDefault();
+        showLoader();
+
+        setTimeout(() => {
+          window.location.href = link.href;
+        }, 320);
+      }
+    } catch (err) {
+      // Allow default navigation if URL parsing fails
+    }
+  });
+
   // Elements
   const slideOverlay = document.getElementById('slideOverlay');
   const overlayCloseBtn = document.getElementById('overlayCloseBtn');
