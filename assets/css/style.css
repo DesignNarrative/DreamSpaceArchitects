@@ -8430,8 +8430,12 @@ button {
   }
 
   /* 16. Projects Portfolio Page (projects.html) */
+  .projects-main-section {
+    padding-top: 65px !important;
+  }
+
   .projects-top-banner {
-    padding: 110px 1.25rem 30px 1.25rem !important;
+    padding: 0.5rem 1.25rem 1.5rem 1.25rem !important;
   }
 
   .projects-banner-title {
@@ -8459,8 +8463,12 @@ button {
   }
 
   /* 17. Careers Page (careers.html) */
+  .careers-main-wrapper {
+    padding-top: 65px !important;
+  }
+
   .careers-hero-section {
-    padding: 110px 1.25rem 40px 1.25rem !important;
+    padding: 0.5rem 1.25rem 2.5rem 1.25rem !important;
   }
 
   .careers-hero-headline {
@@ -8487,6 +8495,231 @@ button {
   .trio-card.card-left,
   .trio-card.card-right {
     display: block !important;
+  }
+
+  /* Careers Openings Table to Mobile Cards */
+  .matrix-table-wrap {
+    overflow-x: visible !important;
+    width: 100% !important;
+  }
+
+  .careers-matrix-table {
+    display: block !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    border-collapse: separate !important;
+  }
+
+  .careers-matrix-table thead {
+    display: none !important;
+  }
+
+  .careers-matrix-table tbody {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1rem !important;
+    width: 100% !important;
+  }
+
+  .careers-matrix-table tr {
+    display: flex !important;
+    flex-direction: column !important;
+    background: var(--bg-card, rgba(255, 255, 255, 0.04)) !important;
+    border: 1px solid var(--border-light, rgba(255, 255, 255, 0.1)) !important;
+    border-radius: 14px !important;
+    padding: 1.25rem 1.1rem !important;
+    gap: 0.75rem !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .careers-matrix-table td {
+    display: flex !important;
+    align-items: center !important;
+    padding: 0 !important;
+    border: none !important;
+    width: 100% !important;
+  }
+
+  .careers-matrix-table td.pos-title-cell {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.35rem !important;
+    padding-bottom: 0.75rem !important;
+    border-bottom: 1px solid var(--border-light, rgba(255, 255, 255, 0.08)) !important;
+  }
+
+  .careers-matrix-table .pos-name {
+    font-size: 1.15rem !important;
+    font-weight: 700 !important;
+    color: var(--text-primary) !important;
+  }
+
+  .careers-matrix-table .pos-sub {
+    font-size: 0.85rem !important;
+    line-height: 1.4 !important;
+    color: var(--text-secondary) !important;
+  }
+
+  .careers-matrix-table .vacancy-pill {
+    font-size: 0.8rem !important;
+  }
+
+  .careers-matrix-table .loc-text {
+    font-size: 0.82rem !important;
+  }
+
+  .careers-matrix-table .table-view-btn {
+    width: 100% !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 0.7rem 1rem !important;
+    margin-top: 0.35rem !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 18. DSA Diaries Page Mobile Gallery & Sequence Fix */
+  .clean-diaries-gallery {
+    padding-top: 70px !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    padding-bottom: 50px !important;
+  }
+
+  .clean-diaries-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+    width: 100% !important;
+  }
+
+  .clean-diaries-col {
+    display: contents !important;
+  }
+
+  .clean-photo-card {
+    width: 100% !important;
+    margin: 0 !important;
+    display: block !important;
+  }
+
+  .clean-photo-card[data-id="1"] { order: 1 !important; }
+  .clean-photo-card[data-id="2"] { order: 2 !important; }
+  .clean-photo-card[data-id="3"] { order: 3 !important; }
+  .clean-photo-card[data-id="4"] { order: 4 !important; }
+  .clean-photo-card[data-id="5"] { order: 5 !important; }
+  .clean-photo-card[data-id="6"] { order: 6 !important; }
+  .clean-photo-card[data-id="7"] { order: 7 !important; }
+  .clean-photo-card[data-id="8"] { order: 8 !important; }
+  .clean-photo-card[data-id="9"] { order: 9 !important; }
+  .clean-photo-card[data-id="10"] { order: 10 !important; }
+  .clean-photo-card[data-id="11"] { order: 11 !important; }
+  .clean-photo-card[data-id="12"] { order: 12 !important; }
+  .clean-photo-card[data-id="13"] { order: 13 !important; }
+  .clean-photo-card[data-id="14"] { order: 14 !important; }
+  .clean-photo-card[data-id="15"] { order: 15 !important; }
+  .clean-photo-card[data-id="16"] { order: 16 !important; }
+  .clean-photo-card[data-id="17"] { order: 17 !important; }
+
+  .clean-photo-img {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 75vh !important;
+    object-fit: cover !important;
+    display: block !important;
+  }
+
+  /* 19. Blogs Page Mobile Layout & Uncropped Cards */
+  .arc-wheel-section {
+    --R: 440px !important;
+    --step: 25deg !important;
+    --card-w: 220px !important;
+    --card-h: 155px !important;
+    --top-gap: 65px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding-top: calc(var(--top-gap) + var(--card-h) + 15px) !important;
+    padding-bottom: 25px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    overflow: visible !important;
+    position: relative !important;
+  }
+
+  .arc-wheel {
+    top: calc(var(--R) + var(--card-h) / 2 + var(--top-gap)) !important;
+  }
+
+  .arc-nav-btn {
+    top: calc(var(--top-gap) + var(--card-h) / 2 - 20px) !important;
+  }
+
+  .arc-wheel-header {
+    position: relative !important;
+    padding-top: 0 !important;
+    margin-top: 15px !important;
+    order: 2 !important;
+    text-align: center !important;
+    pointer-events: auto !important;
+    z-index: 10 !important;
+    width: 100% !important;
+  }
+
+  .arc-wheel-title {
+    font-size: 1.45rem !important;
+    padding: 0 1rem !important;
+  }
+
+  .arc-dome {
+    display: none !important;
+  }
+
+  .arc-dome-caption {
+    position: relative !important;
+    bottom: auto !important;
+    left: auto !important;
+    transform: none !important;
+    order: 3 !important;
+    margin: 14px auto 10px auto !important;
+    text-align: center !important;
+    width: 92% !important;
+    z-index: 10 !important;
+  }
+
+  .arc-dome-title {
+    font-size: 1.55rem !important;
+  }
+
+  .arc-dome-subheading {
+    font-size: 1.05rem !important;
+  }
+
+  /* Blog Cards Image Cropping Fix */
+  .articles-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.75rem !important;
+  }
+
+  .article-media {
+    height: auto !important;
+    aspect-ratio: 2560 / 1300 !important;
+    width: 100% !important;
+    background-color: #1e1d24 !important;
+  }
+
+  .article-img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+  }
+
+  .article-badge {
+    top: 8px !important;
+    right: 8px !important;
+    left: auto !important;
   }
 }
 
@@ -8533,19 +8766,20 @@ button {
   }
 
   .arc-wheel-section {
-    --R: 440px !important;
-    --step: 26deg !important;
-    --card-w: 165px !important;
-    --card-h: 225px !important;
-    --top-gap: 120px !important;
-    height: calc(var(--card-h) + var(--top-gap) + 120px) !important;
+    --R: 380px !important;
+    --step: 25deg !important;
+    --card-w: 200px !important;
+    --card-h: 140px !important;
+    --top-gap: 65px !important;
+    height: auto !important;
+    padding-top: calc(var(--top-gap) + var(--card-h) + 15px) !important;
   }
 
   .arc-wheel-header {
-    padding-top: 75px !important;
+    padding-top: 0 !important;
   }
 
   .arc-wheel-title {
-    font-size: 18px !important;
+    font-size: 1.35rem !important;
   }
 }

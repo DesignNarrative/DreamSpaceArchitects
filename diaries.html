@@ -194,28 +194,47 @@
     }
 
     @media (max-width: 860px) {
-      .clean-diaries-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-      }
-      .dsa-header-wrapper {
-        padding: 1.4rem 1.6rem;
-      }
       .clean-diaries-gallery {
-        padding: 95px 14px 60px 14px;
+        padding: 70px 14px 50px 14px;
       }
-    }
-
-    @media (max-width: 520px) {
       .clean-diaries-grid {
-        grid-template-columns: 1fr;
+        display: flex;
+        flex-direction: column;
         gap: 14px;
+      }
+      .clean-diaries-col {
+        display: contents;
+      }
+      .clean-photo-card {
+        width: 100%;
+        margin: 0;
+      }
+      .clean-photo-card[data-id="1"] { order: 1; }
+      .clean-photo-card[data-id="2"] { order: 2; }
+      .clean-photo-card[data-id="3"] { order: 3; }
+      .clean-photo-card[data-id="4"] { order: 4; }
+      .clean-photo-card[data-id="5"] { order: 5; }
+      .clean-photo-card[data-id="6"] { order: 6; }
+      .clean-photo-card[data-id="7"] { order: 7; }
+      .clean-photo-card[data-id="8"] { order: 8; }
+      .clean-photo-card[data-id="9"] { order: 9; }
+      .clean-photo-card[data-id="10"] { order: 10; }
+      .clean-photo-card[data-id="11"] { order: 11; }
+      .clean-photo-card[data-id="12"] { order: 12; }
+      .clean-photo-card[data-id="13"] { order: 13; }
+      .clean-photo-card[data-id="14"] { order: 14; }
+      .clean-photo-card[data-id="15"] { order: 15; }
+      .clean-photo-card[data-id="16"] { order: 16; }
+      .clean-photo-card[data-id="17"] { order: 17; }
+      .clean-photo-img {
+        width: 100%;
+        height: auto;
+        max-height: 75vh;
+        object-fit: cover;
+        display: block;
       }
       .dsa-header-wrapper {
         padding: 1rem 1.2rem;
-      }
-      .clean-diaries-gallery {
-        padding: 85px 12px 50px 12px;
       }
       .clean-photo-hover-veil {
         opacity: 0;
