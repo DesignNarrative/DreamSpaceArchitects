@@ -15,13 +15,106 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=2.1">
+  <!-- Exact DSArch Logo Buffering Preloader Style (Critical Inline CSS for 0ms Live Display) -->
+  <style id="dsarch-preloader-css">
+    .loader_div {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      z-index: 9999999;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.4s ease;
+      pointer-events: all;
+    }
+    [data-theme="dark"] .loader_div {
+      background: #0a0c10;
+    }
+    .loader {
+      width: 40px;
+      height: 60px;
+      position: relative;
+    }
+    .loader::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: #6e6e6e;
+      clip-path: polygon(0 0, 100% 0, 100% 67%, 50% 67%, 50% 34%, 0 34%);
+      animation: sp7 2s infinite;
+    }
+    .loader::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: #f86416;
+      clip-path: polygon(0 0, 100% 0, 100% 67%, 50% 67%, 50% 34%, 0 34%);
+      --s: -1, -1;
+      animation: sp7 2s infinite;
+    }
+    @keyframes sp7 {
+      0%, 10% { transform: scale(var(--s, 1)) translate(0, 0) rotate(0deg); }
+      33% { transform: scale(var(--s, 1)) translate(0, -20px) rotate(0deg); }
+      66% { transform: scale(var(--s, 1)) translate(10px, -20px) rotate(-90deg); }
+      90%, 100% { transform: scale(var(--s, 1)) translate(10px, -10px) rotate(-90deg); }
+    }
+    .loader_div.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+  </style>
 </head>
 <body class="about-page-body">
-  <!-- Exact DSArch Logo Buffering Animation Overlay -->
+    <!-- Exact DSArch Logo Buffering Animation Overlay -->
   <div class="loader_div" id="pageLoader" aria-label="Loading Dream Space Architects">
     <div class="loader"></div>
   </div>
+  <script id="dsarch-preloader-js">
+    (function() {
+      var loader = document.getElementById('pageLoader');
+      function hideLoader() {
+        if (loader) loader.classList.add('is-hidden');
+      }
+      function showLoader() {
+        if (loader) loader.classList.remove('is-hidden');
+      }
+      if (document.readyState === 'complete') {
+        setTimeout(hideLoader, 800);
+      } else {
+        window.addEventListener('load', function() {
+          setTimeout(hideLoader, 800);
+        });
+        setTimeout(hideLoader, 2500);
+      }
+      window.addEventListener('pageshow', function(e) {
+        if (e.persisted) hideLoader();
+      });
+      document.addEventListener('click', function(e) {
+        var a = e.target.closest('a');
+        if (!a) return;
+        var h = a.getAttribute('href');
+        if (!h || a.target === '_blank' || a.hasAttribute('download')) return;
+        if (h.startsWith('#') || h.startsWith('mailto:') || h.startsWith('tel:') || h.startsWith('javascript:')) return;
+        try {
+          var u = new URL(a.href, window.location.href);
+          if (u.origin === window.location.origin) {
+            if (u.pathname === window.location.pathname && u.search === window.location.search && u.hash) return;
+            e.preventDefault();
+            showLoader();
+            setTimeout(function() { window.location.href = a.href; }, 350);
+          }
+        } catch(err) {}
+      });
+    })();
+  </script>
 
   <!-- =========================================================================
        FLOATING TOP-LEFT BRAND PILL (EXACTLY LIKE HOME PAGE)
@@ -611,7 +704,7 @@
   </footer>
 
   <!-- Master Interactive Logic for Navigation, Theme & Overlay -->
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js?v=2.1"></script>
 
   <!-- Rolling Numbers & Progress Bars Script -->
   <script>

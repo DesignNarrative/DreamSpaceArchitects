@@ -29,9 +29,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  // Hide loader after initial load (min 600ms display so animation is visible)
+  // Hide loader after initial load (min 800ms display matching dsarch.in)
   const startTime = Date.now();
-  const minDisplayTime = 600;
+  const minDisplayTime = 800;
 
   const handleInitialLoad = () => {
     const elapsed = Date.now() - startTime;
