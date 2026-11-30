@@ -8608,9 +8608,9 @@ button {
   .clean-photo-card[data-id="2"] { order: 2 !important; }
   .clean-photo-card[data-id="3"] { order: 3 !important; }
   .clean-photo-card[data-id="4"] { order: 4 !important; }
-  .clean-photo-card[data-id="5"] { order: 5 !important; }
-  .clean-photo-card[data-id="6"] { order: 6 !important; }
-  .clean-photo-card[data-id="7"] { order: 7 !important; }
+  .clean-photo-card[data-id="5"] { order: 5 !important; display: block !important; visibility: visible !important; min-height: 200px !important; }
+  .clean-photo-card[data-id="6"] { order: 6 !important; display: block !important; visibility: visible !important; min-height: 200px !important; }
+  .clean-photo-card[data-id="7"] { order: 7 !important; display: block !important; visibility: visible !important; min-height: 200px !important; }
   .clean-photo-card[data-id="8"] { order: 8 !important; }
   .clean-photo-card[data-id="9"] { order: 9 !important; }
   .clean-photo-card[data-id="10"] { order: 10 !important; }
