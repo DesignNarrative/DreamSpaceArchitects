@@ -1106,8 +1106,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (tabButtons.length > 0 && projectsGrid && window.DSA_PROJECTS_DATA) {
     const data = window.DSA_PROJECTS_DATA;
-    let currentCategory = 'all';
-    let currentStatus = 'ongoing'; // Default: shows Image 1 rendered & sanctioned cards immediately
+    let currentCategory = 'residential'; // Default: Residential (ALL removed)
+    let currentStatus = 'ongoing'; // Default: shows rendered & sanctioned cards immediately
     let currentPage = 1;
 
     const countUpcomingEl = document.getElementById('countUpcoming');
@@ -1130,7 +1130,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const previewBuilder = document.getElementById('previewModalBuilder');
 
     const CATEGORY_LABELS = {
-      all: 'All Categories',
       residential: 'Residential',
       commercial: 'Commercial',
       bungalow: 'Bungalow',
@@ -1139,9 +1138,9 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const STATUS_HEADINGS = {
-      upcoming: 'Upcoming — Project Name & Location Cards',
-      ongoing: 'Ongoing — Final Rendered & Sanctioned Projects',
-      completed: 'Completed — Delivered Architectural Portfolio'
+      upcoming: 'Upcoming',
+      ongoing: 'Ongoing',
+      completed: 'Completed'
     };
 
     function escapeHtml(str) {
@@ -1206,7 +1205,6 @@ document.addEventListener('DOMContentLoaded', () => {
         <article class="upcoming-project-card" data-category="${escapeHtml(item.category)}">
           <div>
             <div class="upcoming-card-top">
-              <span class="upcoming-cat-pill">${escapeHtml(item.categoryLabel || item.category)}</span>
               <span class="upcoming-status-badge">Upcoming</span>
             </div>
             <div class="upcoming-accent-line" aria-hidden="true"></div>
@@ -1233,7 +1231,6 @@ document.addEventListener('DOMContentLoaded', () => {
       return `
         <article class="project-grid-card" data-category="${escapeHtml(item.category)}" data-name="${escapeHtml(item.name.toLowerCase())}">
           <div class="card-inner-box">
-            <div class="project-category-badge">${escapeHtml(item.categoryLabel || item.category)}</div>
             <div class="card-media-box">
               ${mediaHtml}
             </div>
@@ -1251,7 +1248,6 @@ document.addEventListener('DOMContentLoaded', () => {
         <article class="completed-project-card" data-project-id="${escapeHtml(item.id)}" data-category="${escapeHtml(item.category)}" tabindex="0" role="button" aria-label="View details for ${escapeHtml(item.name)}">
           <div class="completed-photo-frame">
             <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)} — ${escapeHtml(item.location)}" class="completed-photo-img" loading="lazy" decoding="async">
-            <span class="completed-cat-chip">${escapeHtml(item.categoryLabel || item.category)}</span>
           </div>
           <div class="completed-header-row">
             <span class="completed-title-line" aria-hidden="true"></span>
@@ -1413,7 +1409,7 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.addEventListener('click', () => {
         tabButtons.forEach(b => b.classList.remove('is-active'));
         btn.classList.add('is-active');
-        currentCategory = btn.getAttribute('data-filter') || 'all';
+        currentCategory = btn.getAttribute('data-filter') || 'residential';
 
         // Smart UX: if selected category has 0 items in current status (e.g. Interior in Ongoing),
         // automatically open Completed (or Upcoming) where its projects live!

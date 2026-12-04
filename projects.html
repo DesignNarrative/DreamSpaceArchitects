@@ -15,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
   
   <!-- Primary Styling -->
-  <link rel="stylesheet" href="assets/css/style.css?v=2.2">
+  <link rel="stylesheet" href="assets/css/style.css?v=2.3">
   <!-- Exact DSArch Logo Buffering Preloader Style (Critical Inline CSS for 0ms Live Display) -->
   <style id="dsarch-preloader-css">
     .loader_div {
@@ -276,16 +276,11 @@
         </p>
       </section>
 
-      <!-- Architectural Category Filter Tabs (LANDSCAPE replaced with INTERIOR) -->
+      <!-- Architectural Category Filter Tabs (LANDSCAPE replaced with INTERIOR; ALL removed) -->
       <nav class="projects-tabs-bar" aria-label="Project Category Tabs">
         <div class="tabs-scroll-track" id="projectFilterGroup">
           
-          <button type="button" class="tab-btn is-active" data-filter="all">
-            <span class="tab-title">ALL</span>
-            <span class="tab-indicator" aria-hidden="true"></span>
-          </button>
-
-          <button type="button" class="tab-btn" data-filter="residential">
+          <button type="button" class="tab-btn is-active" data-filter="residential">
             <span class="tab-title">RESIDENTIAL</span>
             <span class="tab-indicator" aria-hidden="true"></span>
           </button>
@@ -313,7 +308,7 @@
         </div>
       </nav>
 
-      <!-- Signature Orange Band: 3 Clickable Project Stage Points (White Text) + Crisp White Line -->
+      <!-- Signature Orange Band: 3 Clickable Project Stage Points (Centered White Text) + Crisp White Line -->
       <section class="projects-orange-band-wrap" id="projectStatusBand" aria-label="Project Stage Navigation">
         <div class="projects-orange-band">
           <div class="orange-band-points-row" role="tablist" aria-label="Project Status Stages">
@@ -327,7 +322,6 @@
                 </span>
                 <span class="orange-status-count" id="countUpcoming">0</span>
               </div>
-              <span class="orange-status-sub">Project name &amp; location cards</span>
             </button>
 
             <!-- 2 Point: Ongoing -->
@@ -339,7 +333,6 @@
                 </span>
                 <span class="orange-status-count" id="countOngoing">0</span>
               </div>
-              <span class="orange-status-sub">Final rendered &amp; sanctioned projects</span>
             </button>
 
             <!-- 3 Point: Completed -->
@@ -351,7 +344,6 @@
                 </span>
                 <span class="orange-status-count" id="countCompleted">0</span>
               </div>
-              <span class="orange-status-sub">Delivered portfolio archive &amp; milestones</span>
             </button>
 
           </div>
@@ -365,9 +357,9 @@
       <div class="projects-active-context" id="projectsActiveContext">
         <div class="projects-active-context-title">
           <span class="projects-active-dot" aria-hidden="true"></span>
-          <span id="projectsContextHeading">Ongoing — Final Rendered &amp; Sanctioned Projects</span>
+          <span id="projectsContextHeading">Ongoing</span>
         </div>
-        <div class="projects-active-meta" id="projectsContextMeta">Showing All Categories</div>
+        <div class="projects-active-meta" id="projectsContextMeta">Residential</div>
       </div>
 
       <!-- Dynamic Projects Showcase Section (Renders Upcoming / Ongoing / Completed) -->
@@ -498,7 +490,7 @@
   </footer>
 
   <!-- Master JavaScript Logic -->
-  <script src="assets/js/projects-data.js?v=2.2"></script>
-  <script src="assets/js/main.js?v=2.2"></script>
+  <script src="assets/js/projects-data.js?v=2.3"></script>
+  <script src="assets/js/main.js?v=2.3"></script>
 </body>
 </html>
