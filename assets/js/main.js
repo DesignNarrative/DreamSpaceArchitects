@@ -1095,64 +1095,289 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* -------------------------------------------------------------------------
-     Projects Portfolio Page: 4 Sections (Cards) Per Page + Category Filtering
+     Projects Portfolio Page: Category Filter + Orange Band (Upcoming / Ongoing / Completed)
      ------------------------------------------------------------------------- */
   const tabButtons = document.querySelectorAll('.tab-btn');
-  const projectGridCards = document.querySelectorAll('.project-grid-card');
+  const statusButtons = document.querySelectorAll('.orange-status-btn');
   const paginationControls = document.getElementById('paginationControls');
   const projectsGrid = document.getElementById('projectsGrid');
+  const projectsPaginationContainer = document.getElementById('projectsPaginationContainer');
+  const projectStatusBand = document.getElementById('projectStatusBand');
 
-  if (tabButtons.length > 0 && projectGridCards.length > 0) {
-    const CARDS_PER_PAGE = 6; // 3 columns x 2 rows matching home page portfolio grid
-    let currentFilter = 'all';
+  if (tabButtons.length > 0 && projectsGrid && window.DSA_PROJECTS_DATA) {
+    const data = window.DSA_PROJECTS_DATA;
+    let currentCategory = 'all';
+    let currentStatus = 'ongoing'; // Default: shows Image 1 rendered & sanctioned cards immediately
     let currentPage = 1;
 
-    function renderProjectsPage(page = 1, shouldScroll = false) {
-      // 1. Find all cards matching currentFilter
-      const matchingCards = [];
-      projectGridCards.forEach(card => {
-        const cats = (card.getAttribute('data-category') || '').toLowerCase().split(' ');
-        const matches = currentFilter === 'all' || cats.includes(currentFilter.toLowerCase());
-        if (matches) {
-          matchingCards.push(card);
-        } else {
-          card.classList.add('is-filtered-out');
-          card.classList.add('is-page-hidden');
-        }
-      });
+    const countUpcomingEl = document.getElementById('countUpcoming');
+    const countOngoingEl = document.getElementById('countOngoing');
+    const countCompletedEl = document.getElementById('countCompleted');
+    const contextHeadingEl = document.getElementById('projectsContextHeading');
+    const contextMetaEl = document.getElementById('projectsContextMeta');
 
-      const totalItems = matchingCards.length;
-      const totalPages = Math.max(1, Math.ceil(totalItems / CARDS_PER_PAGE));
+    // Quick-View Modal elements for Completed projects
+    const previewModal = document.getElementById('projectPreviewModal');
+    const previewBackdrop = document.getElementById('projectPreviewBackdrop');
+    const previewClose = document.getElementById('projectPreviewClose');
+    const previewImg = document.getElementById('previewModalImg');
+    const previewCat = document.getElementById('previewModalCat');
+    const previewTitle = document.getElementById('previewModalTitle');
+    const previewLoc = document.getElementById('previewModalLoc');
+    const previewDesc = document.getElementById('previewModalDesc');
+    const previewYear = document.getElementById('previewModalYear');
+    const previewArea = document.getElementById('previewModalArea');
+    const previewBuilder = document.getElementById('previewModalBuilder');
+
+    const CATEGORY_LABELS = {
+      all: 'All Categories',
+      residential: 'Residential',
+      commercial: 'Commercial',
+      bungalow: 'Bungalow',
+      interior: 'Interior',
+      industrial: 'Industrial Shades & Warehouse Infrastructure'
+    };
+
+    const STATUS_HEADINGS = {
+      upcoming: 'Upcoming — Project Name & Location Cards',
+      ongoing: 'Ongoing — Final Rendered & Sanctioned Projects',
+      completed: 'Completed — Delivered Architectural Portfolio'
+    };
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function filterByCategory(list, cat) {
+      if (cat === 'all') return list;
+      return list.filter(item => (item.category || '').toLowerCase() === cat.toLowerCase());
+    }
+
+    function updateStatusCounts() {
+      const upCount = filterByCategory(data.upcoming || [], currentCategory).length;
+      const onCount = filterByCategory(data.ongoing || [], currentCategory).length;
+      const coCount = filterByCategory(data.completed || [], currentCategory).length;
+
+      if (countUpcomingEl) countUpcomingEl.textContent = upCount;
+      if (countOngoingEl) countOngoingEl.textContent = onCount;
+      if (countCompletedEl) countCompletedEl.textContent = coCount;
+    }
+
+    function openProjectPreview(project) {
+      if (!previewModal || !project) return;
+      if (previewImg) {
+        previewImg.src = project.image || '';
+        previewImg.alt = `${project.name} — Dream Space Architects`;
+      }
+      if (previewCat) previewCat.textContent = (project.categoryLabel || project.category || 'Architecture').toUpperCase();
+      if (previewTitle) previewTitle.textContent = project.name || '';
+      if (previewLoc) previewLoc.textContent = project.location || 'Pune';
+      if (previewDesc) previewDesc.textContent = project.description || '';
+      if (previewYear) previewYear.textContent = project.year ? String(project.year) : 'Completed';
+      if (previewArea) previewArea.textContent = project.area || 'Custom Scale';
+      if (previewBuilder) previewBuilder.textContent = project.builder || 'Dream Space Architects';
+
+      previewModal.classList.add('is-open');
+      previewModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjectPreview() {
+      if (!previewModal) return;
+      previewModal.classList.remove('is-open');
+      previewModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    if (previewClose) previewClose.addEventListener('click', closeProjectPreview);
+    if (previewBackdrop) previewBackdrop.addEventListener('click', closeProjectPreview);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && previewModal && previewModal.classList.contains('is-open')) {
+        closeProjectPreview();
+      }
+    });
+
+    function buildUpcomingCard(item) {
+      return `
+        <article class="upcoming-project-card" data-category="${escapeHtml(item.category)}">
+          <div>
+            <div class="upcoming-card-top">
+              <span class="upcoming-cat-pill">${escapeHtml(item.categoryLabel || item.category)}</span>
+              <span class="upcoming-status-badge">Upcoming</span>
+            </div>
+            <div class="upcoming-accent-line" aria-hidden="true"></div>
+            <h3 class="upcoming-project-name">${escapeHtml(item.name)}</h3>
+          </div>
+          <div class="upcoming-project-location">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>${escapeHtml(item.location)}</span>
+          </div>
+        </article>
+      `;
+    }
+
+    function buildOngoingCard(item) {
+      const mediaHtml = item.mediaType === 'video'
+        ? `<video src="${escapeHtml(item.mediaSrc)}" autoplay loop muted playsinline class="card-ambient-video" preload="metadata"></video>
+           <div class="card-video-gradient" aria-hidden="true"></div>`
+        : `<img src="${escapeHtml(item.mediaSrc)}" alt="${escapeHtml(item.name)} — Dream Space Architects" class="card-media-img" loading="lazy">
+           <div class="card-media-gradient" aria-hidden="true"></div>`;
+
+      return `
+        <article class="project-grid-card" data-category="${escapeHtml(item.category)}" data-name="${escapeHtml(item.name.toLowerCase())}">
+          <div class="card-inner-box">
+            <div class="project-category-badge">${escapeHtml(item.categoryLabel || item.category)}</div>
+            <div class="card-media-box">
+              ${mediaHtml}
+            </div>
+            <div class="card-info-wrap">
+              <h3 class="card-project-heading">${escapeHtml(item.name)}</h3>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function buildCompletedCard(item) {
+      const leftMeta = item.area ? escapeHtml(item.area) : escapeHtml(item.categoryLabel || 'Architecture');
+      return `
+        <article class="completed-project-card" data-project-id="${escapeHtml(item.id)}" data-category="${escapeHtml(item.category)}" tabindex="0" role="button" aria-label="View details for ${escapeHtml(item.name)}">
+          <div class="completed-photo-frame">
+            <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)} — ${escapeHtml(item.location)}" class="completed-photo-img" loading="lazy" decoding="async">
+            <span class="completed-cat-chip">${escapeHtml(item.categoryLabel || item.category)}</span>
+          </div>
+          <div class="completed-header-row">
+            <span class="completed-title-line" aria-hidden="true"></span>
+            <div class="completed-title-group">
+              <h3 class="completed-project-name">${escapeHtml(item.name)}</h3>
+              <span class="completed-project-location">${escapeHtml(item.location)}</span>
+            </div>
+          </div>
+          <p class="completed-project-desc">${escapeHtml(item.description)}</p>
+          <div class="completed-meta-footer">
+            <span>${leftMeta}</span>
+            <span class="completed-meta-sep" aria-hidden="true">|</span>
+            <span class="completed-meta-year">Completion year: <strong>${escapeHtml(item.year)}</strong></span>
+          </div>
+        </article>
+      `;
+    }
+
+    function setActiveStatusUI(status) {
+      statusButtons.forEach(btn => {
+        const isAct = btn.getAttribute('data-status') === status;
+        btn.classList.toggle('is-active', isAct);
+        btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+      });
+    }
+
+    function renderPortfolio(page = 1, shouldScroll = false) {
+      updateStatusCounts();
+      setActiveStatusUI(currentStatus);
+
+      const sourceList = data[currentStatus] || [];
+      const matchingItems = filterByCategory(sourceList, currentCategory);
+
+      const cardsPerPage = currentStatus === 'ongoing' ? 6 : 9;
+      const totalItems = matchingItems.length;
+      const totalPages = Math.max(1, Math.ceil(totalItems / cardsPerPage));
       currentPage = Math.min(Math.max(1, page), totalPages);
 
-      const startIndex = (currentPage - 1) * CARDS_PER_PAGE;
-      const endIndex = Math.min(startIndex + CARDS_PER_PAGE, totalItems);
+      const startIndex = (currentPage - 1) * cardsPerPage;
+      const pageItems = matchingItems.slice(startIndex, startIndex + cardsPerPage);
 
-      // 2. Show only the 4 cards for current page slice
-      matchingCards.forEach((card, index) => {
-        if (index >= startIndex && index < endIndex) {
-          card.classList.remove('is-filtered-out');
-          card.classList.remove('is-page-hidden');
-        } else {
-          card.classList.remove('is-filtered-out');
-          card.classList.add('is-page-hidden');
+      // Update grid class based on active stage
+      projectsGrid.className =
+        currentStatus === 'upcoming'
+          ? 'projects-upcoming-grid'
+          : currentStatus === 'completed'
+            ? 'projects-completed-grid'
+            : 'projects-two-column-grid';
+
+      // Update context bar
+      if (contextHeadingEl) {
+        contextHeadingEl.textContent = STATUS_HEADINGS[currentStatus] || 'Projects';
+      }
+      if (contextMetaEl) {
+        const catText = CATEGORY_LABELS[currentCategory] || currentCategory;
+        contextMetaEl.textContent = `${catText} • ${totalItems} ${totalItems === 1 ? 'Project' : 'Projects'}`;
+      }
+
+      // Render cards or empty state
+      if (pageItems.length === 0) {
+        const catName = CATEGORY_LABELS[currentCategory] || currentCategory;
+        const altCompleted = filterByCategory(data.completed || [], currentCategory).length;
+        const altUpcoming = filterByCategory(data.upcoming || [], currentCategory).length;
+        const altOngoing = filterByCategory(data.ongoing || [], currentCategory).length;
+
+        let actionsHtml = '';
+        if (currentStatus !== 'completed' && altCompleted > 0) {
+          actionsHtml += `<button type="button" class="projects-empty-btn" data-switch-status="completed">View Completed ${escapeHtml(catName)} (${altCompleted})</button>`;
         }
-      });
+        if (currentStatus !== 'upcoming' && altUpcoming > 0) {
+          actionsHtml += `<button type="button" class="projects-empty-btn" data-switch-status="upcoming">View Upcoming ${escapeHtml(catName)} (${altUpcoming})</button>`;
+        }
+        if (currentStatus !== 'ongoing' && altOngoing > 0) {
+          actionsHtml += `<button type="button" class="projects-empty-btn" data-switch-status="ongoing">View Ongoing ${escapeHtml(catName)} (${altOngoing})</button>`;
+        }
 
-      // 3. Update pagination controls
+        projectsGrid.innerHTML = `
+          <div class="projects-empty-state">
+            <h3>No ${escapeHtml(currentStatus)} projects listed under ${escapeHtml(catName)} yet</h3>
+            <p>Explore our other project stages for ${escapeHtml(catName)} below.</p>
+            <div class="projects-empty-actions">${actionsHtml}</div>
+          </div>
+        `;
+
+        projectsGrid.querySelectorAll('[data-switch-status]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            currentStatus = btn.getAttribute('data-switch-status');
+            renderPortfolio(1, false);
+          });
+        });
+      } else {
+        if (currentStatus === 'upcoming') {
+          projectsGrid.innerHTML = pageItems.map(buildUpcomingCard).join('');
+        } else if (currentStatus === 'completed') {
+          projectsGrid.innerHTML = pageItems.map(buildCompletedCard).join('');
+          // Attach click & keyboard preview listeners
+          projectsGrid.querySelectorAll('.completed-project-card').forEach(cardEl => {
+            const pid = cardEl.getAttribute('data-project-id');
+            const projectObj = matchingItems.find(p => p.id === pid);
+            const openHandler = () => openProjectPreview(projectObj);
+            cardEl.addEventListener('click', openHandler);
+            cardEl.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openHandler();
+              }
+            });
+          });
+        } else {
+          projectsGrid.innerHTML = pageItems.map(buildOngoingCard).join('');
+        }
+      }
+
+      // Render pagination
       if (paginationControls) {
         if (totalPages <= 1) {
           paginationControls.innerHTML = '';
+          if (projectsPaginationContainer) projectsPaginationContainer.style.display = 'none';
         } else {
+          if (projectsPaginationContainer) projectsPaginationContainer.style.display = 'flex';
           let html = '';
           html += `<button type="button" class="pagination-nav-btn prev" ${currentPage === 1 ? 'disabled' : ''} aria-label="Previous Page">← Prev</button>`;
-
           for (let p = 1; p <= totalPages; p++) {
             html += `<button type="button" class="pagination-page-btn ${p === currentPage ? 'is-active-page' : ''}" data-page="${p}" aria-label="Page ${p}">${p}</button>`;
           }
-
           html += `<button type="button" class="pagination-nav-btn next" ${currentPage === totalPages ? 'disabled' : ''} aria-label="Next Page">Next →</button>`;
-
           paginationControls.innerHTML = html;
 
           const prevBtn = paginationControls.querySelector('.pagination-nav-btn.prev');
@@ -1161,48 +1386,83 @@ document.addEventListener('DOMContentLoaded', () => {
 
           if (prevBtn) {
             prevBtn.addEventListener('click', () => {
-              if (currentPage > 1) {
-                renderProjectsPage(currentPage - 1, true);
-              }
+              if (currentPage > 1) renderPortfolio(currentPage - 1, true);
             });
           }
-
           if (nextBtn) {
             nextBtn.addEventListener('click', () => {
-              if (currentPage < totalPages) {
-                renderProjectsPage(currentPage + 1, true);
-              }
+              if (currentPage < totalPages) renderPortfolio(currentPage + 1, true);
             });
           }
-
           pageBtns.forEach(btn => {
             btn.addEventListener('click', () => {
               const targetPage = parseInt(btn.getAttribute('data-page'), 10);
-              if (targetPage !== currentPage) {
-                renderProjectsPage(targetPage, true);
-              }
+              if (targetPage !== currentPage) renderPortfolio(targetPage, true);
             });
           });
         }
       }
 
-      // 5. Smooth scroll to top of grid when user navigates
-      if (shouldScroll && projectsGrid) {
-        projectsGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (shouldScroll && projectStatusBand) {
+        projectStatusBand.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     }
 
+    // Top Category Tab click listeners
     tabButtons.forEach(btn => {
       btn.addEventListener('click', () => {
         tabButtons.forEach(b => b.classList.remove('is-active'));
         btn.classList.add('is-active');
+        currentCategory = btn.getAttribute('data-filter') || 'all';
 
-        currentFilter = btn.getAttribute('data-filter') || 'all';
-        renderProjectsPage(1, false);
+        // Smart UX: if selected category has 0 items in current status (e.g. Interior in Ongoing),
+        // automatically open Completed (or Upcoming) where its projects live!
+        const currentCount = filterByCategory(data[currentStatus] || [], currentCategory).length;
+        if (currentCount === 0) {
+          if (filterByCategory(data.completed || [], currentCategory).length > 0) {
+            currentStatus = 'completed';
+          } else if (filterByCategory(data.upcoming || [], currentCategory).length > 0) {
+            currentStatus = 'upcoming';
+          } else if (filterByCategory(data.ongoing || [], currentCategory).length > 0) {
+            currentStatus = 'ongoing';
+          }
+        }
+        renderPortfolio(1, false);
       });
     });
 
-    renderProjectsPage(1, false);
+    // Orange Band Status Point click listeners (1: Upcoming, 2: Ongoing, 3: Completed)
+    statusButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetStatus = btn.getAttribute('data-status');
+        if (targetStatus) {
+          currentStatus = targetStatus;
+          renderPortfolio(1, false);
+        }
+      });
+    });
+
+    // Check URL query params (?category=interior&status=completed)
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const qCat = (params.get('category') || '').toLowerCase();
+      const qStatus = (params.get('status') || '').toLowerCase();
+      if (qCat && CATEGORY_LABELS[qCat]) {
+        currentCategory = qCat;
+        tabButtons.forEach(b => {
+          b.classList.toggle('is-active', b.getAttribute('data-filter') === qCat);
+        });
+      }
+      if (qStatus && STATUS_HEADINGS[qStatus]) {
+        currentStatus = qStatus;
+      } else if (qCat && filterByCategory(data[currentStatus] || [], currentCategory).length === 0) {
+        if (filterByCategory(data.completed || [], currentCategory).length > 0) {
+          currentStatus = 'completed';
+        }
+      }
+    } catch (err) {}
+
+    renderPortfolio(1, false);
   }
 
   console.log("Dream Space Architects (DSA) Sections & Animations loaded.");

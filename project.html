@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore running architectural projects by Dream Space Architects (DSA) across Pune and Maharashtra — Residential, Commercial, Bungalow, Landscape, and Industrial Shades & Warehouse Infrastructure.">
-  <title>Projects — Dream Space Architects | Running Project Portfolio</title>
+  <meta name="description" content="Explore upcoming, ongoing, and completed architectural projects by Dream Space Architects (DSA) across Pune and Maharashtra — Residential, Commercial, Bungalow, Interior, and Industrial Shades & Warehouse Infrastructure.">
+  <title>Projects — Dream Space Architects | Architectural Project Portfolio</title>
   
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="DSA_Logo2.png">
@@ -15,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
   
   <!-- Primary Styling -->
-  <link rel="stylesheet" href="assets/css/style.css?v=2.1">
+  <link rel="stylesheet" href="assets/css/style.css?v=2.2">
   <!-- Exact DSArch Logo Buffering Preloader Style (Critical Inline CSS for 0ms Live Display) -->
   <style id="dsarch-preloader-css">
     .loader_div {
@@ -272,11 +272,11 @@
         <span class="projects-banner-eyebrow">PORTFOLIO</span>
         <h1 class="projects-banner-title">Our Projects</h1>
         <p class="projects-banner-desc">
-          Thoughtfully crafted spaces across residential townships, commercial landmarks, bespoke luxury villas, and industrial infrastructure.
+          Thoughtfully crafted spaces across residential townships, commercial landmarks, bespoke luxury villas, architectural interiors, and industrial infrastructure.
         </p>
       </section>
 
-      <!-- Architectural Category Filter Tabs (Reference Matched Style with Orange Underline) -->
+      <!-- Architectural Category Filter Tabs (LANDSCAPE replaced with INTERIOR) -->
       <nav class="projects-tabs-bar" aria-label="Project Category Tabs">
         <div class="tabs-scroll-track" id="projectFilterGroup">
           
@@ -300,8 +300,8 @@
             <span class="tab-indicator" aria-hidden="true"></span>
           </button>
 
-          <button type="button" class="tab-btn" data-filter="landscape">
-            <span class="tab-title">LANDSCAPE</span>
+          <button type="button" class="tab-btn" data-filter="interior">
+            <span class="tab-title">INTERIOR</span>
             <span class="tab-indicator" aria-hidden="true"></span>
           </button>
 
@@ -313,528 +313,71 @@
         </div>
       </nav>
 
-      <!-- Two-Column Grid Covering Entire Screen -->
-      <section class="projects-grid-section" aria-label="Projects Showcase Grid">
-        <div class="projects-two-column-grid" id="projectsGrid">
-        <!-- Card: Dwarka Square (Video Card) -->
-        <article class="project-grid-card" data-category="commercial" data-name="dwarka square">
-          <div class="card-inner-box">
-            <div class="project-category-badge">COMMERCIAL</div>
+      <!-- Signature Orange Band: 3 Clickable Project Stage Points (White Text) + Crisp White Line -->
+      <section class="projects-orange-band-wrap" id="projectStatusBand" aria-label="Project Stage Navigation">
+        <div class="projects-orange-band">
+          <div class="orange-band-points-row" role="tablist" aria-label="Project Status Stages">
             
-            <div class="card-media-box">
-              <video 
-                src="DWARKA SQUARE.mp4" 
-                autoplay 
-                loop 
-                muted 
-                playsinline 
-                class="card-ambient-video"
-                preload="metadata"
-              ></video>
-              <div class="card-video-gradient" aria-hidden="true"></div>
-            </div>
-            <div class="card-info-wrap">
-              <h3 class="card-project-heading">Dwarka Square</h3>
-            </div>
-          </div>
-        </article>
+            <!-- 1 Point: Upcoming -->
+            <button type="button" class="orange-status-btn" data-status="upcoming" role="tab" aria-selected="false">
+              <div class="orange-status-head">
+                <span class="orange-status-left">
+                  <span class="orange-status-num">01</span>
+                  <span class="orange-status-title">Upcoming</span>
+                </span>
+                <span class="orange-status-count" id="countUpcoming">0</span>
+              </div>
+              <span class="orange-status-sub">Project name &amp; location cards</span>
+            </button>
 
-        <!-- Card: Sachin Kirdak (Video Card) -->
-        <article class="project-grid-card" data-category="bungalow" data-name="sachin kirdak">
-          <div class="card-inner-box">
-            <div class="project-category-badge">BUNGALOW</div>
-            
-            <div class="card-media-box">
-              <video 
-                src="Sachin Kirdak.mp4" 
-                autoplay 
-                loop 
-                muted 
-                playsinline 
-                class="card-ambient-video"
-                preload="metadata"
-              ></video>
-              <div class="card-video-gradient" aria-hidden="true"></div>
-            </div>
-            <div class="card-info-wrap">
-              <h3 class="card-project-heading">Sachin Kirdak</h3>
-            </div>
-          </div>
-        </article>
+            <!-- 2 Point: Ongoing -->
+            <button type="button" class="orange-status-btn is-active" data-status="ongoing" role="tab" aria-selected="true">
+              <div class="orange-status-head">
+                <span class="orange-status-left">
+                  <span class="orange-status-num">02</span>
+                  <span class="orange-status-title">Ongoing</span>
+                </span>
+                <span class="orange-status-count" id="countOngoing">0</span>
+              </div>
+              <span class="orange-status-sub">Final rendered &amp; sanctioned projects</span>
+            </button>
 
-        <!-- Card: Shama Estate (Video Card) -->
-        <article class="project-grid-card" data-category="residential" data-name="shama estate">
-          <div class="card-inner-box">
-            <div class="project-category-badge">RESIDENTIAL</div>
-            
-            <div class="card-media-box">
-              <video 
-                src="Shama Estate.mp4" 
-                autoplay 
-                loop 
-                muted 
-                playsinline 
-                class="card-ambient-video"
-                preload="metadata"
-              ></video>
-              <div class="card-video-gradient" aria-hidden="true"></div>
-            </div>
-            <div class="card-info-wrap">
-              <h3 class="card-project-heading">Shama Estate</h3>
-            </div>
-          </div>
-        </article>
+            <!-- 3 Point: Completed -->
+            <button type="button" class="orange-status-btn" data-status="completed" role="tab" aria-selected="false">
+              <div class="orange-status-head">
+                <span class="orange-status-left">
+                  <span class="orange-status-num">03</span>
+                  <span class="orange-status-title">Completed</span>
+                </span>
+                <span class="orange-status-count" id="countCompleted">0</span>
+              </div>
+              <span class="orange-status-sub">Delivered portfolio archive &amp; milestones</span>
+            </button>
 
-        <!-- Card: Sitai - Kamalraj Properties (Video Card) -->
-        <article class="project-grid-card" data-category="commercial" data-name="sitai - kamalraj properties">
-          <div class="card-inner-box">
-            <div class="project-category-badge">COMMERCIAL</div>
-            
-            <div class="card-media-box">
-              <video 
-                src="Sitai-Kamalraj.mp4" 
-                autoplay 
-                loop 
-                muted 
-                playsinline 
-                class="card-ambient-video"
-                preload="metadata"
-              ></video>
-              <div class="card-video-gradient" aria-hidden="true"></div>
-            </div>
-            <div class="card-info-wrap">
-              <h3 class="card-project-heading">Sitai - Kamalraj Properties</h3>
-            </div>
           </div>
-        </article>
 
-        <!-- Card: Shine City -->
-        <article class="project-grid-card" data-category="residential" data-name="shine city">
-          <div class="card-inner-box">
-            <div class="project-category-badge">RESIDENTIAL</div>
-            
-            <div class="card-media-box">
-              <img src="assets/images/project-residential.jpg" alt="shine city — Dream Space Architects" class="card-media-img" loading="lazy">
-              <div class="card-media-gradient" aria-hidden="true"></div>
-            </div>
-            <div class="card-info-wrap">
-              <h3 class="card-project-heading">Shine City</h3>
-            </div>
-          </div>
-        </article>
-
-        <!-- Card: Evexia Exotica - Sankalp Infra -->
-        <article class="project-grid-card" data-category="residential" data-name="evexia exotica - sankalp infra">
-          <div class="card-inner-box">
-            <div class="project-category-badge">RESIDENTIAL</div>
-            
-            <div class="card-media-box">
-              <img src="assets/images/project-residential.jpg" alt="evexia exotica - sankalp infra — Dream Space Architects" class="card-media-img" loading="lazy">
-              <div class="card-media-gradient" aria-hidden="true"></div>
-            </div>
-            <div class="card-info-wrap">
-              <h3 class="card-project-heading">Evexia Exotica - Sankalp Infra</h3>
-            </div>
-          </div>
-        </article>
-
-        <!-- Card: Wagheshwar City -->
-        <article class="project-grid-card" data-category="residential" data-name="wagheshwar city">
-          <div class="card-inner-box">
-            <div class="project-category-badge">RESIDENTIAL</div>
-            
-            <div class="card-media-box">
-              <img src="assets/images/project-residential.jpg" alt="wagheshwar city — Dream Space Architects" class="card-media-img" loading="lazy">
-              <div class="card-media-gradient" aria-hidden="true"></div>
-            </div>
-            <div class="card-info-wrap">
-              <h3 class="card-project-heading">Wagheshwar City</h3>
-            </div>
-          </div>
-        </article>
-        <!-- Card: Aksharvishwa Cultural Center -->
-        <article class="project-grid-card" data-category="landscape" data-name="aksharvishwa cultural center">
-          <div class="card-inner-box">
-            <div class="project-category-badge">LANDSCAPE</div>
-            
-            <div class="card-media-box">
-              <img src="assets/images/project-landscape.jpg" alt="aksharvishwa cultural center — Dream Space Architects" class="card-media-img" loading="lazy">
-              <div class="card-media-gradient" aria-hidden="true"></div>
-            </div>
-            <div class="card-info-wrap">
-              <h3 class="card-project-heading">Aksharvishwa Cultural Center</h3>
-            </div>
-          </div>
-        </article>
-        <!-- Card: Hon. Mayor's Residence -->
-        <article class="project-grid-card" data-category="bungalow" data-name="hon. mayor's residence">
-          <div class="card-inner-box">
-            <div class="project-category-badge">BUNGALOW</div>
-            
-            <div class="card-media-box">
-              <img src="assets/images/project-bungalow.jpg" alt="hon. mayor's residence — Dream Space Architects" class="card-media-img" loading="lazy">
-              <div class="card-media-gradient" aria-hidden="true"></div>
-            </div>
-            <div class="card-info-wrap">
-              <h3 class="card-project-heading">Hon. Mayor's Residence</h3>
-            </div>
-          </div>
-        </article>
-        <!-- Card: Dattabhau Gavhane -->
-        <article class="project-grid-card" data-category="residential" data-name="dattabhau gavhane">
-          <div class="card-inner-box">
-            <div class="project-category-badge">RESIDENTIAL</div>
-            
-            <div class="card-media-box">
-              <img src="assets/images/project-residential.jpg" alt="dattabhau gavhane — Dream Space Architects" class="card-media-img" loading="lazy">
-              <div class="card-media-gradient" aria-hidden="true"></div>
-            </div>
-            <div class="card-info-wrap">
-              <h3 class="card-project-heading">Dattabhau Gavhane</h3>
-            </div>
-          </div>
-        </article>
-        <!-- Card: Ayurvedic Hospital -->
-        <article class="project-grid-card" data-category="commercial" data-name="ayurvedic hospital">
-          <div class="card-inner-box">
-            <div class="project-category-badge">COMMERCIAL</div>
-            
-            <div class="card-media-box">
-              <img src="assets/images/project-commercial.jpg" alt="ayurvedic hospital — Dream Space Architects" class="card-media-img" loading="lazy">
-              <div class="card-media-gradient" aria-hidden="true"></div>
-            </div>
-            <div class="card-info-wrap">
-              <h3 class="card-project-heading">Ayurvedic Hospital</h3>
-            </div>
-          </div>
-        </article>
-        <!-- Card: Uma Nayar Bungalow -->
-        <article class="project-grid-card" data-category="bungalow" data-name="uma nayar bungalow">
-          <div class="card-inner-box">
-            <div class="project-category-badge">BUNGALOW</div>
-            
-            <div class="card-media-box">
-              <img src="assets/images/project-bungalow.jpg" alt="uma nayar bungalow — Dream Space Architects" class="card-media-img" loading="lazy">
-              <div class="card-media-gradient" aria-hidden="true"></div>
-            </div>
-            <div class="card-info-wrap">
-              <h3 class="card-project-heading">Uma Nayar Bungalow</h3>
-            </div>
-          </div>
-        </article>
-        <!-- Card: Landge Residency -->
-        <article class="project-grid-card" data-category="residential" data-name="landge residency">
-          <div class="card-inner-box">
-            <div class="project-category-badge">RESIDENTIAL</div>
-            
-            <div class="card-media-box">
-              <img src="assets/images/project-residential.jpg" alt="landge residency — Dream Space Architects" class="card-media-img" loading="lazy">
-              <div class="card-media-gradient" aria-hidden="true"></div>
-            </div>
-            <div class="card-info-wrap">
-              <h3 class="card-project-heading">Landge Residency</h3>
-            </div>
-          </div>
-        </article>
-        <!-- Card: Sachin Tapkir -->
-        <article class="project-grid-card" data-category="commercial" data-name="sachin tapkir">
-          <div class="card-inner-box">
-            <div class="project-category-badge">COMMERCIAL</div>
-            
-            <div class="card-media-box">
-              <img src="assets/images/project-commercial.jpg" alt="sachin tapkir — Dream Space Architects" class="card-media-img" loading="lazy">
-              <div class="card-media-gradient" aria-hidden="true"></div>
-            </div>
-            <div class="card-info-wrap">
-              <h3 class="card-project-heading">Sachin Tapkir</h3>
-            </div>
-          </div>
-        </article>
-        <!-- Card: Nitin Pingale -->
-        <article class="project-grid-card" data-category="bungalow" data-name="nitin pingale">
-          <div class="card-inner-box">
-            <div class="project-category-badge">BUNGALOW</div>
-            
-            <div class="card-media-box">
-              <img src="assets/images/project-bungalow.jpg" alt="nitin pingale — Dream Space Architects" class="card-media-img" loading="lazy">
-              <div class="card-media-gradient" aria-hidden="true"></div>
-            </div>
-            <div class="card-info-wrap">
-              <h3 class="card-project-heading">Nitin Pingale</h3>
-            </div>
-          </div>
-        </article>
-        <!-- Card: Newale Bungalow -->
-        <article class="project-grid-card" data-category="bungalow" data-name="newale bungalow">
-          <div class="card-inner-box">
-            <div class="project-category-badge">BUNGALOW</div>
-            
-            <div class="card-media-box">
-              <img src="assets/images/project-bungalow.jpg" alt="newale bungalow — Dream Space Architects" class="card-media-img" loading="lazy">
-              <div class="card-media-gradient" aria-hidden="true"></div>
-            </div>
-            <div class="card-info-wrap">
-              <h3 class="card-project-heading">Newale Bungalow</h3>
-            </div>
-          </div>
-        </article>
-        <!-- Card: Akshade mehta sai essen -->
-        <article class="project-grid-card" data-category="commercial" data-name="akshade mehta sai essen">
-          <div class="card-inner-box">
-            <div class="project-category-badge">COMMERCIAL</div>
-            
-            <div class="card-media-box">
-              <img src="assets/images/project-commercial.jpg" alt="akshade mehta sai essen — Dream Space Architects" class="card-media-img" loading="lazy">
-              <div class="card-media-gradient" aria-hidden="true"></div>
-            </div>
-            <div class="card-info-wrap">
-              <h3 class="card-project-heading">Akshade mehta sai essen</h3>
-            </div>
-          </div>
-        </article>
-        <!-- Card: Darshile -->
-        <article class="project-grid-card" data-category="commercial" data-name="darshile">
-          <div class="card-inner-box">
-            <div class="project-category-badge">COMMERCIAL</div>
-            
-            <div class="card-media-box">
-              <img src="assets/images/project-commercial.jpg" alt="darshile — Dream Space Architects" class="card-media-img" loading="lazy">
-              <div class="card-media-gradient" aria-hidden="true"></div>
-            </div>
-            <div class="card-info-wrap">
-              <h3 class="card-project-heading">Darshile</h3>
-            </div>
-          </div>
-        </article>
-        <!-- Card: Kamlraj School -->
-        <article class="project-grid-card" data-category="landscape" data-name="kamlraj school">
-          <div class="card-inner-box">
-            <div class="project-category-badge">LANDSCAPE</div>
-            
-            <div class="card-media-box">
-              <img src="assets/images/project-landscape.jpg" alt="kamlraj school — Dream Space Architects" class="card-media-img" loading="lazy">
-              <div class="card-media-gradient" aria-hidden="true"></div>
-            </div>
-            <div class="card-info-wrap">
-              <h3 class="card-project-heading">Kamlraj School</h3>
-            </div>
-          </div>
-        </article>
-        <!-- Card: Swastik grp -->
-        <article class="project-grid-card" data-category="residential" data-name="swastik grp">
-          <div class="card-inner-box">
-            <div class="project-category-badge">RESIDENTIAL</div>
-            
-            <div class="card-media-box">
-              <img src="assets/images/project-residential.jpg" alt="swastik grp — Dream Space Architects" class="card-media-img" loading="lazy">
-              <div class="card-media-gradient" aria-hidden="true"></div>
-            </div>
-            <div class="card-info-wrap">
-              <h3 class="card-project-heading">Swastik grp</h3>
-            </div>
-          </div>
-        </article>
-        <!-- Card: Mitesh patel -->
-        <article class="project-grid-card" data-category="residential" data-name="mitesh patel">
-          <div class="card-inner-box">
-            <div class="project-category-badge">RESIDENTIAL</div>
-            
-            <div class="card-media-box">
-              <img src="assets/images/project-residential.jpg" alt="mitesh patel — Dream Space Architects" class="card-media-img" loading="lazy">
-              <div class="card-media-gradient" aria-hidden="true"></div>
-            </div>
-            <div class="card-info-wrap">
-              <h3 class="card-project-heading">Mitesh patel</h3>
-            </div>
-          </div>
-        </article>
-        <!-- Card: Ritesh Patel -->
-        <article class="project-grid-card" data-category="commercial" data-name="ritesh patel">
-          <div class="card-inner-box">
-            <div class="project-category-badge">COMMERCIAL</div>
-            
-            <div class="card-media-box">
-              <img src="assets/images/project-commercial.jpg" alt="ritesh patel — Dream Space Architects" class="card-media-img" loading="lazy">
-              <div class="card-media-gradient" aria-hidden="true"></div>
-            </div>
-            <div class="card-info-wrap">
-              <h3 class="card-project-heading">Ritesh Patel</h3>
-            </div>
-          </div>
-        </article>
-        <!-- Card: Prestige -->
-        <article class="project-grid-card" data-category="commercial" data-name="prestige">
-          <div class="card-inner-box">
-            <div class="project-category-badge">COMMERCIAL</div>
-            
-            <div class="card-media-box">
-              <img src="assets/images/project-commercial.jpg" alt="prestige — Dream Space Architects" class="card-media-img" loading="lazy">
-              <div class="card-media-gradient" aria-hidden="true"></div>
-            </div>
-            <div class="card-info-wrap">
-              <h3 class="card-project-heading">Prestige</h3>
-            </div>
-          </div>
-        </article>
-        <!-- Card: Hardik Patel -->
-        <article class="project-grid-card" data-category="commercial" data-name="hardik patel">
-          <div class="card-inner-box">
-            <div class="project-category-badge">COMMERCIAL</div>
-            
-            <div class="card-media-box">
-              <img src="assets/images/project-commercial.jpg" alt="hardik patel — Dream Space Architects" class="card-media-img" loading="lazy">
-              <div class="card-media-gradient" aria-hidden="true"></div>
-            </div>
-            <div class="card-info-wrap">
-              <h3 class="card-project-heading">Hardik Patel</h3>
-            </div>
-          </div>
-        </article>
-        <!-- Card: Naresh patel -->
-        <article class="project-grid-card" data-category="residential" data-name="naresh patel">
-          <div class="card-inner-box">
-            <div class="project-category-badge">RESIDENTIAL</div>
-            
-            <div class="card-media-box">
-              <img src="assets/images/project-residential.jpg" alt="naresh patel — Dream Space Architects" class="card-media-img" loading="lazy">
-              <div class="card-media-gradient" aria-hidden="true"></div>
-            </div>
-            <div class="card-info-wrap">
-              <h3 class="card-project-heading">Naresh patel</h3>
-            </div>
-          </div>
-        </article>
-        <!-- Card: Aishwarayam -->
-        <article class="project-grid-card" data-category="commercial" data-name="aishwarayam">
-          <div class="card-inner-box">
-            <div class="project-category-badge">COMMERCIAL</div>
-            
-            <div class="card-media-box">
-              <img src="assets/images/project-commercial.jpg" alt="aishwarayam — Dream Space Architects" class="card-media-img" loading="lazy">
-              <div class="card-media-gradient" aria-hidden="true"></div>
-            </div>
-            <div class="card-info-wrap">
-              <h3 class="card-project-heading">Aishwarayam</h3>
-            </div>
-          </div>
-        </article>
-        <!-- Card: Aishwarayam Future -->
-        <article class="project-grid-card" data-category="commercial" data-name="aishwarayam future">
-          <div class="card-inner-box">
-            <div class="project-category-badge">COMMERCIAL</div>
-            
-            <div class="card-media-box">
-              <img src="assets/images/project-commercial.jpg" alt="aishwarayam future — Dream Space Architects" class="card-media-img" loading="lazy">
-              <div class="card-media-gradient" aria-hidden="true"></div>
-            </div>
-            <div class="card-info-wrap">
-              <h3 class="card-project-heading">Aishwarayam Future</h3>
-            </div>
-          </div>
-        </article>
-        <!-- Card: Darshan sakpal -->
-        <article class="project-grid-card" data-category="bungalow" data-name="darshan sakpal">
-          <div class="card-inner-box">
-            <div class="project-category-badge">BUNGALOW</div>
-            
-            <div class="card-media-box">
-              <img src="assets/images/project-bungalow.jpg" alt="darshan sakpal — Dream Space Architects" class="card-media-img" loading="lazy">
-              <div class="card-media-gradient" aria-hidden="true"></div>
-            </div>
-            <div class="card-info-wrap">
-              <h3 class="card-project-heading">Darshan sakpal</h3>
-            </div>
-          </div>
-        </article>
-        <!-- Card: godfrey joseh -->
-        <article class="project-grid-card" data-category="bungalow" data-name="godfrey joseh">
-          <div class="card-inner-box">
-            <div class="project-category-badge">BUNGALOW</div>
-            
-            <div class="card-media-box">
-              <img src="assets/images/project-bungalow.jpg" alt="godfrey joseh — Dream Space Architects" class="card-media-img" loading="lazy">
-              <div class="card-media-gradient" aria-hidden="true"></div>
-            </div>
-            <div class="card-info-wrap">
-              <h3 class="card-project-heading">godfrey joseh</h3>
-            </div>
-          </div>
-        </article>
-        
-        <!-- Card: Mukesh Shah -->
-        <article class="project-grid-card" data-category="commercial" data-name="mukesh shah">
-          <div class="card-inner-box">
-            <div class="project-category-badge">COMMERCIAL</div>
-            
-            <div class="card-media-box">
-              <img src="assets/images/project-commercial.jpg" alt="mukesh shah — Dream Space Architects" class="card-media-img" loading="lazy">
-              <div class="card-media-gradient" aria-hidden="true"></div>
-            </div>
-            <div class="card-info-wrap">
-              <h3 class="card-project-heading">Mukesh Shah</h3>
-            </div>
-          </div>
-        </article>
-        <!-- Card: Santiago World Tower (Amenity) -->
-        <article class="project-grid-card" data-category="commercial" data-name="santiago world tower (amenity)">
-          <div class="card-inner-box">
-            <div class="project-category-badge">COMMERCIAL</div>
-            
-            <div class="card-media-box">
-              <img src="assets/images/project-commercial.jpg" alt="santiago world tower (amenity) — Dream Space Architects" class="card-media-img" loading="lazy">
-              <div class="card-media-gradient" aria-hidden="true"></div>
-            </div>
-            <div class="card-info-wrap">
-              <h3 class="card-project-heading">Santiago World Tower (Amenity)</h3>
-            </div>
-          </div>
-        </article>
-        <!-- Card: Mitesh patel -->
-        <article class="project-grid-card" data-category="commercial" data-name="mitesh patel">
-          <div class="card-inner-box">
-            <div class="project-category-badge">COMMERCIAL</div>
-            
-            <div class="card-media-box">
-              <img src="assets/images/project-commercial.jpg" alt="mitesh patel — Dream Space Architects" class="card-media-img" loading="lazy">
-              <div class="card-media-gradient" aria-hidden="true"></div>
-            </div>
-            <div class="card-info-wrap">
-              <h3 class="card-project-heading">Mitesh patel</h3>
-            </div>
-          </div>
-        </article>
-        <!-- Card: Eco-Promenades & Courtyards -->
-        <article class="project-grid-card" data-category="landscape" data-name="eco-promenades & courtyards">
-          <div class="card-inner-box">
-            <div class="project-category-badge">LANDSCAPE</div>
-            
-            <div class="card-media-box">
-              <img src="assets/images/project-landscape.jpg" alt="eco-promenades & courtyards — Dream Space Architects" class="card-media-img" loading="lazy">
-              <div class="card-media-gradient" aria-hidden="true"></div>
-            </div>
-            <div class="card-info-wrap">
-              <h3 class="card-project-heading">Eco-Promenades & Courtyards</h3>
-            </div>
-          </div>
-        </article>
-        <!-- Card: Industrial Shades & Warehouse Infrastructure -->
-        <article class="project-grid-card" data-category="industrial" data-name="industrial shades & warehouse infrastructure">
-          <div class="card-inner-box">
-            <div class="project-category-badge">INDUSTRIAL</div>
-            
-            <div class="card-media-box">
-              <img src="assets/images/project-industrial-shades.jpg" alt="industrial shades & warehouse infrastructure — Dream Space Architects" class="card-media-img" loading="lazy">
-              <div class="card-media-gradient" aria-hidden="true"></div>
-            </div>
-            <div class="card-info-wrap">
-              <h3 class="card-project-heading">Industrial Shades & Warehouse Infrastructure</h3>
-            </div>
-          </div>
-        </article>
+          <!-- Crisp White Line Separating Orange Band Points From Showcase Section Below -->
+          <div class="orange-band-white-line" aria-hidden="true"></div>
         </div>
       </section>
 
-      <!-- Architectural Projects Showcase Pagination Bar (Showing 4 Cards Per Page) -->
+      <!-- Active Section Context Header -->
+      <div class="projects-active-context" id="projectsActiveContext">
+        <div class="projects-active-context-title">
+          <span class="projects-active-dot" aria-hidden="true"></span>
+          <span id="projectsContextHeading">Ongoing — Final Rendered &amp; Sanctioned Projects</span>
+        </div>
+        <div class="projects-active-meta" id="projectsContextMeta">Showing All Categories</div>
+      </div>
+
+      <!-- Dynamic Projects Showcase Section (Renders Upcoming / Ongoing / Completed) -->
+      <section class="projects-grid-section" id="projectsShowcaseSection" aria-label="Projects Showcase Grid">
+        <div id="projectsGrid">
+          <!-- Populated dynamically by main.js from DSA_PROJECTS_DATA -->
+        </div>
+      </section>
+
+      <!-- Architectural Projects Showcase Pagination Bar -->
       <nav class="projects-pagination-container" id="projectsPaginationContainer" aria-label="Projects Showcase Pagination">
         <div class="pagination-controls-row" id="paginationControls">
           <!-- Dynamically populated buttons by main.js -->
@@ -843,6 +386,38 @@
 
     </div>
   </main>
+
+  <!-- Completed Project Detail Lightbox Modal -->
+  <div id="projectPreviewModal" class="project-preview-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Project Details">
+    <div class="project-preview-backdrop" id="projectPreviewBackdrop"></div>
+    <div class="project-preview-dialog">
+      <button type="button" class="project-preview-close" id="projectPreviewClose" aria-label="Close Project Preview">&times;</button>
+      <div class="project-preview-img-wrap">
+        <img id="previewModalImg" src="" alt="Project Photo">
+      </div>
+      <div class="project-preview-body">
+        <span class="project-preview-cat" id="previewModalCat">RESIDENTIAL</span>
+        <h2 class="project-preview-title" id="previewModalTitle">Project Name</h2>
+        <p class="project-preview-loc" id="previewModalLoc">Location, Pune</p>
+        <p class="project-preview-desc" id="previewModalDesc"></p>
+        <div class="project-preview-specs">
+          <div class="preview-spec-item">
+            <span class="preview-spec-label">Completion Year</span>
+            <span class="preview-spec-val" id="previewModalYear">—</span>
+          </div>
+          <div class="preview-spec-item">
+            <span class="preview-spec-label">Total Area</span>
+            <span class="preview-spec-val" id="previewModalArea">—</span>
+          </div>
+          <div class="preview-spec-item">
+            <span class="preview-spec-label">Client / Builder</span>
+            <span class="preview-spec-val" id="previewModalBuilder">—</span>
+          </div>
+        </div>
+        <a href="contact.html" class="project-preview-cta">Discuss a Similar Project →</a>
+      </div>
+    </div>
+  </div>
 
   <!-- =========================================================================
        Architectural Signature Orange Footer (Reference Matched)
@@ -923,6 +498,7 @@
   </footer>
 
   <!-- Master JavaScript Logic -->
-  <script src="assets/js/main.js?v=2.1"></script>
+  <script src="assets/js/projects-data.js?v=2.2"></script>
+  <script src="assets/js/main.js?v=2.2"></script>
 </body>
 </html>
