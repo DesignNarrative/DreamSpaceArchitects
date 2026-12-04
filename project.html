@@ -15,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
   
   <!-- Primary Styling -->
-  <link rel="stylesheet" href="assets/css/style.css?v=2.3">
+  <link rel="stylesheet" href="assets/css/style.css?v=2.4">
   <!-- Exact DSArch Logo Buffering Preloader Style (Critical Inline CSS for 0ms Live Display) -->
   <style id="dsarch-preloader-css">
     .loader_div {
@@ -308,47 +308,33 @@
         </div>
       </nav>
 
-      <!-- Signature Orange Band: 3 Clickable Project Stage Points (Centered White Text) + Crisp White Line -->
+      <!-- Compact Signature Orange Band: Upcoming | Ongoing | Completed + Crisp White Line -->
       <section class="projects-orange-band-wrap" id="projectStatusBand" aria-label="Project Stage Navigation">
         <div class="projects-orange-band">
           <div class="orange-band-points-row" role="tablist" aria-label="Project Status Stages">
             
-            <!-- 1 Point: Upcoming -->
+            <!-- 1: Upcoming -->
             <button type="button" class="orange-status-btn" data-status="upcoming" role="tab" aria-selected="false">
-              <div class="orange-status-head">
-                <span class="orange-status-left">
-                  <span class="orange-status-num">01</span>
-                  <span class="orange-status-title">Upcoming</span>
-                </span>
-                <span class="orange-status-count" id="countUpcoming">0</span>
-              </div>
+              <span class="orange-status-title">Upcoming</span>
             </button>
 
-            <!-- 2 Point: Ongoing -->
+            <span class="orange-band-sep" aria-hidden="true">|</span>
+
+            <!-- 2: Ongoing -->
             <button type="button" class="orange-status-btn is-active" data-status="ongoing" role="tab" aria-selected="true">
-              <div class="orange-status-head">
-                <span class="orange-status-left">
-                  <span class="orange-status-num">02</span>
-                  <span class="orange-status-title">Ongoing</span>
-                </span>
-                <span class="orange-status-count" id="countOngoing">0</span>
-              </div>
+              <span class="orange-status-title">Ongoing</span>
             </button>
 
-            <!-- 3 Point: Completed -->
+            <span class="orange-band-sep" aria-hidden="true">|</span>
+
+            <!-- 3: Completed -->
             <button type="button" class="orange-status-btn" data-status="completed" role="tab" aria-selected="false">
-              <div class="orange-status-head">
-                <span class="orange-status-left">
-                  <span class="orange-status-num">03</span>
-                  <span class="orange-status-title">Completed</span>
-                </span>
-                <span class="orange-status-count" id="countCompleted">0</span>
-              </div>
+              <span class="orange-status-title">Completed</span>
             </button>
 
           </div>
 
-          <!-- Crisp White Line Separating Orange Band Points From Showcase Section Below -->
+          <!-- Crisp White Line Separating Orange Band From Showcase Section Below -->
           <div class="orange-band-white-line" aria-hidden="true"></div>
         </div>
       </section>
