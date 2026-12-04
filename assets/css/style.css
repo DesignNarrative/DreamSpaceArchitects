@@ -4566,6 +4566,7 @@ button {
   font-weight: 300;
 }
 
+.completed-meta-area strong,
 .completed-meta-year strong {
   font-weight: 700;
   color: #ea580c;
@@ -4745,7 +4746,7 @@ button {
 
 .project-preview-specs {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
   padding: 1rem 0;
   border-top: 1px solid var(--border-light);

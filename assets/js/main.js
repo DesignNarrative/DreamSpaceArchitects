@@ -1169,14 +1169,13 @@ document.addEventListener('DOMContentLoaded', () => {
     function openProjectPreview(project) {
       if (!previewModal || !project) return;
       if (previewImg) {
-        previewImg.src = project.image || '';
+        previewImg.src = project.image ? `${project.image}?v=2.5` : '';
         previewImg.alt = `${project.name} — Dream Space Architects`;
       }
       if (previewCat) previewCat.textContent = (project.categoryLabel || project.category || 'Architecture').toUpperCase();
       if (previewTitle) previewTitle.textContent = project.name || '';
       if (previewLoc) previewLoc.textContent = project.location || 'Pune';
       if (previewDesc) previewDesc.textContent = project.description || '';
-      if (previewYear) previewYear.textContent = project.year ? String(project.year) : 'Completed';
       if (previewArea) previewArea.textContent = project.area || 'Custom Scale';
       if (previewBuilder) previewBuilder.textContent = project.builder || 'Dream Space Architects';
 
@@ -1243,11 +1242,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function buildCompletedCard(item) {
-      const leftMeta = item.area ? escapeHtml(item.area) : escapeHtml(item.categoryLabel || 'Architecture');
+      const areaVal = item.area ? escapeHtml(item.area) : 'Custom Scale';
+      const imgSrc = item.image ? `${escapeHtml(item.image)}?v=2.5` : '';
       return `
         <article class="completed-project-card" data-project-id="${escapeHtml(item.id)}" data-category="${escapeHtml(item.category)}" tabindex="0" role="button" aria-label="View details for ${escapeHtml(item.name)}">
           <div class="completed-photo-frame">
-            <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)} — ${escapeHtml(item.location)}" class="completed-photo-img" loading="lazy" decoding="async">
+            <img src="${imgSrc}" alt="${escapeHtml(item.name)} — ${escapeHtml(item.location)}" class="completed-photo-img" loading="lazy" decoding="async">
           </div>
           <div class="completed-header-row">
             <span class="completed-title-line" aria-hidden="true"></span>
@@ -1258,9 +1258,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
           <p class="completed-project-desc">${escapeHtml(item.description)}</p>
           <div class="completed-meta-footer">
-            <span>${leftMeta}</span>
-            <span class="completed-meta-sep" aria-hidden="true">|</span>
-            <span class="completed-meta-year">Completion year: <strong>${escapeHtml(item.year)}</strong></span>
+            <span class="completed-meta-area">Total Area: <strong>${areaVal}</strong></span>
           </div>
         </article>
       `;
