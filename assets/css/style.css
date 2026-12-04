@@ -4158,29 +4158,40 @@ button {
   align-items: center;
   width: fit-content;
   max-width: 100%;
-  background: linear-gradient(135deg, #ea580c 0%, #d84b06 100%);
-  border-radius: 16px;
-  padding: 0.55rem 0.9rem 0.55rem 0.9rem;
-  box-shadow: 0 12px 30px -10px rgba(234, 88, 12, 0.4);
-  color: #ffffff;
+  background: #ffffff;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 999px;
+  padding: 0.4rem 0.55rem;
+  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.1), 0 2px 8px rgba(15, 23, 42, 0.04);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .projects-orange-band {
+  background: var(--bg-card);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.5);
 }
 
 .orange-band-points-row {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
+  gap: 0.3rem;
   flex-wrap: nowrap;
 }
 
 .orange-band-sep {
-  color: rgba(255, 255, 255, 0.55);
+  color: #cbd5e1;
   font-family: var(--font-primary);
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: 300;
   user-select: none;
-  padding: 0 0.25rem;
+  padding: 0 0.2rem;
   line-height: 1;
+}
+
+[data-theme="dark"] .orange-band-sep {
+  color: rgba(255, 255, 255, 0.22);
 }
 
 .orange-status-btn {
@@ -4188,46 +4199,66 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.55rem 1.45rem;
-  background: transparent;
+  padding: 0.62rem 1.65rem;
+  background: #ffffff;
   border: 1.5px solid transparent;
-  border-radius: 10px;
-  color: #ffffff;
+  border-radius: 999px;
+  color: var(--text-primary);
   text-align: center;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+  transition: background-color 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.24s ease,
+              color 0.24s ease,
+              transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.24s ease;
+}
+
+[data-theme="dark"] .orange-status-btn {
+  background: transparent;
+  color: #f2f5f9;
 }
 
 .orange-status-btn:hover {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.55);
+  background: #fff1e6;
+  border-color: rgba(234, 88, 12, 0.35);
+  color: #ea580c;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -6px rgba(234, 88, 12, 0.24);
+}
+
+[data-theme="dark"] .orange-status-btn:hover {
+  background: rgba(234, 88, 12, 0.16);
+  border-color: rgba(234, 88, 12, 0.45);
+  color: #fb923c;
 }
 
 .orange-status-btn.is-active {
-  background: rgba(255, 255, 255, 0.22);
-  border-color: #ffffff;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+  background: linear-gradient(135deg, #ea580c 0%, #d84b06 100%);
+  border-color: #ea580c;
+  color: #ffffff;
+  box-shadow: 0 6px 18px -4px rgba(234, 88, 12, 0.45);
+}
+
+.orange-status-btn.is-active:hover {
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  border-color: #ea580c;
+  color: #ffffff;
 }
 
 .orange-status-title {
   font-family: var(--font-display);
-  font-size: 1.12rem;
+  font-size: 1.05rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.2;
   text-transform: none;
-  color: #ffffff;
+  color: inherit;
 }
 
-/* Crisp White Separator Line Immediately After Orange Band Points */
+/* Subtle Accent Line (hidden inside pill for clean rounded look) */
 .orange-band-white-line {
-  width: calc(100% - 0.4rem);
-  height: 2px;
-  background-color: #ffffff;
-  border-radius: 999px;
-  margin-top: 0.55rem;
-  opacity: 0.92;
+  display: none;
 }
 
 /* Section Context Bar Above Grid */
