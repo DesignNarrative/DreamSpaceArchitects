@@ -2,178 +2,255 @@
    Dream Space Architects (DSA) — Structured Projects Portfolio Dataset
    1. Upcoming  : Project Name & Location Cards (without photo)
    2. Ongoing   : Final Rendered & Sanctioned Projects
-   3. Completed : Portfolio Data Imported from dsarch.in (Photo, Name, Location, Area & Year)
+   3. Completed : Portfolio Data Imported from dsarch.in (Photo, Name, Location & Total Area)
    ============================================================================ */
 
 window.DSA_PROJECTS_DATA = {
   "upcoming": [
     {
       "id": "up-1",
-      "name": "Aishwarayam Future Residences",
-      "location": "Moshi, Pune",
-      "category": "residential",
-      "categoryLabel": "RESIDENTIAL"
+      "name": "Dwarka Square",
+      "location": "Charoli",
+      "category": "commercial residential",
+      "categoryLabel": "COMM+RESI"
     },
     {
       "id": "up-2",
-      "name": "Evexia Exotica — Phase II",
-      "location": "Punawale, Pune",
+      "name": "Shine City",
+      "location": "Wadhmukhwadi",
       "category": "residential",
       "categoryLabel": "RESIDENTIAL"
     },
     {
       "id": "up-3",
-      "name": "Wagheshwar City Enclave",
-      "location": "Wagholi, Pune",
+      "name": "Shama Estate",
+      "location": "Chowisawadi",
       "category": "residential",
       "categoryLabel": "RESIDENTIAL"
     },
     {
       "id": "up-4",
-      "name": "Swastik Residences — Phase II",
-      "location": "Charholi Budruk, Pune",
+      "name": "Evexia Exotica - Sankalp Infra",
+      "location": "Moshi",
       "category": "residential",
       "categoryLabel": "RESIDENTIAL"
     },
     {
       "id": "up-5",
-      "name": "Shine City Heights",
-      "location": "Chikhali, Pune",
-      "category": "residential",
-      "categoryLabel": "RESIDENTIAL"
+      "name": "Sitai - Kamalraj Properties",
+      "location": "Dudulgaon",
+      "category": "commercial residential",
+      "categoryLabel": "COMM+RESI"
     },
     {
       "id": "up-6",
-      "name": "Dattabhau Gavhane Residency",
-      "location": "Bhosari, Pune",
+      "name": "Wagheshwar City",
+      "location": "Charoli",
       "category": "residential",
       "categoryLabel": "RESIDENTIAL"
     },
     {
       "id": "up-7",
-      "name": "Santiago World Tower (Amenity)",
-      "location": "Kiwale, Pune",
+      "name": "Aksharvishwa Cultural Centre",
+      "location": "Kasarwadi",
       "category": "commercial",
-      "categoryLabel": "COMMERCIAL"
+      "categoryLabel": "PUBLIC BUILDING"
     },
     {
       "id": "up-8",
-      "name": "Akshade Mehta — Sai Essen Plaza",
-      "location": "PCMC, Pune",
-      "category": "commercial",
-      "categoryLabel": "COMMERCIAL"
+      "name": "Hon. Mayor's Residence",
+      "location": "Pradhikaran",
+      "category": "residential",
+      "categoryLabel": "RESIDENTIAL"
     },
     {
       "id": "up-9",
-      "name": "Aishwarayam Commercial Hub",
-      "location": "Akurdi, Pune",
-      "category": "commercial",
-      "categoryLabel": "COMMERCIAL"
+      "name": "Dattabhau Gavhane",
+      "location": "Bhosari",
+      "category": "residential",
+      "categoryLabel": "RESIDENTIAL"
     },
     {
       "id": "up-10",
-      "name": "Prestige Business Square",
-      "location": "Wakad, Pune",
+      "name": "Ayurvedic Hospital",
+      "location": "Wadmukhwadi",
       "category": "commercial",
-      "categoryLabel": "COMMERCIAL"
+      "categoryLabel": "PUBLIC BUILDING"
     },
     {
       "id": "up-11",
-      "name": "Darshile Corporate Center",
-      "location": "Pimpri, Pune",
+      "name": "Uma Nayar Bungalow",
+      "location": "Moshi",
+      "category": "residential",
+      "categoryLabel": "RESIDENTIAL"
+    },
+    {
+      "id": "up-12",
+      "name": "Landge Residency",
+      "location": "Kasarwadi",
+      "category": "residential",
+      "categoryLabel": "RESIDENTIAL"
+    },
+    {
+      "id": "up-13",
+      "name": "Sachin Tapkir",
+      "location": "Wadmukhwadi",
       "category": "commercial",
       "categoryLabel": "COMMERCIAL"
     },
     {
-      "id": "up-12",
-      "name": "Godfrey Joseph Residence",
-      "location": "Pune",
-      "category": "bungalow",
-      "categoryLabel": "BUNGALOW"
-    },
-    {
-      "id": "up-13",
-      "name": "Darshan Sakpal Villa",
-      "location": "Ravet, Pune",
-      "category": "bungalow",
-      "categoryLabel": "BUNGALOW"
-    },
-    {
       "id": "up-14",
-      "name": "Nitin Pingale Bungalow",
-      "location": "Pradhikaran, Nigdi",
+      "name": "Nitin Pingale",
+      "location": "Chikhali",
       "category": "bungalow",
       "categoryLabel": "BUNGALOW"
     },
     {
       "id": "up-15",
-      "name": "Newale Family Residence",
-      "location": "Moshi, Pune",
+      "name": "Newale Bungalow",
+      "location": "Chikhali",
       "category": "bungalow",
       "categoryLabel": "BUNGALOW"
     },
     {
       "id": "up-16",
-      "name": "PCMC Executive Office Suite",
-      "location": "Morwadi, Pimpri",
-      "category": "interior",
-      "categoryLabel": "INTERIOR"
+      "name": "Akshade Mehta sai essen",
+      "location": "Chikhali",
+      "category": "commercial",
+      "categoryLabel": "COMMERCIAL"
     },
     {
       "id": "up-17",
-      "name": "Baner Penthouse Interiors",
-      "location": "Baner, Pune",
-      "category": "interior",
-      "categoryLabel": "INTERIOR"
+      "name": "Darshile",
+      "location": "Punawale",
+      "category": "residential commercial",
+      "categoryLabel": "RESID+COMM"
     },
     {
       "id": "up-18",
-      "name": "Wakad Boutique Studio & Lounge",
-      "location": "Wakad, Pune",
-      "category": "interior",
-      "categoryLabel": "INTERIOR"
+      "name": "Kamlraj School",
+      "location": "Dighi",
+      "category": "commercial",
+      "categoryLabel": "PUBLIC BUILDING"
     },
     {
       "id": "up-19",
-      "name": "Chakan Logistics & Warehouse Park",
-      "location": "Chakan MIDC, Pune",
-      "category": "industrial",
-      "categoryLabel": "INDUSTRIAL"
+      "name": "Swastik grp",
+      "location": "Dudulgaon",
+      "category": "residential",
+      "categoryLabel": "RESIDENTIAL"
     },
     {
       "id": "up-20",
-      "name": "Bhosari Industrial Manufacturing Shed",
-      "location": "Bhosari MIDC, Pune",
-      "category": "industrial",
-      "categoryLabel": "INDUSTRIAL"
+      "name": "Mitesh patel",
+      "location": "Nigadi",
+      "category": "residential",
+      "categoryLabel": "RESIDENTIAL"
     },
     {
       "id": "up-21",
-      "name": "Talegaon Automated Cold Storage Hub",
-      "location": "Talegaon MIDC, Pune",
-      "category": "industrial",
-      "categoryLabel": "INDUSTRIAL"
+      "name": "Ritesh Patel",
+      "location": "Charholi-382",
+      "category": "commercial residential",
+      "categoryLabel": "COMM+RESI"
+    },
+    {
+      "id": "up-22",
+      "name": "Prestige",
+      "location": "Wadmukhwadi-158",
+      "category": "commercial residential",
+      "categoryLabel": "COMM+RESI"
+    },
+    {
+      "id": "up-23",
+      "name": "Hardik Patel",
+      "location": "Ravet-189",
+      "category": "commercial residential",
+      "categoryLabel": "COMM+RESI"
+    },
+    {
+      "id": "up-24",
+      "name": "Naresh Patel",
+      "location": "Moshi-sector 6",
+      "category": "residential",
+      "categoryLabel": "RESIDENTIAL"
+    },
+    {
+      "id": "up-25",
+      "name": "Aishwarayam",
+      "location": "Chikali 12+13",
+      "category": "commercial residential",
+      "categoryLabel": "COMM+RESI"
+    },
+    {
+      "id": "up-26",
+      "name": "Aishwarayam Future",
+      "location": "Punawale 49",
+      "category": "commercial residential",
+      "categoryLabel": "COMM+RESI"
+    },
+    {
+      "id": "up-27",
+      "name": "Darshan sakpal",
+      "location": "Chikhali",
+      "category": "bungalow",
+      "categoryLabel": "BUNGALOW"
+    },
+    {
+      "id": "up-28",
+      "name": "godfrey joseh",
+      "location": "Charoli",
+      "category": "bungalow",
+      "categoryLabel": "BUNGALOW"
+    },
+    {
+      "id": "up-29",
+      "name": "Sachin Kirdak",
+      "location": "Charoli",
+      "category": "bungalow",
+      "categoryLabel": "BUNGALOW"
+    },
+    {
+      "id": "up-30",
+      "name": "Mukesh Shah",
+      "location": "Punawale",
+      "category": "commercial residential",
+      "categoryLabel": "COMM+RESI"
+    },
+    {
+      "id": "up-31",
+      "name": "Santiago World Tower (Amenity)",
+      "location": "Wadmukhwadi_123",
+      "category": "commercial",
+      "categoryLabel": "COMMERCIAL"
+    },
+    {
+      "id": "up-32",
+      "name": "Mitesh patel",
+      "location": "Ravet_201",
+      "category": "commercial residential",
+      "categoryLabel": "COMM+RESI"
     }
   ],
   "ongoing": [
     {
       "id": "on-1",
       "name": "Dwarka Square",
-      "category": "commercial",
-      "categoryLabel": "COMMERCIAL",
+      "category": "commercial residential",
+      "categoryLabel": "COMM+RESI",
       "mediaType": "video",
       "mediaSrc": "DWARKA SQUARE.mp4",
-      "location": "PCMC, Pune",
+      "location": "Charoli",
       "statusNote": "Final Rendered & Sanctioned"
     },
     {
       "id": "on-2",
-      "name": "Sachin Kirdak",
-      "category": "bungalow",
-      "categoryLabel": "BUNGALOW",
-      "mediaType": "video",
-      "mediaSrc": "Sachin Kirdak.mp4",
-      "location": "Pune",
+      "name": "Shine City",
+      "category": "residential",
+      "categoryLabel": "RESIDENTIAL",
+      "mediaType": "image",
+      "mediaSrc": "assets/images/project-residential.jpg",
+      "location": "Wadhmukhwadi",
       "statusNote": "Final Rendered & Sanctioned"
     },
     {
@@ -183,58 +260,58 @@ window.DSA_PROJECTS_DATA = {
       "categoryLabel": "RESIDENTIAL",
       "mediaType": "video",
       "mediaSrc": "Shama Estate.mp4",
-      "location": "Pune",
+      "location": "Chowisawadi",
       "statusNote": "Final Rendered & Sanctioned"
     },
     {
       "id": "on-4",
-      "name": "Sitai - Kamalraj Properties",
-      "category": "commercial",
-      "categoryLabel": "COMMERCIAL",
-      "mediaType": "video",
-      "mediaSrc": "Sitai-Kamalraj.mp4",
-      "location": "PCMC, Pune",
-      "statusNote": "Final Rendered & Sanctioned"
-    },
-    {
-      "id": "on-5",
-      "name": "Shine City",
-      "category": "residential",
-      "categoryLabel": "RESIDENTIAL",
-      "mediaType": "image",
-      "mediaSrc": "assets/images/project-residential.jpg",
-      "location": "Chikhali, Pune",
-      "statusNote": "Sanctioned & Under Execution"
-    },
-    {
-      "id": "on-6",
       "name": "Evexia Exotica - Sankalp Infra",
       "category": "residential",
       "categoryLabel": "RESIDENTIAL",
       "mediaType": "image",
       "mediaSrc": "assets/images/project-residential.jpg",
-      "location": "Punawale, Pune",
-      "statusNote": "Sanctioned & Under Execution"
+      "location": "Moshi",
+      "statusNote": "Final Rendered & Sanctioned"
     },
     {
-      "id": "on-7",
+      "id": "on-5",
+      "name": "Sitai - Kamalraj Properties",
+      "category": "commercial residential",
+      "categoryLabel": "COMM+RESI",
+      "mediaType": "video",
+      "mediaSrc": "Sitai-Kamalraj.mp4",
+      "location": "Dudulgaon",
+      "statusNote": "Final Rendered & Sanctioned"
+    },
+    {
+      "id": "on-6",
       "name": "Wagheshwar City",
       "category": "residential",
       "categoryLabel": "RESIDENTIAL",
       "mediaType": "image",
       "mediaSrc": "assets/images/project-residential.jpg",
-      "location": "Wagholi, Pune",
-      "statusNote": "Sanctioned & Under Execution"
+      "location": "Charoli",
+      "statusNote": "Final Rendered & Sanctioned"
+    },
+    {
+      "id": "on-7",
+      "name": "Aksharvishwa Cultural Centre",
+      "category": "commercial",
+      "categoryLabel": "PUBLIC BUILDING",
+      "mediaType": "image",
+      "mediaSrc": "assets/images/project-commercial.jpg",
+      "location": "Kasarwadi",
+      "statusNote": "Final Rendered & Sanctioned"
     },
     {
       "id": "on-8",
       "name": "Hon. Mayor's Residence",
-      "category": "bungalow",
-      "categoryLabel": "BUNGALOW",
+      "category": "residential",
+      "categoryLabel": "RESIDENTIAL",
       "mediaType": "image",
-      "mediaSrc": "assets/images/project-bungalow.jpg",
-      "location": "PCMC, Pune",
-      "statusNote": "Sanctioned & Under Execution"
+      "mediaSrc": "assets/images/project-residential.jpg",
+      "location": "Pradhikaran",
+      "statusNote": "Final Rendered & Sanctioned"
     },
     {
       "id": "on-9",
@@ -243,28 +320,28 @@ window.DSA_PROJECTS_DATA = {
       "categoryLabel": "RESIDENTIAL",
       "mediaType": "image",
       "mediaSrc": "assets/images/project-residential.jpg",
-      "location": "Bhosari, Pune",
-      "statusNote": "Sanctioned & Under Execution"
+      "location": "Bhosari",
+      "statusNote": "Final Rendered & Sanctioned"
     },
     {
       "id": "on-10",
       "name": "Ayurvedic Hospital",
       "category": "commercial",
-      "categoryLabel": "COMMERCIAL",
+      "categoryLabel": "PUBLIC BUILDING",
       "mediaType": "image",
       "mediaSrc": "assets/images/project-commercial.jpg",
-      "location": "Pune",
-      "statusNote": "Sanctioned & Under Execution"
+      "location": "Wadmukhwadi",
+      "statusNote": "Final Rendered & Sanctioned"
     },
     {
       "id": "on-11",
       "name": "Uma Nayar Bungalow",
-      "category": "bungalow",
-      "categoryLabel": "BUNGALOW",
+      "category": "residential",
+      "categoryLabel": "RESIDENTIAL",
       "mediaType": "image",
-      "mediaSrc": "assets/images/project-bungalow.jpg",
-      "location": "Pune",
-      "statusNote": "Sanctioned & Under Execution"
+      "mediaSrc": "assets/images/project-residential.jpg",
+      "location": "Moshi",
+      "statusNote": "Final Rendered & Sanctioned"
     },
     {
       "id": "on-12",
@@ -273,8 +350,8 @@ window.DSA_PROJECTS_DATA = {
       "categoryLabel": "RESIDENTIAL",
       "mediaType": "image",
       "mediaSrc": "assets/images/project-residential.jpg",
-      "location": "Bhosari, Pune",
-      "statusNote": "Sanctioned & Under Execution"
+      "location": "Kasarwadi",
+      "statusNote": "Final Rendered & Sanctioned"
     },
     {
       "id": "on-13",
@@ -283,8 +360,8 @@ window.DSA_PROJECTS_DATA = {
       "categoryLabel": "COMMERCIAL",
       "mediaType": "image",
       "mediaSrc": "assets/images/project-commercial.jpg",
-      "location": "Dighi, Pune",
-      "statusNote": "Sanctioned & Under Execution"
+      "location": "Wadmukhwadi",
+      "statusNote": "Final Rendered & Sanctioned"
     },
     {
       "id": "on-14",
@@ -293,8 +370,8 @@ window.DSA_PROJECTS_DATA = {
       "categoryLabel": "BUNGALOW",
       "mediaType": "image",
       "mediaSrc": "assets/images/project-bungalow.jpg",
-      "location": "Nigdi, Pune",
-      "statusNote": "Sanctioned & Under Execution"
+      "location": "Chikhali",
+      "statusNote": "Final Rendered & Sanctioned"
     },
     {
       "id": "on-15",
@@ -303,157 +380,177 @@ window.DSA_PROJECTS_DATA = {
       "categoryLabel": "BUNGALOW",
       "mediaType": "image",
       "mediaSrc": "assets/images/project-bungalow.jpg",
-      "location": "Moshi, Pune",
-      "statusNote": "Sanctioned & Under Execution"
+      "location": "Chikhali",
+      "statusNote": "Final Rendered & Sanctioned"
     },
     {
       "id": "on-16",
-      "name": "Akshade Mehta Sai Essen",
+      "name": "Akshade Mehta sai essen",
       "category": "commercial",
       "categoryLabel": "COMMERCIAL",
       "mediaType": "image",
       "mediaSrc": "assets/images/project-commercial.jpg",
-      "location": "PCMC, Pune",
-      "statusNote": "Sanctioned & Under Execution"
+      "location": "Chikhali",
+      "statusNote": "Final Rendered & Sanctioned"
     },
     {
       "id": "on-17",
       "name": "Darshile",
-      "category": "commercial",
-      "categoryLabel": "COMMERCIAL",
+      "category": "residential commercial",
+      "categoryLabel": "RESID+COMM",
       "mediaType": "image",
       "mediaSrc": "assets/images/project-commercial.jpg",
-      "location": "Pimpri, Pune",
-      "statusNote": "Sanctioned & Under Execution"
+      "location": "Punawale",
+      "statusNote": "Final Rendered & Sanctioned"
     },
     {
       "id": "on-18",
-      "name": "Swastik Group",
-      "category": "residential",
-      "categoryLabel": "RESIDENTIAL",
+      "name": "Kamlraj School",
+      "category": "commercial",
+      "categoryLabel": "PUBLIC BUILDING",
       "mediaType": "image",
-      "mediaSrc": "assets/images/project-residential.jpg",
-      "location": "Charholi, Pune",
-      "statusNote": "Sanctioned & Under Execution"
+      "mediaSrc": "assets/images/project-commercial.jpg",
+      "location": "Dighi",
+      "statusNote": "Final Rendered & Sanctioned"
     },
     {
       "id": "on-19",
-      "name": "Mitesh Patel Residences",
+      "name": "Swastik grp",
       "category": "residential",
       "categoryLabel": "RESIDENTIAL",
       "mediaType": "image",
       "mediaSrc": "assets/images/project-residential.jpg",
-      "location": "Dighi, Pune",
-      "statusNote": "Sanctioned & Under Execution"
+      "location": "Dudulgaon",
+      "statusNote": "Final Rendered & Sanctioned"
     },
     {
       "id": "on-20",
-      "name": "Ritesh Patel",
-      "category": "commercial",
-      "categoryLabel": "COMMERCIAL",
+      "name": "Mitesh patel",
+      "category": "residential",
+      "categoryLabel": "RESIDENTIAL",
       "mediaType": "image",
-      "mediaSrc": "assets/images/project-commercial.jpg",
-      "location": "PCMC, Pune",
-      "statusNote": "Sanctioned & Under Execution"
+      "mediaSrc": "assets/images/project-residential.jpg",
+      "location": "Nigadi",
+      "statusNote": "Final Rendered & Sanctioned"
     },
     {
       "id": "on-21",
-      "name": "Prestige",
-      "category": "commercial",
-      "categoryLabel": "COMMERCIAL",
+      "name": "Ritesh Patel",
+      "category": "commercial residential",
+      "categoryLabel": "COMM+RESI",
       "mediaType": "image",
       "mediaSrc": "assets/images/project-commercial.jpg",
-      "location": "Wakad, Pune",
-      "statusNote": "Sanctioned & Under Execution"
+      "location": "Charholi-382",
+      "statusNote": "Final Rendered & Sanctioned"
     },
     {
       "id": "on-22",
-      "name": "Hardik Patel",
-      "category": "commercial",
-      "categoryLabel": "COMMERCIAL",
+      "name": "Prestige",
+      "category": "commercial residential",
+      "categoryLabel": "COMM+RESI",
       "mediaType": "image",
       "mediaSrc": "assets/images/project-commercial.jpg",
-      "location": "PCMC, Pune",
-      "statusNote": "Sanctioned & Under Execution"
+      "location": "Wadmukhwadi-158",
+      "statusNote": "Final Rendered & Sanctioned"
     },
     {
       "id": "on-23",
+      "name": "Hardik Patel",
+      "category": "commercial residential",
+      "categoryLabel": "COMM+RESI",
+      "mediaType": "image",
+      "mediaSrc": "assets/images/project-commercial.jpg",
+      "location": "Ravet-189",
+      "statusNote": "Final Rendered & Sanctioned"
+    },
+    {
+      "id": "on-24",
       "name": "Naresh Patel",
       "category": "residential",
       "categoryLabel": "RESIDENTIAL",
       "mediaType": "image",
       "mediaSrc": "assets/images/project-residential.jpg",
-      "location": "Punawale, Pune",
-      "statusNote": "Sanctioned & Under Execution"
-    },
-    {
-      "id": "on-24",
-      "name": "Aishwarayam",
-      "category": "commercial",
-      "categoryLabel": "COMMERCIAL",
-      "mediaType": "image",
-      "mediaSrc": "assets/images/project-commercial.jpg",
-      "location": "Akurdi, Pune",
-      "statusNote": "Sanctioned & Under Execution"
+      "location": "Moshi-sector 6",
+      "statusNote": "Final Rendered & Sanctioned"
     },
     {
       "id": "on-25",
-      "name": "Aishwarayam Future",
-      "category": "commercial",
-      "categoryLabel": "COMMERCIAL",
+      "name": "Aishwarayam",
+      "category": "commercial residential",
+      "categoryLabel": "COMM+RESI",
       "mediaType": "image",
       "mediaSrc": "assets/images/project-commercial.jpg",
-      "location": "Moshi, Pune",
-      "statusNote": "Sanctioned & Under Execution"
+      "location": "Chikali 12+13",
+      "statusNote": "Final Rendered & Sanctioned"
     },
     {
       "id": "on-26",
-      "name": "Darshan Sakpal",
-      "category": "bungalow",
-      "categoryLabel": "BUNGALOW",
+      "name": "Aishwarayam Future",
+      "category": "commercial residential",
+      "categoryLabel": "COMM+RESI",
       "mediaType": "image",
-      "mediaSrc": "assets/images/project-bungalow.jpg",
-      "location": "Ravet, Pune",
-      "statusNote": "Sanctioned & Under Execution"
+      "mediaSrc": "assets/images/project-commercial.jpg",
+      "location": "Punawale 49",
+      "statusNote": "Final Rendered & Sanctioned"
     },
     {
       "id": "on-27",
-      "name": "Godfrey Joseph",
+      "name": "Darshan sakpal",
       "category": "bungalow",
       "categoryLabel": "BUNGALOW",
       "mediaType": "image",
       "mediaSrc": "assets/images/project-bungalow.jpg",
-      "location": "Pune",
-      "statusNote": "Sanctioned & Under Execution"
+      "location": "Chikhali",
+      "statusNote": "Final Rendered & Sanctioned"
     },
     {
       "id": "on-28",
-      "name": "Mukesh Shah",
-      "category": "commercial",
-      "categoryLabel": "COMMERCIAL",
+      "name": "godfrey joseh",
+      "category": "bungalow",
+      "categoryLabel": "BUNGALOW",
       "mediaType": "image",
-      "mediaSrc": "assets/images/project-commercial.jpg",
-      "location": "Pune",
-      "statusNote": "Sanctioned & Under Execution"
+      "mediaSrc": "assets/images/project-bungalow.jpg",
+      "location": "Charoli",
+      "statusNote": "Final Rendered & Sanctioned"
     },
     {
       "id": "on-29",
+      "name": "Sachin Kirdak",
+      "category": "bungalow",
+      "categoryLabel": "BUNGALOW",
+      "mediaType": "video",
+      "mediaSrc": "Sachin Kirdak.mp4",
+      "location": "Charoli",
+      "statusNote": "Final Rendered & Sanctioned"
+    },
+    {
+      "id": "on-30",
+      "name": "Mukesh Shah",
+      "category": "commercial residential",
+      "categoryLabel": "COMM+RESI",
+      "mediaType": "image",
+      "mediaSrc": "assets/images/project-commercial.jpg",
+      "location": "Punawale",
+      "statusNote": "Final Rendered & Sanctioned"
+    },
+    {
+      "id": "on-31",
       "name": "Santiago World Tower (Amenity)",
       "category": "commercial",
       "categoryLabel": "COMMERCIAL",
       "mediaType": "image",
       "mediaSrc": "assets/images/project-commercial.jpg",
-      "location": "Kiwale, Pune",
-      "statusNote": "Sanctioned & Under Execution"
+      "location": "Wadmukhwadi_123",
+      "statusNote": "Final Rendered & Sanctioned"
     },
     {
-      "id": "on-30",
-      "name": "Industrial Shades & Warehouse Infrastructure",
-      "category": "industrial",
-      "categoryLabel": "INDUSTRIAL",
+      "id": "on-32",
+      "name": "Mitesh patel",
+      "category": "commercial residential",
+      "categoryLabel": "COMM+RESI",
       "mediaType": "image",
-      "mediaSrc": "assets/images/project-industrial-shades.jpg",
-      "location": "Chakan MIDC, Pune",
+      "mediaSrc": "assets/images/project-commercial.jpg",
+      "location": "Ravet_201",
       "statusNote": "Final Rendered & Sanctioned"
     }
   ],

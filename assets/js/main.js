@@ -1153,7 +1153,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function filterByCategory(list, cat) {
       if (cat === 'all') return list;
-      return list.filter(item => (item.category || '').toLowerCase() === cat.toLowerCase());
+      const target = cat.toLowerCase();
+      return list.filter(item => {
+        const cats = Array.isArray(item.category)
+          ? item.category.map(c => c.toLowerCase())
+          : String(item.category || '').toLowerCase().split(/[\s,]+/);
+        return cats.includes(target);
+      });
     }
 
     function updateStatusCounts() {
