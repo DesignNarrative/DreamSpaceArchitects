@@ -587,29 +587,86 @@
   <!-- Master JavaScript Logic -->
   <script src="assets/js/main.js?v=2.1"></script>
   <script>
-    // Business Enquiry Interactive Form Handler
+    // Business Enquiry Interactive Form Handler (FormSubmit.co AJAX -> Info@dsarch.in)
     const enquiryForm = document.getElementById('businessEnquiryForm');
     if (enquiryForm) {
-      enquiryForm.addEventListener('submit', (e) => {
+      enquiryForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const submitBtn = document.getElementById('submitEnquiryBtn');
         const toast = document.getElementById('enquirySuccessToast');
-        
+        const toastText = toast ? toast.querySelector('span') : null;
+
+        const name = document.getElementById('clientName')?.value.trim() || '';
+        const email = document.getElementById('clientEmail')?.value.trim() || '';
+        const phone = document.getElementById('clientPhone')?.value.trim() || '';
+        const category = document.getElementById('enquiryCategory')?.value || '';
+        const location = document.getElementById('projectLocation')?.value.trim() || '';
+        const message = document.getElementById('projectMessage')?.value.trim() || '';
+
+        if (toast) toast.style.display = 'none';
+
         if (submitBtn) {
           submitBtn.disabled = true;
-          submitBtn.innerText = 'Submitting Enquiry...';
+          submitBtn.innerHTML = '<span>Submitting Enquiry...</span>';
         }
 
-        setTimeout(() => {
+        try {
+          const response = await fetch('https://formsubmit.co/ajax/Info@dsarch.in', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              _subject: `New Business Enquiry (${category}) from ${name} — Dream Space Architects`,
+              _template: 'table',
+              _captcha: 'false',
+              _replyto: email,
+              'Form Type': 'Contact Us — Business Enquiry',
+              'Full Name': name,
+              'Email Address': email,
+              'Phone Number': phone,
+              'Enquiry For': category,
+              'Project Location / Land Area': location || 'Not specified',
+              'Project Details & Requirements': message
+            })
+          });
+
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok || result.success === 'false' || result.success === false) {
+            throw new Error(result.message || 'Submission failed');
+          }
+
           if (toast) {
+            toast.style.borderColor = '';
+            toast.style.color = '';
+            if (toastText) {
+              toastText.textContent = 'Thank you! Your business enquiry has been received. Our team will connect with you within 24 hours.';
+            }
             toast.style.display = 'flex';
           }
           if (submitBtn) {
             submitBtn.disabled = false;
-            submitBtn.innerText = 'ENQUIRY SENT ✓';
+            submitBtn.innerHTML = '<span>ENQUIRY SENT ✓</span>';
+            setTimeout(() => {
+              submitBtn.innerHTML = '<span>SEND ENQUIRY ↗</span>';
+            }, 5000);
           }
           enquiryForm.reset();
-        }, 800);
+        } catch (err) {
+          if (toast) {
+            toast.style.borderColor = '#dc2626';
+            toast.style.color = '#dc2626';
+            if (toastText) {
+              toastText.textContent = 'Unable to send enquiry right now. Please try again or email us directly at Info@dsarch.in.';
+            }
+            toast.style.display = 'flex';
+          }
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<span>SEND ENQUIRY ↗</span>';
+          }
+        }
       });
     }
   </script>

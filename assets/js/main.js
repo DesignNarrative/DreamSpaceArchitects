@@ -733,11 +733,12 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   if (ctaConnectedForm) {
-    ctaConnectedForm.addEventListener('submit', (e) => {
+    ctaConnectedForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = ctaNameInput?.value.trim() || '';
       const mobile = ctaMobileInput?.value.trim() || '';
       const email = ctaEmailInput?.value.trim() || '';
+      const ctaSubmitBtn = document.getElementById('ctaSubmitBtn');
 
       let hasError = false;
       let errorMsg = '';
@@ -775,20 +776,60 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      // Successful submission
       ctaInputs.forEach((input) => input?.classList.remove('input-error'));
 
-      if (ctaFormFeedback) {
-        ctaFormFeedback.textContent = `Thank you, ${name}! Our principal architectural team will connect with you at ${mobile} and ${email} shortly.`;
-        ctaFormFeedback.style.color = '#16a34a';
-        ctaFormFeedback.style.fontWeight = '600';
+      if (ctaSubmitBtn) {
+        ctaSubmitBtn.disabled = true;
+        ctaSubmitBtn.innerHTML = '<span>Sending...</span>';
       }
 
-      ctaConnectedForm.reset();
+      try {
+        const response = await fetch('https://formsubmit.co/ajax/Info@dsarch.in', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            _subject: `New Free Consultation Request from ${name} — Dream Space Architects`,
+            _template: 'table',
+            _captcha: 'false',
+            _replyto: email,
+            'Form Type': 'Home Page — Free Consultation CTA',
+            'Full Name': name,
+            'Mobile Number': mobile,
+            'Email Address': email
+          })
+        });
 
-      setTimeout(() => {
-        if (ctaFormFeedback) ctaFormFeedback.textContent = '';
-      }, 7000);
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || result.success === 'false' || result.success === false) {
+          throw new Error(result.message || 'Submission failed');
+        }
+
+        if (ctaFormFeedback) {
+          ctaFormFeedback.textContent = `Thank you, ${name}! Our principal architectural team will connect with you at ${mobile} and ${email} shortly.`;
+          ctaFormFeedback.style.color = '#16a34a';
+          ctaFormFeedback.style.fontWeight = '600';
+        }
+
+        ctaConnectedForm.reset();
+
+        setTimeout(() => {
+          if (ctaFormFeedback) ctaFormFeedback.textContent = '';
+        }, 7000);
+      } catch (err) {
+        if (ctaFormFeedback) {
+          ctaFormFeedback.textContent = 'Unable to send right now. Please try again or email us directly at Info@dsarch.in.';
+          ctaFormFeedback.style.color = '#dc2626';
+          ctaFormFeedback.style.fontWeight = '600';
+        }
+      } finally {
+        if (ctaSubmitBtn) {
+          ctaSubmitBtn.disabled = false;
+          ctaSubmitBtn.innerHTML = '<span>Get Free Consultation</span>';
+        }
+      }
     });
   }
 
