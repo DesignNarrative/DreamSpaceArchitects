@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="origin">
   <title>Dream Space Architects | Contemporary Architectural Practice</title>
   
   <!-- Favicon -->
@@ -14,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="assets/css/style.css?v=2.1">
+  <link rel="stylesheet" href="assets/css/style.css?v=2.10">
   <!-- Exact DSArch Logo Buffering Preloader Style (Critical Inline CSS for 0ms Live Display) -->
   <style id="dsarch-preloader-css">
     .loader_div {
@@ -261,8 +262,6 @@
       <div class="overlay-footer-credits">
         <div class="footer-credit-line">
           <span>&copy; 2026 Dream Space Architects. All Rights Reserved.</span>
-          <span class="credit-divider">|</span>
-          <span>Powered by Mahendra Thakur</span>
         </div>
         <div class="footer-brand-line">
           <span>Brand Design &amp; Management by <a href="https://thedesignnarrative.in/" target="_blank" rel="noopener noreferrer" class="credit-link">The Design Narrative</a></span>
@@ -682,6 +681,13 @@
           <h2 class="projects-headline">Our Latest Projects</h2>
         </div>
         <div class="projects-header-right-actions">
+          <a href="projects.html" class="projects-view-all-pill" aria-label="View All Projects">
+            <span>View All Projects</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </a>
           <div class="projects-carousel-nav" aria-label="Project Carousel Controls">
             <button class="proj-nav-btn prev" id="projPrevBtn" aria-label="Previous Project Cards" title="View Previous Projects">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
@@ -693,108 +699,200 @@
         </div>
       </div>
 
-      <!-- Horizontal Motion Track Viewport -->
+      <!-- Horizontal Motion Track Viewport (Exact Projects Interlinked with projects.html) -->
       <div class="projects-motion-viewport" id="projectsViewport">
         <div class="projects-motion-track" id="projectsTrack">
-          
-          <!-- Card 1: RESIDENTIAL -->
+
+          <!-- 1. Arun Viva (Residential — Completed) -->
           <article class="project-card">
-            <div class="project-card-link">
+            <a href="projects.html?category=residential&amp;status=completed&amp;project=completed-100" class="project-card-link" draggable="false" aria-label="View Arun Viva in Dighi, Pune on Projects page">
               <div class="project-img-box">
-                <img 
-                  src="assets/images/project-residential.jpg" 
-                  alt="Residential Architecture — Dream Space Architects" 
-                  class="project-card-img"
-                  loading="lazy"
-                >
+                <img src="assets/images/completed/residential-100-arun-viva.jpg" alt="Arun Viva — Dighi, Pune | Dream Space Architects" class="project-card-img" loading="lazy" draggable="false">
                 <div class="project-card-gradient" aria-hidden="true"></div>
                 <div class="project-category-badge">RESIDENTIAL</div>
-                
                 <div class="project-info-overlay">
-                  <h3 class="project-title">Tanish Park &amp; Residences</h3>
+                  <div class="project-meta-top"><span>DIGHI, PUNE</span><span>3,456 SQ. MTR.</span></div>
+                  <h3 class="project-title">Arun Viva</h3>
+                  <span class="project-action-link">View Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
                 </div>
               </div>
-            </div>
+            </a>
           </article>
 
-          <!-- Card 2: COMMERCIAL -->
+          <!-- 2. Dwarka Square (Comm+Resi — Ongoing 3D Walkthrough) -->
           <article class="project-card">
-            <div class="project-card-link">
+            <a href="projects.html?category=commercial&amp;status=ongoing&amp;project=on-1" class="project-card-link" draggable="false" aria-label="View Dwarka Square in Charoli on Projects page">
               <div class="project-img-box">
-                <img 
-                  src="assets/images/project-commercial.jpg" 
-                  alt="Commercial Architecture — Dream Space Architects" 
-                  class="project-card-img"
-                  loading="lazy"
-                >
+                <video src="DWARKA SQUARE.mp4" autoplay loop muted playsinline preload="metadata" class="project-card-img"></video>
+                <div class="project-card-gradient" aria-hidden="true"></div>
+                <div class="project-category-badge">COMM+RESI • ONGOING</div>
+                <div class="project-info-overlay">
+                  <div class="project-meta-top"><span>CHAROLI, PUNE</span><span>ONGOING</span></div>
+                  <h3 class="project-title">Dwarka Square</h3>
+                  <span class="project-action-link">View Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
+                </div>
+              </div>
+            </a>
+          </article>
+
+          <!-- 3. Santiago Skyland (Residential — Completed) -->
+          <article class="project-card">
+            <a href="projects.html?category=residential&amp;status=completed&amp;project=completed-97" class="project-card-link" draggable="false" aria-label="View Santiago Skyland in Kiwale, Pune on Projects page">
+              <div class="project-img-box">
+                <img src="assets/images/completed/residential-97-santiago-skyland.jpg" alt="Santiago Skyland — Kiwale, Pune | Dream Space Architects" class="project-card-img" loading="lazy" draggable="false">
+                <div class="project-card-gradient" aria-hidden="true"></div>
+                <div class="project-category-badge">RESIDENTIAL</div>
+                <div class="project-info-overlay">
+                  <div class="project-meta-top"><span>KIWALE, PUNE</span><span>3,811.97 SQ. MTR.</span></div>
+                  <h3 class="project-title">Santiago Skyland</h3>
+                  <span class="project-action-link">View Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
+                </div>
+              </div>
+            </a>
+          </article>
+
+          <!-- 4. Commercial Solanki Heights (Commercial — Completed) -->
+          <article class="project-card">
+            <a href="projects.html?category=commercial&amp;status=completed&amp;project=completed-89" class="project-card-link" draggable="false" aria-label="View Commercial Solanki Heights in Rahatani, Pune on Projects page">
+              <div class="project-img-box">
+                <img src="assets/images/completed/commercial-89-commercial-solanki-heights.jpg" alt="Commercial Solanki Heights — Rahatani, Pune | Dream Space Architects" class="project-card-img" loading="lazy" draggable="false">
                 <div class="project-card-gradient" aria-hidden="true"></div>
                 <div class="project-category-badge">COMMERCIAL</div>
-                
                 <div class="project-info-overlay">
-                  <h3 class="project-title">Corporate Towers &amp; Plazas</h3>
+                  <div class="project-meta-top"><span>RAHATANI, PUNE</span><span>1,150.95 SQ. MTR.</span></div>
+                  <h3 class="project-title">Commercial Solanki Heights</h3>
+                  <span class="project-action-link">View Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
                 </div>
               </div>
-            </div>
+            </a>
           </article>
 
-          <!-- Card 3: BUNGALOW -->
+          <!-- 5. Vivek Raut (Bungalow — Completed) -->
           <article class="project-card">
-            <div class="project-card-link">
+            <a href="projects.html?category=bungalow&amp;status=completed&amp;project=completed-96" class="project-card-link" draggable="false" aria-label="View Vivek Raut Bungalow in Nigdi, Pune on Projects page">
               <div class="project-img-box">
-                <img 
-                  src="assets/images/project-bungalow.jpg" 
-                  alt="Bungalows &amp; Luxury Villas — Dream Space Architects" 
-                  class="project-card-img"
-                  loading="lazy"
-                >
+                <img src="assets/images/completed/bungalow-96-vivek-raut.jpg" alt="Vivek Raut Bungalow — Nigdi, Pune | Dream Space Architects" class="project-card-img" loading="lazy" draggable="false">
                 <div class="project-card-gradient" aria-hidden="true"></div>
                 <div class="project-category-badge">BUNGALOW</div>
-                
                 <div class="project-info-overlay">
-                  <h3 class="project-title">Cantilever Luxury Bungalows &amp; Villas</h3>
+                  <div class="project-meta-top"><span>NIGDI, PUNE</span><span>315 SQ. MTR.</span></div>
+                  <h3 class="project-title">Vivek Raut</h3>
+                  <span class="project-action-link">View Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
                 </div>
               </div>
-            </div>
+            </a>
           </article>
 
-          <!-- Card 4: LANDSCAPE -->
+          <!-- 6. Omkar Doke - MSR Capital (Interior — Completed) -->
           <article class="project-card">
-            <div class="project-card-link">
+            <a href="projects.html?category=interior&amp;status=completed&amp;project=completed-85" class="project-card-link" draggable="false" aria-label="View Omkar Doke - MSR Capital in Pimpri, Pune on Projects page">
               <div class="project-img-box">
-                <img 
-                  src="assets/images/project-landscape.jpg" 
-                  alt="Landscape Architecture — Dream Space Architects" 
-                  class="project-card-img"
-                  loading="lazy"
-                >
+                <img src="assets/images/completed/interior-85-omkar-doke-msr-capital.jpg" alt="Omkar Doke - MSR Capital — Pimpri, Pune | Dream Space Architects" class="project-card-img" loading="lazy" draggable="false">
                 <div class="project-card-gradient" aria-hidden="true"></div>
-                <div class="project-category-badge">LANDSCAPE</div>
-                
+                <div class="project-category-badge">INTERIOR</div>
                 <div class="project-info-overlay">
-                  <h3 class="project-title">Eco-Promenades &amp; Courtyards</h3>
+                  <div class="project-meta-top"><span>PIMPRI, PUNE</span><span>2,137.64 SQ. MTR.</span></div>
+                  <h3 class="project-title">Omkar Doke - MSR Capital</h3>
+                  <span class="project-action-link">View Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
                 </div>
               </div>
-            </div>
+            </a>
           </article>
 
-          <!-- Card 5: INDUSTRIAL SHADES -->
+          <!-- 7. Shama Estate (Residential — Ongoing 3D Walkthrough) -->
           <article class="project-card">
-            <div class="project-card-link">
+            <a href="projects.html?category=residential&amp;status=ongoing&amp;project=on-3" class="project-card-link" draggable="false" aria-label="View Shama Estate in Chowisawadi on Projects page">
               <div class="project-img-box">
-                <img 
-                  src="Modern Industrial Warehouse Exterior.jpg" 
-                  alt="Industrial Shades &amp; Warehousing — Dream Space Architects" 
-                  class="project-card-img"
-                  loading="lazy"
-                >
+                <video src="Shama Estate.mp4" autoplay loop muted playsinline preload="metadata" class="project-card-img"></video>
                 <div class="project-card-gradient" aria-hidden="true"></div>
-                <div class="project-category-badge">INDUSTRIAL SHADES</div>
-                
+                <div class="project-category-badge">RESIDENTIAL • ONGOING</div>
                 <div class="project-info-overlay">
-                  <h3 class="project-title">Industrial Shades &amp; Warehouse Infrastructure</h3>
+                  <div class="project-meta-top"><span>CHOWISAWADI, PUNE</span><span>ONGOING</span></div>
+                  <h3 class="project-title">Shama Estate</h3>
+                  <span class="project-action-link">View Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
                 </div>
               </div>
-            </div>
+            </a>
+          </article>
+
+          <!-- 8. Santosh Karnavat - Hospital (Commercial — Completed) -->
+          <article class="project-card">
+            <a href="projects.html?category=commercial&amp;status=completed&amp;project=completed-99" class="project-card-link" draggable="false" aria-label="View Santosh Karnavat - Hospital in Kiwale, Pune on Projects page">
+              <div class="project-img-box">
+                <img src="assets/images/completed/commercial-99-santosh-karnavat-hospital.jpg" alt="Santosh Karnavat - Hospital — Kiwale, Pune | Dream Space Architects" class="project-card-img" loading="lazy" draggable="false">
+                <div class="project-card-gradient" aria-hidden="true"></div>
+                <div class="project-category-badge">COMMERCIAL</div>
+                <div class="project-info-overlay">
+                  <div class="project-meta-top"><span>KIWALE, PUNE</span><span>966.48 SQ. MTR.</span></div>
+                  <h3 class="project-title">Santosh Karnavat - Hospital</h3>
+                  <span class="project-action-link">View Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
+                </div>
+              </div>
+            </a>
+          </article>
+
+          <!-- 9. Vilas Patil (Bungalow — Completed) -->
+          <article class="project-card">
+            <a href="projects.html?category=bungalow&amp;status=completed&amp;project=completed-86" class="project-card-link" draggable="false" aria-label="View Vilas Patil Bungalow in Ravet, Pune on Projects page">
+              <div class="project-img-box">
+                <img src="assets/images/completed/bungalow-86-vilas-patil.jpg" alt="Vilas Patil Bungalow — Ravet, Pune | Dream Space Architects" class="project-card-img" loading="lazy" draggable="false">
+                <div class="project-card-gradient" aria-hidden="true"></div>
+                <div class="project-category-badge">BUNGALOW</div>
+                <div class="project-info-overlay">
+                  <div class="project-meta-top"><span>RAVET, PUNE</span><span>297 SQ. MTR.</span></div>
+                  <h3 class="project-title">Vilas Patil</h3>
+                  <span class="project-action-link">View Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
+                </div>
+              </div>
+            </a>
+          </article>
+
+          <!-- 10. Giritirth Interior (Interior — Completed) -->
+          <article class="project-card">
+            <a href="projects.html?category=interior&amp;status=completed&amp;project=completed-80" class="project-card-link" draggable="false" aria-label="View Giritirth Interior in Ravet, Pune on Projects page">
+              <div class="project-img-box">
+                <img src="assets/images/completed/interior-80-giritirth-interior.jpg" alt="Giritirth Interior — Ravet, Pune | Dream Space Architects" class="project-card-img" loading="lazy" draggable="false">
+                <div class="project-card-gradient" aria-hidden="true"></div>
+                <div class="project-category-badge">INTERIOR</div>
+                <div class="project-info-overlay">
+                  <div class="project-meta-top"><span>RAVET, PUNE</span><span>794.37 SQ. MTR.</span></div>
+                  <h3 class="project-title">Giritirth Interior</h3>
+                  <span class="project-action-link">View Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
+                </div>
+              </div>
+            </a>
+          </article>
+
+          <!-- 11. Sitai - Kamalraj Properties (Comm+Resi — Ongoing 3D Walkthrough) -->
+          <article class="project-card">
+            <a href="projects.html?category=commercial&amp;status=ongoing&amp;project=on-5" class="project-card-link" draggable="false" aria-label="View Sitai - Kamalraj Properties in Dudulgaon on Projects page">
+              <div class="project-img-box">
+                <video src="Sitai-Kamalraj.mp4" autoplay loop muted playsinline preload="metadata" class="project-card-img"></video>
+                <div class="project-card-gradient" aria-hidden="true"></div>
+                <div class="project-category-badge">COMM+RESI • ONGOING</div>
+                <div class="project-info-overlay">
+                  <div class="project-meta-top"><span>DUDULGAON, PUNE</span><span>ONGOING</span></div>
+                  <h3 class="project-title">Sitai - Kamalraj Properties</h3>
+                  <span class="project-action-link">View Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
+                </div>
+              </div>
+            </a>
+          </article>
+
+          <!-- 12. Chakan Industrial Logistics Facility (Industrial — Completed) -->
+          <article class="project-card">
+            <a href="projects.html?category=industrial&amp;status=completed&amp;project=completed-ind-1" class="project-card-link" draggable="false" aria-label="View Chakan Industrial Logistics Facility in Chakan MIDC, Pune on Projects page">
+              <div class="project-img-box">
+                <img src="Modern Industrial Warehouse Exterior.jpg" alt="Chakan Industrial Logistics Facility — Chakan MIDC, Pune | Dream Space Architects" class="project-card-img" loading="lazy" draggable="false">
+                <div class="project-card-gradient" aria-hidden="true"></div>
+                <div class="project-category-badge">INDUSTRIAL</div>
+                <div class="project-info-overlay">
+                  <div class="project-meta-top"><span>CHAKAN MIDC, PUNE</span><span>8,400 SQ. MTR.</span></div>
+                  <h3 class="project-title">Chakan Industrial Logistics Facility</h3>
+                  <span class="project-action-link">View Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
+                </div>
+              </div>
+            </a>
           </article>
 
         </div>
@@ -1044,7 +1142,7 @@
           </div>
 
           <div class="insights-header-right">
-            <a href="#insights" class="insights-cta-btn">
+            <a href="blogs.html" class="insights-cta-btn">
               <span>EXPLORE ALL INSIGHTS</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                 <line x1="7" y1="17" x2="17" y2="7"></line>
@@ -1054,22 +1152,22 @@
           </div>
         </div>
 
-        <!-- 3-Column Article Cards Grid -->
+        <!-- 3-Column Article Cards Grid (Exact Real Blogs Interlinked with blogs.html) -->
         <div class="insights-cards-grid">
           
-          <!-- Article 1: ARCHITECTURE -->
+          <!-- Article 1: THEORY & CRAFT (blog-17) -->
           <article class="insight-card">
-            <div class="insight-card-inner">
+            <a href="blogs.html?blog=17#publications-grid" class="insight-card-inner" aria-label="Read Architecture: A Powerful Art of Space Planning on Blogs page">
               <div class="insight-img-frame">
                 <img 
-                  src="assets/images/blog-1-architecture.jpg" 
-                  alt="Beyond Aesthetics: The Role of Architecture in Everyday Living" 
+                  src="assets/images/blogs/blog-17.jpg" 
+                  alt="Architecture: A Powerful Art of Space Planning" 
                   class="insight-card-img"
                   loading="lazy"
                 >
                 <div class="insight-tag-pill">
                   <span class="tag-dot dot-purple"></span>
-                  <span class="tag-label">ARCHITECTURE</span>
+                  <span class="tag-label">THEORY &amp; CRAFT</span>
                 </div>
               </div>
 
@@ -1077,13 +1175,13 @@
                 <div class="insight-meta">
                   <span class="insight-read-time">5 MIN READ</span>
                   <span class="meta-separator">•</span>
-                  <span class="insight-date">APR 2026</span>
+                  <span class="insight-date">SEP 21, 2024</span>
                 </div>
                 <h3 class="insight-title">
-                  Beyond Aesthetics: The Role of Architecture in Everyday Living
+                  Architecture: A Powerful Art of Space Planning
                 </h3>
                 <p class="insight-summary">
-                  How spatial proportion, daylighting, and ergonomic layouts unconsciously elevate wellness and everyday human vitality.
+                  Architecture is where engineering rigor meets emotional resonance. Discover how minimizing wasted circulation areas creates functional efficiency without sacrificing grandeur.
                 </p>
                 <div class="insight-read-more">
                   <span>Read Article</span>
@@ -1093,16 +1191,16 @@
                   </svg>
                 </div>
               </div>
-            </div>
+            </a>
           </article>
 
-          <!-- Article 2: SUSTAINABILITY -->
+          <!-- Article 2: SUSTAINABILITY (blog-23) -->
           <article class="insight-card">
-            <div class="insight-card-inner">
+            <a href="blogs.html?blog=23#publications-grid" class="insight-card-inner" aria-label="Read The Power of WELL Certification in Modern Workplaces on Blogs page">
               <div class="insight-img-frame">
                 <img 
-                  src="assets/images/blog-2-sustainability.jpg" 
-                  alt="Building for Tomorrow: Materials That Make Architecture More Sustainable" 
+                  src="assets/images/blogs/blog-23.jpg" 
+                  alt="The Power of WELL Certification in Modern Workplaces" 
                   class="insight-card-img"
                   loading="lazy"
                 >
@@ -1114,15 +1212,15 @@
 
               <div class="insight-content-block">
                 <div class="insight-meta">
-                  <span class="insight-read-time">6 MIN READ</span>
+                  <span class="insight-read-time">5 MIN READ</span>
                   <span class="meta-separator">•</span>
-                  <span class="insight-date">MAR 2026</span>
+                  <span class="insight-date">AUG 15, 2024</span>
                 </div>
                 <h3 class="insight-title">
-                  Building for Tomorrow: Materials That Make Architecture More Sustainable
+                  The Power of WELL Certification in Modern Workplaces
                 </h3>
                 <p class="insight-summary">
-                  Examining low-carbon embodied materials, passive thermal mass, and circular timber systems shaping resilient habitats.
+                  How WELL Building Standard compliance boosts employee productivity, mental clarity, and wellness through certified indoor air purification, circadian lighting, and active design.
                 </p>
                 <div class="insight-read-more">
                   <span>Read Article</span>
@@ -1132,22 +1230,22 @@
                   </svg>
                 </div>
               </div>
-            </div>
+            </a>
           </article>
 
-          <!-- Article 3: TECHNOLOGY -->
+          <!-- Article 3: TECH & BIM (blog-25) -->
           <article class="insight-card">
-            <div class="insight-card-inner">
+            <a href="blogs.html?blog=25#publications-grid" class="insight-card-inner" aria-label="Read Revolutionizing Architectural Design with Virtual Reality on Blogs page">
               <div class="insight-img-frame">
                 <img 
-                  src="assets/images/blog-3-technology.jpg" 
-                  alt="AI in Architecture: Transforming the Way We Design Spaces" 
+                  src="assets/images/blogs/blog-25.jpg" 
+                  alt="Revolutionizing Architectural Design with Virtual Reality" 
                   class="insight-card-img"
                   loading="lazy"
                 >
                 <div class="insight-tag-pill">
                   <span class="tag-dot dot-blue"></span>
-                  <span class="tag-label">TECHNOLOGY</span>
+                  <span class="tag-label">TECH &amp; BIM</span>
                 </div>
               </div>
 
@@ -1155,13 +1253,13 @@
                 <div class="insight-meta">
                   <span class="insight-read-time">4 MIN READ</span>
                   <span class="meta-separator">•</span>
-                  <span class="insight-date">FEB 2026</span>
+                  <span class="insight-date">JUL 31, 2024</span>
                 </div>
                 <h3 class="insight-title">
-                  AI in Architecture: Transforming the Way We Design Spaces
+                  Revolutionizing Architectural Design with Virtual Reality
                 </h3>
                 <p class="insight-summary">
-                  From generative structural topologies to environmental microclimate simulations: the computational future of DSA studios.
+                  Virtual reality is reshaping client presentations and clash detection. Step inside photorealistic 1:1 scale digital twins of buildings before the first foundation pile is driven.
                 </p>
                 <div class="insight-read-more">
                   <span>Read Article</span>
@@ -1171,7 +1269,7 @@
                   </svg>
                 </div>
               </div>
-            </div>
+            </a>
           </article>
 
         </div>
@@ -1322,7 +1420,7 @@
             <h2 class="cta-banner-eyebrow">Let's stay connected!</h2>
             <p class="cta-banner-title">Contact us and let's start a<br>conversation today.</p>
             
-            <form class="cta-banner-form" id="ctaConnectedForm" novalidate>
+            <form class="cta-banner-form" id="ctaConnectedForm" action="https://formsubmit.co/Info@dsarch.in" method="POST" novalidate>
               <div class="cta-banner-form-row">
                 <!-- Field 1: Name (Mandatory) -->
                 <div class="cta-banner-field-group">
@@ -1464,6 +1562,6 @@
   </footer>
 
   <!-- Main JavaScript File -->
-  <script src="assets/js/main.js?v=2.1"></script>
+  <script src="assets/js/main.js?v=2.13"></script>
 </body>
 </html>

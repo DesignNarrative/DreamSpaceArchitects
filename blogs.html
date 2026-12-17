@@ -15,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
   <!-- Primary Styling -->
-  <link rel="stylesheet" href="assets/css/style.css?v=2.1">
+  <link rel="stylesheet" href="assets/css/style.css?v=2.10">
   <!-- Exact DSArch Logo Buffering Preloader Style (Critical Inline CSS for 0ms Live Display) -->
   <style id="dsarch-preloader-css">
     .loader_div {
@@ -843,7 +843,7 @@
   </footer>
 
   <!-- Master JavaScript Logic -->
-  <script src="assets/js/main.js?v=2.1"></script>
+  <script src="assets/js/main.js?v=2.13"></script>
 
   <!-- Interactive Arc Wheel Carousel & Article Filter Logic -->
   <script>
@@ -1021,6 +1021,35 @@
           });
         });
       });
+
+      // Deep-link support from Home page Insights cards (?blog=17 / ?category=theory)
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const qBlog = (params.get('blog') || '').trim();
+        const qCat = (params.get('category') || '').toLowerCase().trim();
+
+        if (qCat) {
+          const matchingFilterBtn = Array.from(filterBtns).find(b => b.getAttribute('data-filter') === qCat);
+          if (matchingFilterBtn) matchingFilterBtn.click();
+        }
+
+        if (qBlog) {
+          const targetArticle = Array.from(articleCards).find(c => (c.getAttribute('href') || '').endsWith('/' + qBlog));
+          if (targetArticle) {
+            targetArticle.style.borderColor = '#ea580c';
+            targetArticle.style.boxShadow = '0 0 0 3px rgba(234, 88, 12, 0.28), 0 24px 48px -12px rgba(234, 88, 12, 0.25)';
+            setTimeout(() => {
+              targetArticle.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 350);
+          } else {
+            const targetArcIdx = cards.findIndex(c => (c.getAttribute('href') || '').endsWith('/' + qBlog));
+            if (targetArcIdx >= 0) {
+              curIndex = targetArcIdx;
+              updateWheel();
+            }
+          }
+        }
+      } catch (err) {}
 
     });
   </script>

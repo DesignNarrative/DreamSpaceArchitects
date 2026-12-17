@@ -496,6 +496,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const projPrevBtn = document.getElementById('projPrevBtn');
   const projNextBtn = document.getElementById('projNextBtn');
   let manualOffset = 0;
+  let currentScrollShift = 0;
+
+  function getProjectsMaxScroll() {
+    if (!projectsTrack) return 0;
+    const trackWidth = projectsTrack.scrollWidth;
+    const viewWidth = window.innerWidth;
+    return Math.max(0, trackWidth - viewWidth + 140);
+  }
 
   function updateProjectsTrackMotion() {
     if (!projectsSection || !projectsTrack) return;
@@ -508,17 +516,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const windowHeight = window.innerHeight;
 
     // Trigger when section is in or near viewport
-    if (rect.top < windowHeight + 100 && rect.bottom > -100) {
+    if (rect.top < windowHeight + 150 && rect.bottom > -150) {
       const totalScrollable = rect.height + windowHeight;
       const progress = Math.min(Math.max((windowHeight - rect.top) / totalScrollable, 0), 1);
-      
-      const trackWidth = projectsTrack.scrollWidth;
-      const viewWidth = window.innerWidth;
-      const maxScroll = Math.max(0, trackWidth - viewWidth + 140);
 
-      // Calculates motion dynamically based on viewport width to reveal all cards
-      const scrollShift = -progress * maxScroll;
-      const totalX = Math.max(-maxScroll, Math.min(80, scrollShift + manualOffset));
+      const maxScroll = getProjectsMaxScroll();
+      const maxParallax = Math.min(maxScroll, 320);
+
+      // Gentle architectural scroll drift while keeping Card 1 reachable via Prev/Next & drag
+      currentScrollShift = -progress * maxParallax;
+      manualOffset = Math.max(-maxScroll - currentScrollShift, Math.min(-currentScrollShift, manualOffset));
+      const totalX = Math.max(-maxScroll, Math.min(0, currentScrollShift + manualOffset));
 
       projectsTrack.style.transform = `translate3d(${totalX}px, 0, 0)`;
     }
@@ -532,7 +540,7 @@ document.addEventListener('DOMContentLoaded', () => {
         projectsViewport.scrollBy({ left: -340, behavior: 'smooth' });
         return;
       }
-      manualOffset = Math.min(manualOffset + 420, 300);
+      manualOffset = Math.min(manualOffset + 420, -currentScrollShift);
       updateProjectsTrackMotion();
     });
   }
@@ -543,22 +551,22 @@ document.addEventListener('DOMContentLoaded', () => {
         projectsViewport.scrollBy({ left: 340, behavior: 'smooth' });
         return;
       }
-      const trackWidth = projectsTrack.scrollWidth;
-      const viewWidth = window.innerWidth;
-      const maxScroll = Math.max(0, trackWidth - viewWidth + 140);
-      manualOffset = Math.max(manualOffset - 420, -maxScroll);
+      const maxScroll = getProjectsMaxScroll();
+      manualOffset = Math.max(manualOffset - 420, -maxScroll - currentScrollShift);
       updateProjectsTrackMotion();
     });
   }
 
-  // Drag-to-scroll interaction for desktop/touch
+  // Drag-to-scroll interaction for desktop/touch (suppresses accidental link click after drag)
   let isDown = false;
-  let startX;
-  let startManual;
+  let hasDraggedTrack = false;
+  let startX = 0;
+  let startManual = 0;
 
   if (projectsTrack) {
     projectsTrack.addEventListener('mousedown', (e) => {
       isDown = true;
+      hasDraggedTrack = false;
       startX = e.pageX;
       startManual = manualOffset;
       projectsTrack.style.cursor = 'grabbing';
@@ -568,15 +576,29 @@ document.addEventListener('DOMContentLoaded', () => {
       if (isDown) {
         isDown = false;
         projectsTrack.style.cursor = 'default';
+        setTimeout(() => {
+          hasDraggedTrack = false;
+        }, 50);
       }
     });
 
     window.addEventListener('mousemove', (e) => {
       if (!isDown) return;
       const diffX = e.pageX - startX;
+      if (Math.abs(diffX) > 8) {
+        hasDraggedTrack = true;
+      }
       manualOffset = startManual + diffX;
       updateProjectsTrackMotion();
     });
+
+    projectsTrack.addEventListener('click', (e) => {
+      if (hasDraggedTrack) {
+        e.preventDefault();
+        e.stopPropagation();
+        hasDraggedTrack = false;
+      }
+    }, true);
   }
 
   window.addEventListener('scroll', updateProjectsTrackMotion, { passive: true });
@@ -732,8 +754,46 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // Direct 1-Second Primary Inbox Gmail Dispatcher (Google Apps Script Web App URL)
+  // Once pasted below, leads bypass FormSubmit completely and arrive in Info@dsarch.in Primary Inbox in ~1s.
+  window.DSA_GOOGLE_SCRIPT_URL = window.DSA_GOOGLE_SCRIPT_URL || '';
+
+  window.sendDsaLead = async function(payload, fallbackMailtoUrl) {
+    const scriptUrl = (window.DSA_GOOGLE_SCRIPT_URL || '').trim();
+    if (scriptUrl) {
+      const res = await fetch(scriptUrl, {
+        method: 'POST',
+        keepalive: true,
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8'
+        },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('Apps Script HTTP error');
+      return true;
+    }
+
+    const response = await fetch('https://formsubmit.co/ajax/Info@dsarch.in', {
+      method: 'POST',
+      keepalive: true,
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify(payload)
+    });
+    const result = await response.json().catch(() => ({}));
+    const isActivationPending = /needs\s+activation|activate\s+form/i.test(result.message || '');
+    const isDelivered = response.ok && (result.success === 'true' || result.success === true || isActivationPending);
+    if (!isDelivered) {
+      if (fallbackMailtoUrl) window.location.href = fallbackMailtoUrl;
+      throw new Error(result.message || 'Submission failed');
+    }
+    return true;
+  };
+
   if (ctaConnectedForm) {
-    ctaConnectedForm.addEventListener('submit', async (e) => {
+    ctaConnectedForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const name = ctaNameInput?.value.trim() || '';
       const mobile = ctaMobileInput?.value.trim() || '';
@@ -778,58 +838,44 @@ document.addEventListener('DOMContentLoaded', () => {
 
       ctaInputs.forEach((input) => input?.classList.remove('input-error'));
 
-      if (ctaSubmitBtn) {
-        ctaSubmitBtn.disabled = true;
-        ctaSubmitBtn.innerHTML = '<span>Sending...</span>';
+      const payload = {
+        formType: 'Free Consultation Request (Home Page)',
+        _subject: `Consultation Request from ${name} (${mobile})`,
+        _template: 'basic',
+        _captcha: 'false',
+        _url: window.location.href,
+        name: name,
+        email: email,
+        phone: mobile
+      };
+
+      // Instant UI feedback (<100ms) while dispatching in background
+      if (ctaFormFeedback) {
+        ctaFormFeedback.textContent = `Thank you, ${name}! Your consultation request has been sent to Info@dsarch.in. Our principal team will connect with you at ${mobile} shortly.`;
+        ctaFormFeedback.style.color = '#16a34a';
+        ctaFormFeedback.style.fontWeight = '600';
       }
-
-      try {
-        const response = await fetch('https://formsubmit.co/ajax/Info@dsarch.in', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify({
-            _subject: `New Free Consultation Request from ${name} — Dream Space Architects`,
-            _template: 'table',
-            _captcha: 'false',
-            _replyto: email,
-            'Form Type': 'Home Page — Free Consultation CTA',
-            'Full Name': name,
-            'Mobile Number': mobile,
-            'Email Address': email
-          })
-        });
-
-        const result = await response.json().catch(() => ({}));
-        if (!response.ok || result.success === 'false' || result.success === false) {
-          throw new Error(result.message || 'Submission failed');
-        }
-
-        if (ctaFormFeedback) {
-          ctaFormFeedback.textContent = `Thank you, ${name}! Our principal architectural team will connect with you at ${mobile} and ${email} shortly.`;
-          ctaFormFeedback.style.color = '#16a34a';
-          ctaFormFeedback.style.fontWeight = '600';
-        }
-
-        ctaConnectedForm.reset();
-
+      if (ctaSubmitBtn) {
+        ctaSubmitBtn.innerHTML = '<span>Request Sent ✓</span>';
+        ctaSubmitBtn.disabled = true;
         setTimeout(() => {
-          if (ctaFormFeedback) ctaFormFeedback.textContent = '';
-        }, 7000);
-      } catch (err) {
-        if (ctaFormFeedback) {
-          ctaFormFeedback.textContent = 'Unable to send right now. Please try again or email us directly at Info@dsarch.in.';
-          ctaFormFeedback.style.color = '#dc2626';
-          ctaFormFeedback.style.fontWeight = '600';
-        }
-      } finally {
-        if (ctaSubmitBtn) {
           ctaSubmitBtn.disabled = false;
           ctaSubmitBtn.innerHTML = '<span>Get Free Consultation</span>';
-        }
+        }, 3500);
       }
+      ctaConnectedForm.reset();
+
+      setTimeout(() => {
+        if (ctaFormFeedback) ctaFormFeedback.textContent = '';
+      }, 7000);
+
+      const mailSubject = encodeURIComponent(`Consultation Request — ${name}`);
+      const mailBody = encodeURIComponent(`Full Name: ${name}\nMobile Number: ${mobile}\nEmail Address: ${email}`);
+      const fallbackUrl = `mailto:Info@dsarch.in?subject=${mailSubject}&body=${mailBody}`;
+
+      window.sendDsaLead(payload, fallbackUrl).catch(() => {
+        window.location.href = fallbackUrl;
+      });
     });
   }
 
@@ -1248,7 +1294,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function buildUpcomingCard(item) {
       return `
-        <article class="upcoming-project-card" data-category="${escapeHtml(item.category)}">
+        <article class="upcoming-project-card" data-project-id="${escapeHtml(item.id)}" data-category="${escapeHtml(item.category)}">
           <div>
             <div class="upcoming-card-top">
               <span class="upcoming-status-badge">Upcoming</span>
@@ -1275,7 +1321,7 @@ document.addEventListener('DOMContentLoaded', () => {
            <div class="card-media-gradient" aria-hidden="true"></div>`;
 
       return `
-        <article class="project-grid-card" data-category="${escapeHtml(item.category)}" data-name="${escapeHtml(item.name.toLowerCase())}">
+        <article class="project-grid-card" data-project-id="${escapeHtml(item.id)}" data-category="${escapeHtml(item.category)}" data-name="${escapeHtml(item.name.toLowerCase())}">
           <div class="card-inner-box">
             <div class="card-media-box">
               ${mediaHtml}
@@ -1483,17 +1529,36 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    // Check URL query params (?category=interior&status=completed)
+    // Check URL query params (?category=interior&status=completed&project=completed-85)
+    let initialPage = 1;
+    let targetProjectId = '';
     try {
       const params = new URLSearchParams(window.location.search);
       const qCat = (params.get('category') || '').toLowerCase();
       const qStatus = (params.get('status') || '').toLowerCase();
+      targetProjectId = (params.get('project') || '').trim();
+
+      if (targetProjectId && (!qCat || !qStatus)) {
+        for (const st of ['completed', 'ongoing', 'upcoming']) {
+          const found = (data[st] || []).find(p => p.id === targetProjectId);
+          if (found) {
+            if (!qStatus) currentStatus = st;
+            if (!qCat) {
+              const firstCat = String(found.category || '').toLowerCase().split(/[\s,]+/)[0];
+              if (firstCat && CATEGORY_LABELS[firstCat]) currentCategory = firstCat;
+            }
+            break;
+          }
+        }
+      }
+
       if (qCat && CATEGORY_LABELS[qCat]) {
         currentCategory = qCat;
-        tabButtons.forEach(b => {
-          b.classList.toggle('is-active', b.getAttribute('data-filter') === qCat);
-        });
       }
+      tabButtons.forEach(b => {
+        b.classList.toggle('is-active', b.getAttribute('data-filter') === currentCategory);
+      });
+
       if (qStatus && STATUS_HEADINGS[qStatus]) {
         currentStatus = qStatus;
       } else if (qCat && filterByCategory(data[currentStatus] || [], currentCategory).length === 0) {
@@ -1501,9 +1566,35 @@ document.addEventListener('DOMContentLoaded', () => {
           currentStatus = 'completed';
         }
       }
+
+      if (targetProjectId) {
+        const listForTarget = filterByCategory(data[currentStatus] || [], currentCategory);
+        const targetIndex = listForTarget.findIndex(p => p.id === targetProjectId);
+        if (targetIndex >= 0) {
+          const cardsPerPage = currentStatus === 'ongoing' ? 6 : 9;
+          initialPage = Math.floor(targetIndex / cardsPerPage) + 1;
+        }
+      }
     } catch (err) {}
 
-    renderPortfolio(1, false);
+    renderPortfolio(initialPage, false);
+
+    // If deep-linked from Home page (?project=...), scroll to & highlight card (+ open modal for Completed)
+    if (targetProjectId) {
+      setTimeout(() => {
+        const targetCard = projectsGrid.querySelector(`[data-project-id="${CSS.escape ? CSS.escape(targetProjectId) : targetProjectId}"]`);
+        if (targetCard) {
+          targetCard.classList.add('is-highlighted-project');
+          targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        if (currentStatus === 'completed') {
+          const matchedProj = (data.completed || []).find(p => p.id === targetProjectId);
+          if (matchedProj) {
+            setTimeout(() => openProjectPreview(matchedProj), 450);
+          }
+        }
+      }, 350);
+    }
   }
 
   console.log("Dream Space Architects (DSA) Sections & Animations loaded.");

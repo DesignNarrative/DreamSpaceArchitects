@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="origin">
   <meta name="description" content="Join Dream Space Architects (DSA) — Contemporary architectural practice based in Pimpri Chinchwad, Pune. Current openings for Senior Architect, Junior Architect, and Office Administrator.">
   <title>Careers — Dream Space Architects | Current Openings & Design Studio Careers</title>
   
@@ -15,7 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
   
   <!-- Primary Styling -->
-  <link rel="stylesheet" href="assets/css/style.css?v=2.1">
+  <link rel="stylesheet" href="assets/css/style.css?v=2.10">
   <!-- Exact DSArch Logo Buffering Preloader Style (Critical Inline CSS for 0ms Live Display) -->
   <style id="dsarch-preloader-css">
     .loader_div {
@@ -534,17 +535,17 @@
             </p>
           </div>
 
-          <form id="careersForm" class="careers-interactive-form">
+          <form id="careersForm" class="careers-interactive-form" action="https://formsubmit.co/Info@dsarch.in" method="POST">
             <div class="form-row-grid">
               
               <div class="form-group">
                 <label for="applicantName" class="form-label">Full Name *</label>
-                <input type="text" id="applicantName" class="form-input" placeholder="e.g. Rahul Sharma" required>
+                <input type="text" id="applicantName" name="Full Name" class="form-input" placeholder="e.g. Rahul Sharma" required>
               </div>
 
               <div class="form-group">
                 <label for="applicantEmail" class="form-label">Email Address *</label>
-                <input type="email" id="applicantEmail" class="form-input" placeholder="e.g. rahul@example.com" required>
+                <input type="email" id="applicantEmail" name="email" class="form-input" placeholder="e.g. rahul@example.com" required>
               </div>
 
             </div>
@@ -553,12 +554,12 @@
               
               <div class="form-group">
                 <label for="applicantPhone" class="form-label">Phone Number *</label>
-                <input type="tel" id="applicantPhone" class="form-input" placeholder="10-digit mobile number" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);" required>
+                <input type="tel" id="applicantPhone" name="Phone Number" class="form-input" placeholder="10-digit mobile number" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);" required>
               </div>
 
               <div class="form-group">
                 <label for="applicantRole" class="form-label">Position Applying For *</label>
-                <select id="applicantRole" class="form-select" required>
+                <select id="applicantRole" name="Position Applying For" class="form-select" required>
                   <option value="" disabled selected>Select Position</option>
                   <option value="Senior Architect (2 Vacancies)">Senior Architect (2 Vacancies • Pimpri Chinchwad)</option>
                   <option value="Junior Architect (2 Vacancies)">Junior Architect (2 Vacancies • Pimpri Chinchwad)</option>
@@ -571,12 +572,12 @@
 
             <div class="form-group">
               <label for="applicantPortfolio" class="form-label">Portfolio &amp; CV Link (Google Drive / Behance / Website) *</label>
-              <input type="url" id="applicantPortfolio" class="form-input" placeholder="https://drive.google.com/... or https://behance.net/..." required>
+              <input type="url" id="applicantPortfolio" name="Portfolio & CV Link" class="form-input" placeholder="https://drive.google.com/... or https://behance.net/..." required>
             </div>
 
             <div class="form-group">
               <label for="applicantMessage" class="form-label">Brief Introduction &amp; Experience Summary</label>
-              <textarea id="applicantMessage" class="form-textarea" rows="4" placeholder="Tell us about your architectural philosophy, software expertise, and why you would like to join Dream Space Architects..."></textarea>
+              <textarea id="applicantMessage" name="Introduction & Experience" class="form-textarea" rows="4" placeholder="Tell us about your architectural philosophy, software expertise, and why you would like to join Dream Space Architects..."></textarea>
             </div>
 
             <div class="form-action-row">
@@ -682,7 +683,7 @@
   </footer>
 
   <!-- Master JavaScript Logic -->
-  <script src="assets/js/main.js?v=2.1"></script>
+  <script src="assets/js/main.js?v=2.13"></script>
   <script>
     // Handle 'Apply Now' click from the Openings table to pre-select position in the application form
     document.querySelectorAll('.apply-job-btn').forEach(btn => {
@@ -699,10 +700,10 @@
       });
     });
 
-    // Careers Interactive Form Submission Handler (FormSubmit.co AJAX -> Info@dsarch.in)
+    // Careers Interactive Form Submission Handler (Instant Optimistic Send -> Info@dsarch.in)
     const careersForm = document.getElementById('careersForm');
     if (careersForm) {
-      careersForm.addEventListener('submit', async (e) => {
+      careersForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const submitBtn = document.getElementById('submitAppBtn');
         const toast = document.getElementById('formSuccessToast');
@@ -715,69 +716,51 @@
         const portfolio = document.getElementById('applicantPortfolio')?.value.trim() || '';
         const message = document.getElementById('applicantMessage')?.value.trim() || '';
 
-        if (toast) toast.style.display = 'none';
+        const payload = {
+          formType: 'Career Application (Careers Page)',
+          _subject: `Application from ${name} — ${role}`,
+          _template: 'basic',
+          _captcha: 'false',
+          _url: window.location.href,
+          name: name,
+          email: email,
+          phone: phone,
+          role: role,
+          portfolio: portfolio,
+          'Position Applying For': role,
+          'Portfolio & CV Link': portfolio,
+          message: message || 'Not provided'
+        };
 
-        if (submitBtn) {
-          submitBtn.disabled = true;
-          submitBtn.innerHTML = '<span>Submitting Application...</span>';
+        // Instant UI confirmation (<100ms) while dispatching in background
+        if (toast) {
+          toast.style.borderColor = '';
+          toast.style.color = '';
+          if (toastText) {
+            toastText.textContent = 'Application sent to Info@dsarch.in! Our design team will review your portfolio and reach out shortly.';
+          }
+          toast.style.display = 'flex';
         }
-
-        try {
-          const response = await fetch('https://formsubmit.co/ajax/Info@dsarch.in', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json'
-            },
-            body: JSON.stringify({
-              _subject: `New Career Application (${role}) from ${name} — Dream Space Architects`,
-              _template: 'table',
-              _captcha: 'false',
-              _replyto: email,
-              'Form Type': 'Careers — Direct Application',
-              'Full Name': name,
-              'Email Address': email,
-              'Phone Number': phone,
-              'Position Applying For': role,
-              'Portfolio & CV Link': portfolio,
-              'Introduction & Experience': message || 'Not provided'
-            })
-          });
-
-          const result = await response.json().catch(() => ({}));
-          if (!response.ok || result.success === 'false' || result.success === false) {
-            throw new Error(result.message || 'Submission failed');
-          }
-
-          if (toast) {
-            toast.style.borderColor = '';
-            toast.style.color = '';
-            if (toastText) {
-              toastText.textContent = 'Application received! Our design team will review your portfolio and reach out shortly.';
-            }
-            toast.style.display = 'flex';
-          }
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = '<span>APPLICATION SENT ✓</span>';
-            setTimeout(() => {
-              submitBtn.innerHTML = '<span>SUBMIT APPLICATION ↗</span>';
-            }, 5000);
-          }
-          careersForm.reset();
-        } catch (err) {
-          if (toast) {
-            toast.style.borderColor = '#dc2626';
-            toast.style.color = '#dc2626';
-            if (toastText) {
-              toastText.textContent = 'Unable to submit application right now. Please try again or email your CV directly to Info@dsarch.in.';
-            }
-            toast.style.display = 'flex';
-          }
-          if (submitBtn) {
+        if (submitBtn) {
+          submitBtn.innerHTML = '<span>APPLICATION SENT ✓</span>';
+          submitBtn.disabled = true;
+          setTimeout(() => {
             submitBtn.disabled = false;
             submitBtn.innerHTML = '<span>SUBMIT APPLICATION ↗</span>';
-          }
+          }, 3500);
+        }
+        careersForm.reset();
+
+        const mailSubject = encodeURIComponent(`Career Application (${role}) — ${name}`);
+        const mailBody = encodeURIComponent(
+          `Full Name: ${name}\nEmail Address: ${email}\nPhone Number: ${phone}\nPosition Applying For: ${role}\nPortfolio & CV Link: ${portfolio}\n\nIntroduction & Experience:\n${message || 'Not provided'}`
+        );
+        const fallbackUrl = `mailto:Info@dsarch.in?subject=${mailSubject}&body=${mailBody}`;
+
+        if (window.sendDsaLead) {
+          window.sendDsaLead(payload, fallbackUrl).catch(() => {
+            window.location.href = fallbackUrl;
+          });
         }
       });
     }

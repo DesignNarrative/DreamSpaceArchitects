@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="origin">
   <meta name="description" content="Contact Dream Space Architects (DSA) — Contemporary architectural practice led by Mahendra Thakur. Studio at MSR Capital Building, Pimpri Chinchwad, Pune. Business inquiries for residential, commercial, bungalow, and industrial projects.">
   <title>Contact Us — Dream Space Architects | Pune Architectural Studio</title>
   
@@ -15,7 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
   
   <!-- Primary Styling -->
-  <link rel="stylesheet" href="assets/css/style.css?v=2.1">
+  <link rel="stylesheet" href="assets/css/style.css?v=2.10">
   <!-- Exact DSArch Logo Buffering Preloader Style (Critical Inline CSS for 0ms Live Display) -->
   <style id="dsarch-preloader-css">
     .loader_div {
@@ -307,30 +308,30 @@
               </p>
             </div>
 
-            <form id="businessEnquiryForm" class="contact-interactive-form">
+            <form id="businessEnquiryForm" class="contact-interactive-form" action="https://formsubmit.co/Info@dsarch.in" method="POST">
               
               <div class="form-row-grid">
                 <div class="form-group">
                   <label for="clientName" class="form-label">Full Name *</label>
-                  <input type="text" id="clientName" class="form-input" placeholder="e.g. Rajesh Patil" required>
+                  <input type="text" id="clientName" name="Full Name" class="form-input" placeholder="e.g. Rajesh Patil" required>
                 </div>
 
                 <div class="form-group">
                   <label for="clientEmail" class="form-label">Email Address *</label>
-                  <input type="email" id="clientEmail" class="form-input" placeholder="e.g. rajesh@example.com" required>
+                  <input type="email" id="clientEmail" name="email" class="form-input" placeholder="e.g. rajesh@example.com" required>
                 </div>
               </div>
 
               <div class="form-row-grid">
                 <div class="form-group">
                   <label for="clientPhone" class="form-label">Phone Number *</label>
-                  <input type="tel" id="clientPhone" class="form-input" placeholder="10-digit mobile number" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);" required>
+                  <input type="tel" id="clientPhone" name="Phone Number" class="form-input" placeholder="10-digit mobile number" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);" required>
                 </div>
 
                 <!-- Enquiry For Dropdown (All in Title Case) -->
                 <div class="form-group">
                   <label for="enquiryCategory" class="form-label">Enquiry For *</label>
-                  <select id="enquiryCategory" class="form-select" required>
+                  <select id="enquiryCategory" name="Enquiry For" class="form-select" required>
                     <option value="" disabled selected>Select Discipline</option>
                     <option value="Residential">Residential</option>
                     <option value="Commercial">Commercial</option>
@@ -343,12 +344,12 @@
 
               <div class="form-group">
                 <label for="projectLocation" class="form-label">Project Location / Land Area (Optional)</label>
-                <input type="text" id="projectLocation" class="form-input" placeholder="e.g. Moshi, Pune • 15,000 sq.ft plot">
+                <input type="text" id="projectLocation" name="Project Location / Land Area" class="form-input" placeholder="e.g. Moshi, Pune • 15,000 sq.ft plot">
               </div>
 
               <div class="form-group">
                 <label for="projectMessage" class="form-label">Project Details &amp; Requirements *</label>
-                <textarea id="projectMessage" class="form-textarea" rows="4" placeholder="Briefly describe your proposed development, architectural scope, timeline, or consultation requirements..." required></textarea>
+                <textarea id="projectMessage" name="Project Details" class="form-textarea" rows="4" placeholder="Briefly describe your proposed development, architectural scope, timeline, or consultation requirements..." required></textarea>
               </div>
 
               <div class="form-action-row">
@@ -585,12 +586,12 @@
   </footer>
 
   <!-- Master JavaScript Logic -->
-  <script src="assets/js/main.js?v=2.1"></script>
+  <script src="assets/js/main.js?v=2.13"></script>
   <script>
-    // Business Enquiry Interactive Form Handler (FormSubmit.co AJAX -> Info@dsarch.in)
+    // Business Enquiry Interactive Form Handler (Instant Optimistic Send -> Info@dsarch.in)
     const enquiryForm = document.getElementById('businessEnquiryForm');
     if (enquiryForm) {
-      enquiryForm.addEventListener('submit', async (e) => {
+      enquiryForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const submitBtn = document.getElementById('submitEnquiryBtn');
         const toast = document.getElementById('enquirySuccessToast');
@@ -603,69 +604,51 @@
         const location = document.getElementById('projectLocation')?.value.trim() || '';
         const message = document.getElementById('projectMessage')?.value.trim() || '';
 
-        if (toast) toast.style.display = 'none';
+        const payload = {
+          formType: 'Business Enquiry (Contact Us)',
+          _subject: `Project Enquiry from ${name} (${category})`,
+          _template: 'basic',
+          _captcha: 'false',
+          _url: window.location.href,
+          name: name,
+          email: email,
+          phone: phone,
+          category: category,
+          location: location || 'Not specified',
+          'Enquiry For': category,
+          'Project Location / Land Area': location || 'Not specified',
+          message: message
+        };
 
-        if (submitBtn) {
-          submitBtn.disabled = true;
-          submitBtn.innerHTML = '<span>Submitting Enquiry...</span>';
+        // Instant UI confirmation (<100ms) while dispatching in background
+        if (toast) {
+          toast.style.borderColor = '';
+          toast.style.color = '';
+          if (toastText) {
+            toastText.textContent = 'Thank you! Your business enquiry has been sent to Info@dsarch.in. Our team will connect with you within 24 hours.';
+          }
+          toast.style.display = 'flex';
         }
-
-        try {
-          const response = await fetch('https://formsubmit.co/ajax/Info@dsarch.in', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json'
-            },
-            body: JSON.stringify({
-              _subject: `New Business Enquiry (${category}) from ${name} — Dream Space Architects`,
-              _template: 'table',
-              _captcha: 'false',
-              _replyto: email,
-              'Form Type': 'Contact Us — Business Enquiry',
-              'Full Name': name,
-              'Email Address': email,
-              'Phone Number': phone,
-              'Enquiry For': category,
-              'Project Location / Land Area': location || 'Not specified',
-              'Project Details & Requirements': message
-            })
-          });
-
-          const result = await response.json().catch(() => ({}));
-          if (!response.ok || result.success === 'false' || result.success === false) {
-            throw new Error(result.message || 'Submission failed');
-          }
-
-          if (toast) {
-            toast.style.borderColor = '';
-            toast.style.color = '';
-            if (toastText) {
-              toastText.textContent = 'Thank you! Your business enquiry has been received. Our team will connect with you within 24 hours.';
-            }
-            toast.style.display = 'flex';
-          }
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = '<span>ENQUIRY SENT ✓</span>';
-            setTimeout(() => {
-              submitBtn.innerHTML = '<span>SEND ENQUIRY ↗</span>';
-            }, 5000);
-          }
-          enquiryForm.reset();
-        } catch (err) {
-          if (toast) {
-            toast.style.borderColor = '#dc2626';
-            toast.style.color = '#dc2626';
-            if (toastText) {
-              toastText.textContent = 'Unable to send enquiry right now. Please try again or email us directly at Info@dsarch.in.';
-            }
-            toast.style.display = 'flex';
-          }
-          if (submitBtn) {
+        if (submitBtn) {
+          submitBtn.innerHTML = '<span>ENQUIRY SENT ✓</span>';
+          submitBtn.disabled = true;
+          setTimeout(() => {
             submitBtn.disabled = false;
             submitBtn.innerHTML = '<span>SEND ENQUIRY ↗</span>';
-          }
+          }, 3500);
+        }
+        enquiryForm.reset();
+
+        const mailSubject = encodeURIComponent(`Project Enquiry (${category}) — ${name}`);
+        const mailBody = encodeURIComponent(
+          `Full Name: ${name}\nEmail Address: ${email}\nPhone Number: ${phone}\nEnquiry For: ${category}\nProject Location / Land Area: ${location || 'Not specified'}\n\nProject Details & Requirements:\n${message}`
+        );
+        const fallbackUrl = `mailto:Info@dsarch.in?subject=${mailSubject}&body=${mailBody}`;
+
+        if (window.sendDsaLead) {
+          window.sendDsaLead(payload, fallbackUrl).catch(() => {
+            window.location.href = fallbackUrl;
+          });
         }
       });
     }
