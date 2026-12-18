@@ -305,16 +305,39 @@
         <video 
           id="bannerVideo" 
           class="banner-video" 
+          data-desktop-src="Videos/architect%20firms%20in%20Pune.mp4"
+          data-mobile-src="Videos/best%20architects%20in%20Pune.mp4"
           autoplay 
           muted 
           loop 
           playsinline 
           preload="auto"
         >
-          <source src="assets/videos/banner.mp4" type="video/mp4">
-          <source src="gemini_generated_video_d3549791%20%28online-video-cutter.com%29.mp4" type="video/mp4">
+          <source src="Videos/architect%20firms%20in%20Pune.mp4" type="video/mp4">
           Your browser does not support the video tag.
         </video>
+        <script>
+          (function() {
+            var v = document.getElementById('bannerVideo');
+            if (!v) return;
+            var mq = window.matchMedia('(max-width: 768px)');
+            function syncBannerVideo() {
+              var target = mq.matches ? v.getAttribute('data-mobile-src') : v.getAttribute('data-desktop-src');
+              if (target && v.getAttribute('data-active-src') !== target) {
+                v.setAttribute('data-active-src', target);
+                v.src = target;
+                v.load();
+                v.play().catch(function() {});
+              }
+            }
+            syncBannerVideo();
+            if (mq.addEventListener) {
+              mq.addEventListener('change', syncBannerVideo);
+            } else if (mq.addListener) {
+              mq.addListener(syncBannerVideo);
+            }
+          })();
+        </script>
         <div class="video-overlay" aria-hidden="true"></div>
       </div>
     </section>
@@ -439,12 +462,6 @@
               <!-- Sleek Interactive Controls & Scrubber -->
               <div class="process-controls-panel">
                 <div class="process-ctrl-bar">
-                  <button type="button" class="stage-ctrl-btn stage-play-btn" id="btnPlaySequence" aria-label="Auto Play Construction Sequence" title="Auto Play / Pause">
-                    <svg class="play-icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                    <svg class="pause-icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
-                    <span class="btn-text">Play</span>
-                  </button>
-
                   <div class="live-frame-indicator">
                     <span class="live-dot" aria-hidden="true"></span>
                     <span class="frame-counter-text">Stage <strong id="liveFrameNum">01</strong> of 13</span>
@@ -1157,7 +1174,7 @@
           
           <!-- Article 1: THEORY & CRAFT (blog-17) -->
           <article class="insight-card">
-            <a href="blogs.html?blog=17#publications-grid" class="insight-card-inner" aria-label="Read Architecture: A Powerful Art of Space Planning on Blogs page">
+            <a href="blog-details.html" class="insight-card-inner" aria-label="Read Architecture: A Powerful Art of Space Planning on Blogs page">
               <div class="insight-img-frame">
                 <img 
                   src="assets/images/blogs/blog-17.jpg" 
@@ -1196,7 +1213,7 @@
 
           <!-- Article 2: SUSTAINABILITY (blog-23) -->
           <article class="insight-card">
-            <a href="blogs.html?blog=23#publications-grid" class="insight-card-inner" aria-label="Read The Power of WELL Certification in Modern Workplaces on Blogs page">
+            <a href="blog-details.html" class="insight-card-inner" aria-label="Read The Power of WELL Certification in Modern Workplaces on Blogs page">
               <div class="insight-img-frame">
                 <img 
                   src="assets/images/blogs/blog-23.jpg" 
@@ -1235,7 +1252,7 @@
 
           <!-- Article 3: TECH & BIM (blog-25) -->
           <article class="insight-card">
-            <a href="blogs.html?blog=25#publications-grid" class="insight-card-inner" aria-label="Read Revolutionizing Architectural Design with Virtual Reality on Blogs page">
+            <a href="blog-details.html" class="insight-card-inner" aria-label="Read Revolutionizing Architectural Design with Virtual Reality on Blogs page">
               <div class="insight-img-frame">
                 <img 
                   src="assets/images/blogs/blog-25.jpg" 
