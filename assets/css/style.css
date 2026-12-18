@@ -9180,7 +9180,7 @@ button {
   }
 
   .cta-connected-section {
-    padding: 4.25rem 0 2.75rem 0 !important;
+    padding: 3rem 0 2.25rem 0 !important;
   }
 
   .cta-banner-wrapper {
@@ -9191,11 +9191,19 @@ button {
 
   .cta-banner-container {
     min-height: auto !important;
+    height: auto !important;
   }
 
   .cta-banner-content {
+    flex: 0 0 auto !important;
+    width: 100% !important;
     max-width: 100% !important;
+    height: auto !important;
     padding: 0 !important;
+  }
+
+  .cta-form-feedback:empty {
+    display: none !important;
   }
 
   .cta-banner-eyebrow {
