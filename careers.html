@@ -232,7 +232,7 @@
       </div>
       <div class="overlay-quick-contact">
         <a href="tel:+919823555761" class="overlay-phone">+91 98235 55761</a>
-        <a href="mailto:Info@dsarch.in" class="overlay-email">Info@dsarch.in</a>
+        <a href="mailto:info@dsarch.in" class="overlay-email">info@dsarch.in</a>
       </div>
     </div>
   </div>
@@ -299,7 +299,7 @@
 
             <!-- Persuasive Pitch Copy -->
             <p class="careers-desc">
-              Passionate about spatial innovation, sustainable architecture, and structural craft? Dream Space Architects is expanding its core studio in Pimpri Chinchwad, Pune. Send your resume and portfolio to <a href="mailto:Info@dsarch.in" class="hero-email-link">Info@dsarch.in</a> and take the next step in your career.
+              Passionate about spatial innovation, sustainable architecture, and structural craft? Dream Space Architects is expanding its core studio in Pimpri Chinchwad, Pune. Send your resume and portfolio to <a href="mailto:info@dsarch.in" class="hero-email-link">info@dsarch.in</a> and take the next step in your career.
             </p>
 
             <!-- Hero Action Button -->
@@ -531,11 +531,11 @@
             <span class="apply-eyebrow">JOIN OUR COLLECTIVE</span>
             <h2 class="apply-title">Direct Application</h2>
             <p class="apply-desc">
-              Fill out the form below or drop your credentials directly to <a href="mailto:Info@dsarch.in" class="apply-link">Info@dsarch.in</a>.
+              Fill out the form below or drop your credentials directly to <a href="mailto:info@dsarch.in" class="apply-link">info@dsarch.in</a>.
             </p>
           </div>
 
-          <form id="careersForm" class="careers-interactive-form" action="https://formsubmit.co/Info@dsarch.in" method="POST">
+          <form id="careersForm" class="careers-interactive-form" action="#" method="POST">
             <div class="form-row-grid">
               
               <div class="form-group">
@@ -683,7 +683,7 @@
   </footer>
 
   <!-- Master JavaScript Logic -->
-  <script src="assets/js/main.js?v=2.13"></script>
+  <script src="assets/js/main.js?v=2.15"></script>
   <script>
     // Handle 'Apply Now' click from the Openings table to pre-select position in the application form
     document.querySelectorAll('.apply-job-btn').forEach(btn => {
@@ -700,10 +700,10 @@
       });
     });
 
-    // Careers Interactive Form Submission Handler (Instant Optimistic Send -> Info@dsarch.in)
+    // Careers Interactive Form Submission Handler (Direct Backend TLS SMTP -> info@dsarch.in)
     const careersForm = document.getElementById('careersForm');
     if (careersForm) {
-      careersForm.addEventListener('submit', (e) => {
+      careersForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const submitBtn = document.getElementById('submitAppBtn');
         const toast = document.getElementById('formSuccessToast');
@@ -717,50 +717,59 @@
         const message = document.getElementById('applicantMessage')?.value.trim() || '';
 
         const payload = {
-          formType: 'Career Application (Careers Page)',
-          _subject: `Application from ${name} — ${role}`,
-          _template: 'basic',
-          _captcha: 'false',
-          _url: window.location.href,
-          name: name,
-          email: email,
-          phone: phone,
-          role: role,
-          portfolio: portfolio,
-          'Position Applying For': role,
-          'Portfolio & CV Link': portfolio,
-          message: message || 'Not provided'
+          subject: `Career Application (${role}) — ${name}`,
+          senderName: `${name} (DSA Careers)`,
+          replyTo: email,
+          fields: [
+            { label: 'Form', value: 'Careers — Direct Application' },
+            { label: 'Full Name', value: name },
+            { label: 'Email Address', value: email },
+            { label: 'Phone Number', value: phone },
+            { label: 'Position Applying For', value: role },
+            { label: 'Portfolio & CV Link', value: portfolio },
+            { label: 'Brief Introduction & Experience Summary', value: message || 'Not provided' }
+          ]
         };
 
-        // Instant UI confirmation (<100ms) while dispatching in background
-        if (toast) {
-          toast.style.borderColor = '';
-          toast.style.color = '';
-          if (toastText) {
-            toastText.textContent = 'Application sent to Info@dsarch.in! Our design team will review your portfolio and reach out shortly.';
-          }
-          toast.style.display = 'flex';
-        }
+        if (toast) toast.style.display = 'none';
         if (submitBtn) {
-          submitBtn.innerHTML = '<span>APPLICATION SENT ✓</span>';
           submitBtn.disabled = true;
-          setTimeout(() => {
+          submitBtn.innerHTML = '<span>Sending...</span>';
+        }
+
+        try {
+          await window.sendDsaLead(payload);
+          if (toast) {
+            toast.style.borderColor = '';
+            toast.style.color = '';
+            if (toastText) {
+              toastText.textContent = 'Application sent to info@dsarch.in! Our design team will review your portfolio and reach out shortly.';
+            }
+            toast.style.display = 'flex';
+          }
+          if (submitBtn) {
+            submitBtn.innerHTML = '<span>APPLICATION SENT ✓</span>';
+            setTimeout(() => {
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = '<span>SUBMIT APPLICATION ↗</span>';
+            }, 3000);
+          }
+          careersForm.reset();
+        } catch (err) {
+          if (submitBtn) {
             submitBtn.disabled = false;
             submitBtn.innerHTML = '<span>SUBMIT APPLICATION ↗</span>';
-          }, 3500);
-        }
-        careersForm.reset();
-
-        const mailSubject = encodeURIComponent(`Career Application (${role}) — ${name}`);
-        const mailBody = encodeURIComponent(
-          `Full Name: ${name}\nEmail Address: ${email}\nPhone Number: ${phone}\nPosition Applying For: ${role}\nPortfolio & CV Link: ${portfolio}\n\nIntroduction & Experience:\n${message || 'Not provided'}`
-        );
-        const fallbackUrl = `mailto:Info@dsarch.in?subject=${mailSubject}&body=${mailBody}`;
-
-        if (window.sendDsaLead) {
-          window.sendDsaLead(payload, fallbackUrl).catch(() => {
-            window.location.href = fallbackUrl;
-          });
+          }
+          if (toast) {
+            toast.style.borderColor = err.code === 'SMTP_NOT_CONFIGURED' ? '#d97706' : '#dc2626';
+            toast.style.color = err.code === 'SMTP_NOT_CONFIGURED' ? '#d97706' : '#dc2626';
+            if (toastText) {
+              toastText.textContent = err.code === 'SMTP_NOT_CONFIGURED'
+                ? 'Open smtp-config.php and enter smtp_user & smtp_pass to activate direct delivery to info@dsarch.in.'
+                : (err.message || 'Unable to submit application right now. Please email info@dsarch.in.');
+            }
+            toast.style.display = 'flex';
+          }
         }
       });
     }

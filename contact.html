@@ -232,7 +232,7 @@
       </div>
       <div class="overlay-quick-contact">
         <a href="tel:+919823555761" class="overlay-phone">+91 98235 55761</a>
-        <a href="mailto:Info@dsarch.in" class="overlay-email">Info@dsarch.in</a>
+        <a href="mailto:info@dsarch.in" class="overlay-email">info@dsarch.in</a>
       </div>
     </div>
   </div>
@@ -308,7 +308,7 @@
               </p>
             </div>
 
-            <form id="businessEnquiryForm" class="contact-interactive-form" action="https://formsubmit.co/Info@dsarch.in" method="POST">
+            <form id="businessEnquiryForm" class="contact-interactive-form" action="#" method="POST">
               
               <div class="form-row-grid">
                 <div class="form-group">
@@ -409,12 +409,12 @@
                 
                 <div class="contact-channel-row">
                   <span class="channel-title">Business Enquiries:</span>
-                  <a href="mailto:Info@dsarch.in" class="channel-link">Info@dsarch.in</a>
+                  <a href="mailto:info@dsarch.in" class="channel-link">info@dsarch.in</a>
                 </div>
 
                 <div class="contact-channel-row">
                   <span class="channel-title">Careers &amp; HR:</span>
-                  <a href="mailto:Info@dsarch.in" class="channel-link">Info@dsarch.in</a>
+                  <a href="mailto:info@dsarch.in" class="channel-link">info@dsarch.in</a>
                 </div>
 
                 <div class="contact-channel-row">
@@ -586,12 +586,12 @@
   </footer>
 
   <!-- Master JavaScript Logic -->
-  <script src="assets/js/main.js?v=2.13"></script>
+  <script src="assets/js/main.js?v=2.15"></script>
   <script>
-    // Business Enquiry Interactive Form Handler (Instant Optimistic Send -> Info@dsarch.in)
+    // Business Enquiry Interactive Form Handler (Direct Backend TLS SMTP -> info@dsarch.in)
     const enquiryForm = document.getElementById('businessEnquiryForm');
     if (enquiryForm) {
-      enquiryForm.addEventListener('submit', (e) => {
+      enquiryForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const submitBtn = document.getElementById('submitEnquiryBtn');
         const toast = document.getElementById('enquirySuccessToast');
@@ -605,50 +605,59 @@
         const message = document.getElementById('projectMessage')?.value.trim() || '';
 
         const payload = {
-          formType: 'Business Enquiry (Contact Us)',
-          _subject: `Project Enquiry from ${name} (${category})`,
-          _template: 'basic',
-          _captcha: 'false',
-          _url: window.location.href,
-          name: name,
-          email: email,
-          phone: phone,
-          category: category,
-          location: location || 'Not specified',
-          'Enquiry For': category,
-          'Project Location / Land Area': location || 'Not specified',
-          message: message
+          subject: `Business Enquiry (${category}) — ${name}`,
+          senderName: `${name} (DSA Enquiry)`,
+          replyTo: email,
+          fields: [
+            { label: 'Form', value: 'Contact Us — Business Enquiry' },
+            { label: 'Full Name', value: name },
+            { label: 'Email Address', value: email },
+            { label: 'Phone Number', value: phone },
+            { label: 'Enquiry For', value: category },
+            { label: 'Project Location / Land Area', value: location || 'Not specified' },
+            { label: 'Project Details & Requirements', value: message }
+          ]
         };
 
-        // Instant UI confirmation (<100ms) while dispatching in background
-        if (toast) {
-          toast.style.borderColor = '';
-          toast.style.color = '';
-          if (toastText) {
-            toastText.textContent = 'Thank you! Your business enquiry has been sent to Info@dsarch.in. Our team will connect with you within 24 hours.';
-          }
-          toast.style.display = 'flex';
-        }
+        if (toast) toast.style.display = 'none';
         if (submitBtn) {
-          submitBtn.innerHTML = '<span>ENQUIRY SENT ✓</span>';
           submitBtn.disabled = true;
-          setTimeout(() => {
+          submitBtn.innerHTML = '<span>Sending...</span>';
+        }
+
+        try {
+          await window.sendDsaLead(payload);
+          if (toast) {
+            toast.style.borderColor = '';
+            toast.style.color = '';
+            if (toastText) {
+              toastText.textContent = 'Thank you! Your business enquiry has been sent to info@dsarch.in. Our team will connect with you within 24 hours.';
+            }
+            toast.style.display = 'flex';
+          }
+          if (submitBtn) {
+            submitBtn.innerHTML = '<span>ENQUIRY SENT ✓</span>';
+            setTimeout(() => {
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = '<span>SEND ENQUIRY ↗</span>';
+            }, 3000);
+          }
+          enquiryForm.reset();
+        } catch (err) {
+          if (submitBtn) {
             submitBtn.disabled = false;
             submitBtn.innerHTML = '<span>SEND ENQUIRY ↗</span>';
-          }, 3500);
-        }
-        enquiryForm.reset();
-
-        const mailSubject = encodeURIComponent(`Project Enquiry (${category}) — ${name}`);
-        const mailBody = encodeURIComponent(
-          `Full Name: ${name}\nEmail Address: ${email}\nPhone Number: ${phone}\nEnquiry For: ${category}\nProject Location / Land Area: ${location || 'Not specified'}\n\nProject Details & Requirements:\n${message}`
-        );
-        const fallbackUrl = `mailto:Info@dsarch.in?subject=${mailSubject}&body=${mailBody}`;
-
-        if (window.sendDsaLead) {
-          window.sendDsaLead(payload, fallbackUrl).catch(() => {
-            window.location.href = fallbackUrl;
-          });
+          }
+          if (toast) {
+            toast.style.borderColor = err.code === 'SMTP_NOT_CONFIGURED' ? '#d97706' : '#dc2626';
+            toast.style.color = err.code === 'SMTP_NOT_CONFIGURED' ? '#d97706' : '#dc2626';
+            if (toastText) {
+              toastText.textContent = err.code === 'SMTP_NOT_CONFIGURED'
+                ? 'Open smtp-config.php and enter smtp_user & smtp_pass to activate direct delivery to info@dsarch.in.'
+                : (err.message || 'Unable to send enquiry right now. Please email info@dsarch.in.');
+            }
+            toast.style.display = 'flex';
+          }
         }
       });
     }

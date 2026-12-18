@@ -754,26 +754,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Direct 1-Second Primary Inbox Gmail Dispatcher (Google Apps Script Web App URL)
-  // Once pasted below, leads bypass FormSubmit completely and arrive in Info@dsarch.in Primary Inbox in ~1s.
-  window.DSA_GOOGLE_SCRIPT_URL = window.DSA_GOOGLE_SCRIPT_URL || '';
-
-  window.sendDsaLead = async function(payload, fallbackMailtoUrl) {
-    const scriptUrl = (window.DSA_GOOGLE_SCRIPT_URL || '').trim();
-    if (scriptUrl) {
-      const res = await fetch(scriptUrl, {
-        method: 'POST',
-        keepalive: true,
-        headers: {
-          'Content-Type': 'text/plain;charset=utf-8'
-        },
-        body: JSON.stringify(payload)
-      });
-      if (!res.ok) throw new Error('Apps Script HTTP error');
-      return true;
-    }
-
-    const response = await fetch('https://formsubmit.co/ajax/Info@dsarch.in', {
+  // Backend Direct TLS SMTP Dispatcher (handled by server.js locally and send-enquiry.php on AWS)
+  window.sendDsaLead = async function(payload) {
+    const res = await fetch('send-enquiry.php', {
       method: 'POST',
       keepalive: true,
       headers: {
@@ -782,18 +765,17 @@ document.addEventListener('DOMContentLoaded', () => {
       },
       body: JSON.stringify(payload)
     });
-    const result = await response.json().catch(() => ({}));
-    const isActivationPending = /needs\s+activation|activate\s+form/i.test(result.message || '');
-    const isDelivered = response.ok && (result.success === 'true' || result.success === true || isActivationPending);
-    if (!isDelivered) {
-      if (fallbackMailtoUrl) window.location.href = fallbackMailtoUrl;
-      throw new Error(result.message || 'Submission failed');
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.success) {
+      const err = new Error(data.message || 'SMTP delivery failed');
+      err.code = data.code || '';
+      throw err;
     }
-    return true;
+    return data;
   };
 
   if (ctaConnectedForm) {
-    ctaConnectedForm.addEventListener('submit', (e) => {
+    ctaConnectedForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = ctaNameInput?.value.trim() || '';
       const mobile = ctaMobileInput?.value.trim() || '';
@@ -839,43 +821,53 @@ document.addEventListener('DOMContentLoaded', () => {
       ctaInputs.forEach((input) => input?.classList.remove('input-error'));
 
       const payload = {
-        formType: 'Free Consultation Request (Home Page)',
-        _subject: `Consultation Request from ${name} (${mobile})`,
-        _template: 'basic',
-        _captcha: 'false',
-        _url: window.location.href,
-        name: name,
-        email: email,
-        phone: mobile
+        subject: `Free Consultation Request — ${name}`,
+        senderName: `${name} (DSA Consultation)`,
+        replyTo: email,
+        fields: [
+          { label: 'Form', value: 'Home Page — Get Free Consultation' },
+          { label: 'Name', value: name },
+          { label: 'Mobile No.', value: mobile },
+          { label: 'Email ID', value: email }
+        ]
       };
 
-      // Instant UI feedback (<100ms) while dispatching in background
-      if (ctaFormFeedback) {
-        ctaFormFeedback.textContent = `Thank you, ${name}! Your consultation request has been sent to Info@dsarch.in. Our principal team will connect with you at ${mobile} shortly.`;
-        ctaFormFeedback.style.color = '#16a34a';
-        ctaFormFeedback.style.fontWeight = '600';
-      }
       if (ctaSubmitBtn) {
-        ctaSubmitBtn.innerHTML = '<span>Request Sent ✓</span>';
         ctaSubmitBtn.disabled = true;
+        ctaSubmitBtn.innerHTML = '<span>Sending...</span>';
+      }
+
+      try {
+        await window.sendDsaLead(payload);
+        if (ctaFormFeedback) {
+          ctaFormFeedback.textContent = `Thank you, ${name}! Your consultation request has been sent to info@dsarch.in.`;
+          ctaFormFeedback.style.color = '#16a34a';
+          ctaFormFeedback.style.fontWeight = '600';
+        }
+        if (ctaSubmitBtn) {
+          ctaSubmitBtn.innerHTML = '<span>Request Sent ✓</span>';
+          setTimeout(() => {
+            ctaSubmitBtn.disabled = false;
+            ctaSubmitBtn.innerHTML = '<span>Get Free Consultation</span>';
+          }, 3000);
+        }
+        ctaConnectedForm.reset();
         setTimeout(() => {
+          if (ctaFormFeedback) ctaFormFeedback.textContent = '';
+        }, 7000);
+      } catch (err) {
+        if (ctaSubmitBtn) {
           ctaSubmitBtn.disabled = false;
           ctaSubmitBtn.innerHTML = '<span>Get Free Consultation</span>';
-        }, 3500);
+        }
+        if (ctaFormFeedback) {
+          ctaFormFeedback.textContent = err.code === 'SMTP_NOT_CONFIGURED'
+            ? 'Open smtp-config.php and enter smtp_user & smtp_pass to send leads to info@dsarch.in.'
+            : (err.message || 'Unable to send right now. Please email info@dsarch.in.');
+          ctaFormFeedback.style.color = err.code === 'SMTP_NOT_CONFIGURED' ? '#d97706' : '#dc2626';
+          ctaFormFeedback.style.fontWeight = '600';
+        }
       }
-      ctaConnectedForm.reset();
-
-      setTimeout(() => {
-        if (ctaFormFeedback) ctaFormFeedback.textContent = '';
-      }, 7000);
-
-      const mailSubject = encodeURIComponent(`Consultation Request — ${name}`);
-      const mailBody = encodeURIComponent(`Full Name: ${name}\nMobile Number: ${mobile}\nEmail Address: ${email}`);
-      const fallbackUrl = `mailto:Info@dsarch.in?subject=${mailSubject}&body=${mailBody}`;
-
-      window.sendDsaLead(payload, fallbackUrl).catch(() => {
-        window.location.href = fallbackUrl;
-      });
     });
   }
 

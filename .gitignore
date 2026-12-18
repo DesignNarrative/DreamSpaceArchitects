@@ -13,3 +13,6 @@ desktop.ini
 
 # Logs
 *.log
+
+# Local SMTP Credentials (upload directly via FTP; do not commit passwords)
+smtp-config.php
