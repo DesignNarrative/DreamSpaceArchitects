@@ -8913,9 +8913,17 @@ button {
   }
 
   .discipline-desc-wrapper {
-    max-height: 200px !important;
+    max-height: 0 !important;
+    opacity: 0 !important;
+    overflow: hidden !important;
+    margin-top: 0 !important;
+    transition: max-height 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease, margin-top 0.3s ease !important;
+  }
+
+  .discipline-card.is-active .discipline-desc-wrapper {
+    max-height: 460px !important;
     opacity: 1 !important;
-    margin-top: 0.4rem !important;
+    margin-top: 0.55rem !important;
   }
 
   /* 8. Our Latest Projects (Smooth Native Touch Swipe, Zero Clipping) */
@@ -9171,6 +9179,10 @@ button {
     z-index: 1;
   }
 
+  .cta-connected-section {
+    padding: 4.25rem 0 2.75rem 0 !important;
+  }
+
   .cta-banner-wrapper {
     padding: 0 1.25rem !important;
     position: relative;
@@ -9188,11 +9200,14 @@ button {
 
   .cta-banner-eyebrow {
     font-size: 1.85rem !important;
+    line-height: 1.15 !important;
+    margin-bottom: 0.55rem !important;
   }
 
   .cta-banner-title {
     font-size: 1.05rem !important;
-    margin-bottom: 1.5rem !important;
+    line-height: 1.45 !important;
+    margin-bottom: 1.35rem !important;
   }
 
   .cta-banner-form-row {
@@ -9202,15 +9217,18 @@ button {
   }
 
   .cta-banner-field-group,
-  .cta-banner-btn-group,
-  .cta-banner-btn {
+  .cta-banner-btn-group {
+    flex: 0 0 auto !important;
     width: 100% !important;
     min-width: 100% !important;
   }
 
   .cta-banner-btn {
+    width: 100% !important;
+    min-width: 100% !important;
     height: 48px !important;
-    font-size: 0.88rem !important;
+    font-size: 0.92rem !important;
+    margin-top: 0.15rem !important;
   }
 
   /* 14. Orange Site Footer */
@@ -9495,61 +9513,94 @@ button {
     display: block !important;
   }
 
-  /* 19. Blogs Page Mobile Layout & Uncropped Cards */
+  /* 19. Blogs Page Mobile Layout (Matches Desktop Header -> Arc Cards -> Bottom Dome) */
   .arc-wheel-section {
-    --R: 440px !important;
-    --step: 25deg !important;
-    --card-w: 220px !important;
-    --card-h: 155px !important;
-    --top-gap: 65px !important;
-    height: auto !important;
-    min-height: 0 !important;
-    padding-top: calc(var(--top-gap) + var(--card-h) + 15px) !important;
-    padding-bottom: 25px !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    overflow: visible !important;
+    --R: 540px !important;
+    --step: 23deg !important;
+    --card-w: 205px !important;
+    --card-h: 255px !important;
+    --top-gap: 175px !important;
+    height: calc(var(--card-h) + var(--top-gap) + 125px) !important;
+    min-height: 555px !important;
+    padding: 0 !important;
+    display: block !important;
+    overflow: hidden !important;
     position: relative !important;
   }
 
   .arc-wheel {
+    left: 50% !important;
     top: calc(var(--R) + var(--card-h) / 2 + var(--top-gap)) !important;
   }
 
+  .arc-card {
+    border-width: 4px !important;
+    border-radius: 14px !important;
+  }
+
+  .arc-card-overlay {
+    padding: 12px !important;
+    gap: 7px !important;
+  }
+
+  .arc-card-pill {
+    font-size: 8.5px !important;
+    padding: 3px 9px !important;
+  }
+
+  .arc-card-blog-title {
+    font-size: 0.9rem !important;
+    line-height: 1.25 !important;
+  }
+
+  .arc-card-meta {
+    font-size: 0.65rem !important;
+  }
+
   .arc-nav-btn {
-    top: calc(var(--top-gap) + var(--card-h) / 2 - 20px) !important;
+    top: calc(var(--top-gap) + var(--card-h) / 2 - 42px) !important;
+    width: 38px !important;
+    height: 38px !important;
+  }
+
+  .arc-nav-btn.prev-btn {
+    left: 10px !important;
+  }
+
+  .arc-nav-btn.next-btn {
+    right: 10px !important;
   }
 
   .arc-wheel-header {
     position: relative !important;
-    padding-top: 0 !important;
-    margin-top: 15px !important;
-    order: 2 !important;
+    padding-top: 86px !important;
+    margin-top: 0 !important;
     text-align: center !important;
-    pointer-events: auto !important;
+    pointer-events: none !important;
     z-index: 10 !important;
     width: 100% !important;
   }
 
   .arc-wheel-title {
-    font-size: 1.45rem !important;
+    font-size: 1.5rem !important;
     padding: 0 1rem !important;
   }
 
   .arc-dome {
-    display: none !important;
+    display: block !important;
+    bottom: -470px !important;
+    width: 680px !important;
+    height: 680px !important;
   }
 
   .arc-dome-caption {
-    position: relative !important;
-    bottom: auto !important;
-    left: auto !important;
-    transform: none !important;
-    order: 3 !important;
-    margin: 14px auto 10px auto !important;
+    position: absolute !important;
+    bottom: 58px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    margin: 0 !important;
     text-align: center !important;
-    width: 92% !important;
+    width: 88% !important;
     z-index: 10 !important;
   }
 
@@ -9558,7 +9609,12 @@ button {
   }
 
   .arc-dome-subheading {
-    font-size: 1.05rem !important;
+    font-size: 0.98rem !important;
+    margin-bottom: 8px !important;
+  }
+
+  .arc-dome-link {
+    font-size: 0.72rem !important;
   }
 
   /* Blog Cards Image Cropping Fix */
@@ -9631,20 +9687,20 @@ button {
   }
 
   .arc-wheel-section {
-    --R: 380px !important;
-    --step: 25deg !important;
-    --card-w: 200px !important;
-    --card-h: 140px !important;
-    --top-gap: 65px !important;
-    height: auto !important;
-    padding-top: calc(var(--top-gap) + var(--card-h) + 15px) !important;
+    --R: 500px !important;
+    --step: 24deg !important;
+    --card-w: 190px !important;
+    --card-h: 240px !important;
+    --top-gap: 170px !important;
+    height: calc(var(--card-h) + var(--top-gap) + 120px) !important;
+    padding: 0 !important;
   }
 
   .arc-wheel-header {
-    padding-top: 0 !important;
+    padding-top: 82px !important;
   }
 
   .arc-wheel-title {
-    font-size: 1.35rem !important;
+    font-size: 1.38rem !important;
   }
 }

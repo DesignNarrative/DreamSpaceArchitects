@@ -479,12 +479,19 @@ document.addEventListener('DOMContentLoaded', () => {
   const disciplineCards = document.querySelectorAll('.discipline-card');
   disciplineCards.forEach(card => {
     card.addEventListener('mouseenter', () => {
-      disciplineCards.forEach(c => c.classList.remove('is-active'));
-      card.classList.add('is-active');
+      if (window.innerWidth > 768) {
+        disciplineCards.forEach(c => c.classList.remove('is-active'));
+        card.classList.add('is-active');
+      }
     });
     card.addEventListener('click', () => {
+      const wasActive = card.classList.contains('is-active');
       disciplineCards.forEach(c => c.classList.remove('is-active'));
-      card.classList.add('is-active');
+      if (window.innerWidth <= 768) {
+        if (!wasActive) card.classList.add('is-active');
+      } else {
+        card.classList.add('is-active');
+      }
     });
   });
 
