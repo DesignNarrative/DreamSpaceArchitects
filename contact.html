@@ -586,7 +586,7 @@
   </footer>
 
   <!-- Master JavaScript Logic -->
-  <script src="assets/js/main.js?v=2.16"></script>
+  <script src="assets/js/main.js?v=2.17"></script>
   <script>
     // Business Enquiry Interactive Form Handler (Direct Backend TLS SMTP -> info@dsarch.in)
     const enquiryForm = document.getElementById('businessEnquiryForm');
@@ -628,6 +628,9 @@
         try {
           await window.sendDsaLead(payload);
           if (toast) {
+            const toastIcon = toast.querySelector('svg');
+            if (toastIcon) toastIcon.style.display = '';
+            toast.style.backgroundColor = '';
             toast.style.borderColor = '';
             toast.style.color = '';
             if (toastText) {
@@ -649,11 +652,15 @@
             submitBtn.innerHTML = '<span>SEND ENQUIRY ↗</span>';
           }
           if (toast) {
-            toast.style.borderColor = err.code === 'SMTP_NOT_CONFIGURED' ? '#d97706' : '#dc2626';
-            toast.style.color = err.code === 'SMTP_NOT_CONFIGURED' ? '#d97706' : '#dc2626';
+            const toastIcon = toast.querySelector('svg');
+            if (toastIcon) toastIcon.style.display = 'none';
+            const isCfg = err.code === 'SMTP_NOT_CONFIGURED';
+            toast.style.backgroundColor = isCfg ? '#fffbeb' : '#fef2f2';
+            toast.style.borderColor = isCfg ? '#d97706' : '#dc2626';
+            toast.style.color = isCfg ? '#b45309' : '#dc2626';
             if (toastText) {
-              toastText.textContent = err.code === 'SMTP_NOT_CONFIGURED'
-                ? 'Open smtp-config.php and enter smtp_user & smtp_pass to activate direct delivery to info@dsarch.in.'
+              toastText.textContent = isCfg
+                ? 'SMTP credentials not configured yet. Please email info@dsarch.in directly.'
                 : (err.message || 'Unable to send enquiry right now. Please email info@dsarch.in.');
             }
             toast.style.display = 'flex';

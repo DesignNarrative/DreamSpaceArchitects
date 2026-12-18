@@ -761,9 +761,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Backend Direct TLS SMTP Dispatcher (handled by server.js locally and send-enquiry.php on AWS)
+  // Backend Direct TLS SMTP Dispatcher:
+  // - Vercel (*.vercel.app) -> /api/send-enquiry (Node.js Serverless Function)
+  // - AWS (dsarch.in) & Localhost (localhost:8080) -> send-enquiry.php (Apache PHP / server.js)
   window.sendDsaLead = async function(payload) {
-    const res = await fetch('send-enquiry.php', {
+    const isVercel = typeof window !== 'undefined' && /\.vercel\.app$/i.test(window.location.hostname || '');
+    const endpoint = isVercel ? '/api/send-enquiry' : 'send-enquiry.php';
+    const res = await fetch(endpoint, {
       method: 'POST',
       keepalive: true,
       headers: {
